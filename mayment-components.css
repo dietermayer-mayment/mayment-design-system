@@ -507,6 +507,8 @@
        Pflichthinweise (z. B. zu KI-Antworten) gehören nicht in die Zeile, sondern als .mm-hinweiszeile davor.
        Variante mm-footer--ohne-version für Anmeldeseiten: nur „© Jahr Firma · Datenschutz · Impressum“
        (Versionszeile weglassen; die Klasse blendet sie zusätzlich aus, falls sie doch im Markup steht).
+       Variante mm-footer--kunde für öffentliche Kundenseiten: „© Jahr Firma · Datenschutz · Impressum · Version & Lizenzen“,
+       der letzte Link dezent (a.mm-footer__dezent), ohne Versionszeile und Hash; die stehen erst auf der Lizenzseite.
        ============================================================ */
     .mm-footer {
         margin-top: auto;
@@ -530,6 +532,10 @@
     .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
     .mm-footer a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
     .mm-footer--ohne-version .mm-footer__version { display: none; }
+    .mm-footer--kunde .mm-footer__version { display: none; }
+    .mm-footer__links a.mm-footer__dezent { font-weight: 400; color: rgba(255, 255, 255, 0.7); }
+    .mm-footer__links a.mm-footer__dezent:hover { color: var(--color-white); }
+    .mm-footer--hell .mm-footer__links a.mm-footer__dezent { color: var(--color-slate-500); }
     /* Helle Fassung, z. B. unter Verwaltungsseiten */
     .mm-footer--hell { background: transparent; color: var(--color-slate-500); border-top: 1px solid var(--color-slate-200); }
     .mm-footer--hell .mm-footer__version { color: var(--color-slate-500); }
