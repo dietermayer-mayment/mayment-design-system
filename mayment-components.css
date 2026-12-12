@@ -4,7 +4,7 @@
  * ============================================================
  * Gemeinsame Bausteine für App-Rahmen und Verwaltung (ab v1.6.0):
  * App-Leiste, Benutzermenü, Verwaltungs-Seitenleiste mit Übersicht,
- * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken.
+ * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken, Fußzeile.
  *
  * Setzt mayment-tokens.css voraus. Rein zusätzlich: alle Klassen beginnen mit „mm-“.
  * Bewusst OHNE Cascade-Layer: Stile ohne Layer schlagen jeden Layer, so könnten
@@ -465,6 +465,49 @@
     .mm-search__leer { padding: 0.625rem; font-size: 0.875rem; color: var(--color-slate-500); }
 
     /* ============================================================
+       FUSSZEILE
+       Links „© Jahr Firma“, dann die Versionszeile, rechts Version & Lizenzen · Datenschutz · Impressum.
+       <footer class="mm-footer"><div class="mm-footer__innen">
+         <span class="mm-footer__copy">© 2026 Musterfirma GmbH</span>
+         <span class="mm-footer__version">Version 1.2.3 (+4) · Stand 01.01.2027, 12:00 Uhr (MEZ) · abc1234</span>
+         <nav class="mm-footer__links" aria-label="Rechtliches"><a href="…">Version &amp; Lizenzen</a><a href="…">Datenschutz</a><a href="…">Impressum</a></nav>
+       </div></footer>
+       Pflichthinweise (z. B. zu KI-Antworten) gehören nicht in die Zeile, sondern als .mm-hinweiszeile davor.
+       ============================================================ */
+    .mm-footer {
+        margin-top: auto;
+        background: var(--color-primary); color: rgba(255, 255, 255, 0.78);
+        border-top: 3px solid var(--color-accent);
+        font: 400 0.8125rem/1.5 var(--font-body);
+    }
+    .mm-footer__innen {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem;
+        max-width: 80rem; margin: 0 auto; padding: 0.875rem 1rem;
+    }
+    .mm-footer__copy { white-space: nowrap; }
+    .mm-footer__version { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); overflow-wrap: anywhere; }
+    .mm-footer__links { display: flex; flex-wrap: wrap; align-items: center; margin-left: auto; }
+    .mm-footer__links a { color: var(--color-white); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .mm-footer__links a:hover { color: var(--color-accent); text-decoration: underline; }
+    .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
+    .mm-footer a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+    /* Helle Fassung, z. B. unter Verwaltungsseiten */
+    .mm-footer--hell { background: transparent; color: var(--color-slate-500); border-top: 1px solid var(--color-slate-200); }
+    .mm-footer--hell .mm-footer__version { color: var(--color-slate-500); }
+    .mm-footer--hell .mm-footer__links a { color: var(--color-secondary); }
+    .mm-footer--hell .mm-footer__links a:hover { color: var(--color-primary); }
+    .mm-footer--hell .mm-footer__links a + a::before { color: var(--color-slate-400); }
+    @media (max-width: 767px) {
+        .mm-footer__innen { flex-direction: column; text-align: center; gap: 0.375rem; padding: 1rem; }
+        .mm-footer__links { margin-left: 0; justify-content: center; }
+    }
+    /* Pflichthinweis über der Fußzeile */
+    .mm-hinweiszeile {
+        max-width: 80rem; margin: 1.5rem auto 0; padding: 0 1rem 0.75rem;
+        font-size: 0.75rem; line-height: 1.5; color: var(--color-slate-500); text-align: center;
+    }
+
+    /* ============================================================
        ASSISTENT (Schrittanzeige; die Abfolge steuert die App)
        ============================================================ */
     .mm-schritte { display: flex; gap: 0.375rem; list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: mm-schritt; }
@@ -482,6 +525,6 @@
     }
 
     @media print {
-        .mm-appbar, .mm-adminnav, .mm-savebar, .mm-search { display: none !important; }
+        .mm-appbar, .mm-adminnav, .mm-savebar, .mm-search, .mm-footer__links { display: none !important; }
         .mm-admin { display: block; padding: 0; }
     }
