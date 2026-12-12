@@ -1,0 +1,487 @@
+/*
+ * ============================================================
+ * MAYMENT DESIGN SYSTEM — Bausteine (Components)
+ * ============================================================
+ * Gemeinsame Bausteine für App-Rahmen und Verwaltung (ab v1.6.0):
+ * App-Leiste, Benutzermenü, Verwaltungs-Seitenleiste mit Übersicht,
+ * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken.
+ *
+ * Setzt mayment-tokens.css voraus. Rein zusätzlich: alle Klassen beginnen mit „mm-“.
+ * Bewusst OHNE Cascade-Layer: Stile ohne Layer schlagen jeden Layer, so könnten
+ * Resets ohne Layer (DS bis v1.4.0, Tailwind-v3-Preflight) die Bausteine sonst aushebeln.
+ * Reihenfolge: tokens → components → base → App-CSS. Bei gleicher Spezifität
+ * gewinnen so die DS-Utilities und das App-CSS gegen die Bausteine.
+ *
+ * Einbindung:
+ * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-tokens.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-components.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
+ * <script type="module" src="https://ds.mayment.de/v1.6.0/mayment-components.js"></script>
+ * Das Script ist optional (Menüs, Reiter, Änderungsmarkierung, Suche).
+ *
+ * Das Design System liefert Aussehen und kleine Helfer. Speichern,
+ * Protokoll, Assistent und Rechteprüfung bleiben Logik der App.
+ * „Nicht berechtigt“ blendet nur aus, geprüft wird am Server der App.
+ * ============================================================
+ */
+
+
+    /* ============================================================
+       VARIABLEN DER BAUSTEINE (Aliase auf die Tokens)
+       ============================================================ */
+    :root {
+        --mm-gruppe-fachlich:   var(--color-secondary, #457B9D);
+        --mm-gruppe-stammdaten: var(--color-accent, #E9C46A);
+        --mm-gruppe-technik:    var(--color-slate-500, #64748B);
+        --mm-appbar-hoehe: 3.5rem;
+        --mm-fokus: 0 0 0 3px rgba(69, 123, 157, 0.45);
+        --mm-geaendert: #B45309;            /* Bernstein, Kontrast ≥ 4.5:1 auf Weiß */
+        --mm-geaendert-hell: #FFFBEB;
+        --mm-fehler: #B91C1C;
+    }
+
+    /* Nicht berechtigt: nur ausblenden, die Prüfung macht der Server */
+    [data-mm-berechtigt="nein"],
+    .mm-nicht-berechtigt { display: none !important; }
+
+    .mm-sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .mm-appbar :focus-visible,
+    .mm-menu :focus-visible,
+    .mm-adminnav :focus-visible,
+    .mm-tabs :focus-visible,
+    .mm-field :focus-visible,
+    .mm-savebar :focus-visible,
+    .mm-search :focus-visible,
+    .mm-dialog :focus-visible,
+    .mm-btn:focus-visible {
+        outline: none;
+        box-shadow: var(--mm-fokus);
+    }
+
+    /* ============================================================
+       SCHALTFLÄCHEN
+       ============================================================ */
+    .mm-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+        min-height: 2.25rem; padding: 0.375rem 0.875rem;
+        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md);
+        background: var(--color-white); color: var(--color-primary);
+        font: 600 0.875rem/1.2 var(--font-body); cursor: pointer; text-decoration: none;
+        transition: var(--transition-fast);
+    }
+    .mm-btn:hover { background: var(--color-slate-50); border-color: var(--color-slate-400); }
+    .mm-btn--primaer { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+    .mm-btn--primaer:hover { background: #16294a; border-color: #16294a; }
+    .mm-btn--link { border-color: transparent; background: transparent; color: var(--color-secondary); padding-inline: 0.25rem; min-height: auto; }
+    .mm-btn--link:hover { background: transparent; text-decoration: underline; }
+    .mm-btn[disabled], .mm-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+    /* ============================================================
+       APP-LEISTE
+       Aufbau: Marke links · Fachmenü Mitte · rechts Suche, Verwaltung, Benutzermenü
+       ============================================================ */
+    .mm-appbar {
+        position: sticky; top: 0; z-index: 40;
+        display: flex; align-items: center; gap: 1rem;
+        min-height: var(--mm-appbar-hoehe); padding: 0 1rem;
+        background: var(--color-primary); color: var(--color-white);
+        box-shadow: var(--shadow-md);
+        font-family: var(--font-body);
+    }
+    .mm-appbar__brand {
+        display: flex; align-items: center; gap: 0.625rem; flex-shrink: 0;
+        color: inherit; text-decoration: none;
+    }
+    .mm-appbar__brand img { height: 1.75rem; width: auto; display: block; }
+    .mm-appbar__name { font: 700 1.0625rem/1 var(--font-brand); letter-spacing: 0.01em; }
+    .mm-appbar__trenner { opacity: 0.5; }
+    .mm-appbar__bereich { font-weight: 600; opacity: 0.85; }
+
+    .mm-appbar__nav { flex: 1; display: flex; align-items: stretch; gap: 0.25rem; min-width: 0; }
+    .mm-appbar__nav > a,
+    .mm-appbar__nav > button,
+    .mm-appbar__nav .mm-menu > button {
+        display: flex; align-items: center; gap: 0.25rem;
+        padding: 0 0.75rem; min-height: var(--mm-appbar-hoehe);
+        color: rgba(255, 255, 255, 0.88); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+        background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
+    }
+    .mm-appbar__nav > a:hover,
+    .mm-appbar__nav > button:hover,
+    .mm-appbar__nav .mm-menu > button:hover { color: var(--color-white); background: rgba(255, 255, 255, 0.06); }
+    .mm-appbar__nav [aria-current="page"],
+    .mm-appbar__nav .mm-menu > button.mm-aktiv { color: var(--color-white); border-bottom-color: var(--color-accent); }
+
+    .mm-appbar__aktionen { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; flex-shrink: 0; }
+    .mm-appbar__aktion {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        min-height: 2.25rem; padding: 0 0.625rem; border-radius: var(--radius-md);
+        color: rgba(255, 255, 255, 0.9); background: none; border: 0; cursor: pointer;
+        font: 600 0.875rem/1 var(--font-body); text-decoration: none;
+    }
+    .mm-appbar__aktion:hover { background: rgba(255, 255, 255, 0.1); color: var(--color-white); }
+    .mm-appbar__aktion[aria-current="page"] { background: rgba(255, 255, 255, 0.14); color: var(--color-white); }
+    .mm-appbar__aktion svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+    .mm-appbar .mm-search { width: 14rem; }
+
+    .mm-appbar__umschalter { display: none; }
+
+    @media (max-width: 767px) {
+        .mm-appbar { flex-wrap: wrap; gap: 0.5rem; padding: 0 0.75rem; }
+        .mm-appbar__umschalter { display: inline-flex; order: -1; }
+        .mm-appbar__nav {
+            order: 10; flex-basis: 100%; flex-direction: column; display: none;
+            padding-bottom: 0.5rem;
+        }
+        .mm-appbar[data-mm-offen="ja"] .mm-appbar__nav { display: flex; }
+        .mm-appbar__nav > a, .mm-appbar__nav > button, .mm-appbar__nav .mm-menu > button {
+            min-height: 2.75rem; border-bottom: 0; border-left: 3px solid transparent; width: 100%;
+        }
+        .mm-appbar__nav [aria-current="page"] { border-left-color: var(--color-accent); }
+        .mm-appbar__nav .mm-menu__liste { position: static; box-shadow: none; margin: 0 0 0.25rem 1rem; }
+        .mm-appbar .mm-search { width: 100%; order: 11; padding-bottom: 0.5rem; display: none; }
+        .mm-appbar[data-mm-offen="ja"] .mm-search { display: block; }
+        .mm-appbar__aktion .mm-appbar__text { display: none; }
+        .mm-appbar__trenner, .mm-appbar__bereich { display: none; }
+        .mm-appbar__aktionen { margin-left: auto; }
+    }
+
+    /* ============================================================
+       BENUTZERMENÜ / KLAPPMENÜ
+       <div class="mm-menu"><button aria-expanded="false" aria-controls="m1">…</button>
+       <div class="mm-menu__liste" id="m1" hidden>…</div></div>
+       ============================================================ */
+    .mm-menu { position: relative; }
+    .mm-menu__liste {
+        position: absolute; right: 0; top: calc(100% + 0.25rem); z-index: 50;
+        min-width: 13rem; padding: 0.375rem;
+        background: var(--color-white); color: var(--color-primary);
+        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        font: 400 0.9375rem/1.4 var(--font-body);
+    }
+    .mm-appbar__nav .mm-menu__liste { left: 0; right: auto; }
+    .mm-menu__liste[hidden] { display: none; }
+    .mm-menu__kopf { padding: 0.5rem 0.625rem 0.625rem; border-bottom: 1px solid var(--color-slate-100); margin-bottom: 0.25rem; }
+    .mm-menu__kopf strong { display: block; font-weight: 600; }
+    .mm-menu__kopf span { font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-menu__eintrag {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%;
+        padding: 0.5rem 0.625rem; border-radius: var(--radius-sm);
+        color: inherit; text-decoration: none; text-align: left; background: none; border: 0; cursor: pointer;
+        font: inherit;
+    }
+    .mm-menu__eintrag:hover, .mm-menu__eintrag:focus-visible { background: var(--color-slate-100); }
+    .mm-menu__eintrag small { color: var(--color-slate-500); font-size: 0.75rem; }
+    .mm-menu__trenner { height: 1px; margin: 0.25rem 0; background: var(--color-slate-100); border: 0; }
+    .mm-menu__eintrag--gefahr { color: var(--mm-fehler); }
+
+    /* ============================================================
+       VERWALTUNG: LAYOUT, SEITENLEISTE, ÜBERSICHT
+       Gruppen: data-gruppe="fachlich" | "stammdaten" | "technik"
+       ============================================================ */
+    .mm-admin {
+        display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem;
+        max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem 6rem;
+        font-family: var(--font-body); color: var(--color-primary);
+    }
+    @media (max-width: 1023px) { .mm-admin { grid-template-columns: minmax(0, 1fr); } }
+
+    .mm-adminnav { font-size: 0.9375rem; }
+    @media (min-width: 1024px) { .mm-adminnav { position: sticky; top: calc(var(--mm-appbar-hoehe) + 1rem); align-self: start; } }
+    .mm-adminnav__start {
+        display: block; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-radius: var(--radius-md);
+        font-weight: 600; color: inherit; text-decoration: none;
+    }
+    .mm-adminnav__start:hover { background: var(--color-slate-100); }
+    .mm-adminnav__start[aria-current="page"] { background: var(--color-white); box-shadow: var(--shadow-sm); }
+
+    .mm-navgruppe { margin-bottom: 1rem; --mm-gruppe: var(--color-slate-400); }
+    .mm-navgruppe__titel {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0 0.75rem 0.375rem; margin: 0;
+        font: 700 0.75rem/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--color-slate-500);
+    }
+    .mm-navgruppe__titel::before {
+        content: ""; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--mm-gruppe); flex-shrink: 0;
+    }
+    .mm-navgruppe ul { list-style: none; margin: 0; padding: 0; }
+    .mm-navgruppe a {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        padding: 0.4375rem 0.75rem; border-left: 3px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        color: var(--color-slate-700); text-decoration: none;
+    }
+    .mm-navgruppe a:hover { background: var(--color-slate-100); color: var(--color-primary); }
+    .mm-navgruppe a[aria-current="page"] {
+        border-left-color: var(--mm-gruppe); background: var(--color-white); color: var(--color-primary);
+        font-weight: 600; box-shadow: var(--shadow-sm);
+    }
+
+    [data-gruppe="fachlich"]   { --mm-gruppe: var(--mm-gruppe-fachlich); }
+    [data-gruppe="stammdaten"] { --mm-gruppe: var(--mm-gruppe-stammdaten); }
+    [data-gruppe="technik"]    { --mm-gruppe: var(--mm-gruppe-technik); }
+
+    @media (max-width: 1023px) {
+        .mm-adminnav { border-bottom: 1px solid var(--color-slate-200); padding-bottom: 0.5rem; }
+        .mm-adminnav details > summary { cursor: pointer; }
+    }
+
+    .mm-admin__kopf { margin-bottom: 1rem; }
+    .mm-admin__pfad { font-size: 0.8125rem; color: var(--color-slate-500); margin: 0 0 0.25rem; }
+    .mm-admin__pfad a { color: inherit; }
+    .mm-admin__titel { font: 700 1.5rem/1.25 var(--font-heading); margin: 0; }
+    .mm-admin__text { color: var(--color-slate-600); margin: 0.375rem 0 0; max-width: 48rem; }
+
+    /* Übersicht: drei Gruppen nebeneinander */
+    .mm-uebersicht { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .mm-gruppenkarte {
+        background: var(--color-white); border: 1px solid var(--color-slate-200); border-top: 4px solid var(--mm-gruppe);
+        border-radius: var(--radius-lg); padding: 1rem 1.125rem; box-shadow: var(--shadow-sm);
+    }
+    .mm-gruppenkarte h2, .mm-gruppenkarte h3 { font: 700 1.0625rem/1.3 var(--font-heading); margin: 0 0 0.25rem; }
+    .mm-gruppenkarte p { color: var(--color-slate-600); font-size: 0.875rem; margin: 0 0 0.75rem; }
+    .mm-gruppenkarte ul { list-style: none; margin: 0; padding: 0; }
+    .mm-gruppenkarte li + li { border-top: 1px solid var(--color-slate-100); }
+    .mm-gruppenkarte li a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4375rem 0; color: var(--color-primary); text-decoration: none; }
+    .mm-gruppenkarte li a:hover { color: var(--color-secondary); text-decoration: underline; }
+
+    /* Hinweiskasten (z. B. „Einrichtung: 2 offene Punkte“) */
+    .mm-hinweis {
+        display: flex; align-items: flex-start; gap: 0.75rem;
+        padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);
+        background: #EFF6FF; border: 1px solid #BFDBFE; color: var(--color-primary); font-size: 0.9375rem;
+    }
+    .mm-hinweis--warnung { background: var(--mm-geaendert-hell); border-color: #FDE68A; }
+    .mm-hinweis--fehler { background: #FEF2F2; border-color: #FECACA; }
+    .mm-hinweis > :last-child { margin-left: auto; }
+
+    /* ============================================================
+       REITER
+       <div class="mm-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="p1">…
+       <div class="mm-tabpanel" role="tabpanel" id="p1">…
+       ============================================================ */
+    .mm-tabs {
+        display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: thin;
+        border-bottom: 1px solid var(--color-slate-200); margin-bottom: 1.25rem;
+    }
+    .mm-tab {
+        position: relative; flex-shrink: 0;
+        padding: 0.625rem 1rem; margin-bottom: -1px;
+        background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
+        font: 600 0.9375rem/1.2 var(--font-body); color: var(--color-slate-500); text-decoration: none;
+    }
+    .mm-tab:hover { color: var(--color-primary); }
+    .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { color: var(--color-primary); border-bottom-color: var(--color-secondary); }
+    .mm-tab[data-mm-geaendert]::after {
+        content: ""; position: absolute; top: 0.5rem; right: 0.375rem;
+        width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--mm-geaendert);
+    }
+    .mm-tabpanel[hidden] { display: none; }
+
+    /* ============================================================
+       FELDZEILE
+       Links: Titel, Hilfe, Marken, Schlüssel · Rechts: Bedienelement, Vorgabe, zurücksetzen
+       ============================================================ */
+    .mm-feldliste {
+        background: var(--color-white); border: 1px solid var(--color-slate-200);
+        border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    }
+    .mm-feldliste__titel {
+        margin: 0; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--color-slate-200);
+        font: 700 1rem/1.3 var(--font-heading);
+    }
+    .mm-feldliste + .mm-feldliste { margin-top: 1.25rem; }
+
+    .mm-field {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); gap: 0.5rem 2rem;
+        padding: 1rem 1.25rem; border-left: 3px solid transparent;
+        scroll-margin-top: calc(var(--mm-appbar-hoehe) + 1rem);
+    }
+    .mm-field + .mm-field { border-top: 1px solid var(--color-slate-100); }
+    @media (max-width: 767px) { .mm-field { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 1rem; } }
+
+    .mm-field__titel { display: block; font-weight: 600; color: var(--color-primary); margin: 0; }
+    .mm-field__hilfe { color: var(--color-slate-600); font-size: 0.875rem; margin: 0.125rem 0 0; }
+    .mm-field__marken { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+    .mm-field__schluessel { display: block; margin-top: 0.375rem; font: 400 0.75rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--color-slate-400); }
+
+    .mm-field__wert { display: flex; flex-direction: column; gap: 0.375rem; }
+    .mm-eingabe { display: flex; align-items: stretch; }
+    .mm-eingabe > input, .mm-eingabe > select, .mm-eingabe > textarea,
+    .mm-field__wert > input, .mm-field__wert > select, .mm-field__wert > textarea {
+        width: 100%; min-height: 2.375rem; padding: 0.4375rem 0.625rem;
+        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md);
+        background: var(--color-white); color: var(--color-primary);
+        font: 400 0.9375rem/1.4 var(--font-body);
+    }
+    .mm-eingabe > input:focus, .mm-eingabe > select:focus, .mm-eingabe > textarea:focus,
+    .mm-field__wert > input:focus, .mm-field__wert > select:focus, .mm-field__wert > textarea:focus {
+        outline: none; border-color: var(--color-secondary); box-shadow: var(--mm-fokus);
+    }
+    .mm-eingabe__einheit {
+        display: flex; align-items: center; padding: 0 0.625rem;
+        border: 1px solid var(--color-slate-300); border-left: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        background: var(--color-slate-50); color: var(--color-slate-600); font-size: 0.875rem; white-space: nowrap;
+    }
+    .mm-eingabe > input:has(+ .mm-eingabe__einheit) { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+    .mm-field__vorgabe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-field__vorgabe button { font-size: 0.8125rem; }
+    .mm-field__beispiel { font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-field__fehler { display: none; font-size: 0.8125rem; font-weight: 600; color: var(--mm-fehler); }
+
+    /* Schalter (Checkbox als Kippschalter) */
+    .mm-schalter { display: inline-flex; align-items: center; gap: 0.625rem; cursor: pointer; font-size: 0.9375rem; }
+    .mm-schalter input {
+        appearance: none; -webkit-appearance: none; flex-shrink: 0;
+        width: 2.5rem; height: 1.375rem; border-radius: 999px; border: 0;
+        background: var(--color-slate-300); position: relative; cursor: pointer; transition: var(--transition-fast);
+    }
+    .mm-schalter input::after {
+        content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem;
+        width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-white); box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+    .mm-schalter input:checked { background: var(--color-secondary); }
+    .mm-schalter input:checked::after { transform: translateX(1.125rem); }
+    .mm-schalter input:focus-visible { outline: none; box-shadow: var(--mm-fokus); }
+
+    /* Zustände */
+    .mm-field[data-mm-geaendert] { border-left-color: var(--mm-geaendert); background: var(--mm-geaendert-hell); }
+    .mm-field[data-mm-fehler] { border-left-color: var(--mm-fehler); background: #FEF2F2; }
+    .mm-field[data-mm-fehler] .mm-field__fehler { display: block; }
+    .mm-field[data-mm-fehler] input, .mm-field[data-mm-fehler] select, .mm-field[data-mm-fehler] textarea { border-color: var(--mm-fehler); }
+    .mm-field[data-mm-treffer] { animation: mm-treffer 1.6s ease-out; }
+    @keyframes mm-treffer { 0%, 30% { box-shadow: inset 0 0 0 2px var(--color-accent); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+
+    /* Sonderformen: Server-Schalter (nur Anzeige) und Zugang (nur Hinweis + Test) */
+    .mm-field__anzeige {
+        display: flex; align-items: center; gap: 0.5rem;
+        min-height: 2.375rem; padding: 0.4375rem 0.625rem;
+        border: 1px dashed var(--color-slate-300); border-radius: var(--radius-md);
+        background: var(--color-slate-50); color: var(--color-slate-700); font-size: 0.9375rem;
+    }
+    .mm-field__anzeige svg { width: 1rem; height: 1rem; color: var(--color-slate-500); flex-shrink: 0; }
+    .mm-field__test { font-size: 0.8125rem; color: var(--color-slate-600); }
+    .mm-field__test[data-mm-status="ok"] { color: #047857; }
+    .mm-field__test[data-mm-status="fehler"] { color: var(--mm-fehler); }
+
+    /* ============================================================
+       MARKEN
+       ============================================================ */
+    .mm-marke {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        padding: 0.0625rem 0.5rem; border-radius: 999px;
+        font: 600 0.6875rem/1.5 var(--font-body); letter-spacing: 0.02em; white-space: nowrap;
+        background: var(--color-slate-100); color: var(--color-slate-700); border: 1px solid var(--color-slate-200);
+    }
+    .mm-marke--geaendert   { background: var(--mm-geaendert-hell); color: var(--mm-geaendert); border-color: #FDE68A; }
+    .mm-marke--steuerlich  { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+    .mm-marke--pflicht     { background: #FEF2F2; color: var(--mm-fehler); border-color: #FECACA; }
+    .mm-marke--server      { background: var(--color-slate-100); color: var(--color-slate-600); }
+    .mm-marke--zugang      { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .mm-marke[data-gruppe] { background: var(--color-white); border-color: var(--color-slate-200); color: var(--color-slate-700); }
+    .mm-marke[data-gruppe]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--mm-gruppe); }
+    .mm-field:not([data-mm-geaendert]) .mm-marke--geaendert { display: none; }
+
+    /* ============================================================
+       SPEICHERLEISTE
+       ============================================================ */
+    .mm-savebar {
+        position: sticky; bottom: 0; z-index: 30;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+        margin-top: 1.25rem; padding: 0.75rem 1rem;
+        background: var(--color-primary); color: var(--color-white);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-xl);
+        font: 400 0.9375rem/1.3 var(--font-body);
+    }
+    .mm-savebar[hidden] { display: none; }
+    .mm-savebar__text { margin-right: auto; }
+    .mm-savebar__text strong { color: var(--color-accent); }
+    .mm-savebar .mm-btn { border-color: rgba(255, 255, 255, 0.4); background: transparent; color: var(--color-white); }
+    .mm-savebar .mm-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .mm-savebar .mm-btn--primaer { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
+    .mm-savebar .mm-btn--primaer:hover { background: #dfb54f; }
+
+    /* ============================================================
+       DIALOG UND GEGENÜBERSTELLUNG ALT → NEU
+       ============================================================ */
+    .mm-dialog {
+        width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem);
+        margin: auto; padding: 0;   /* margin: auto zentriert, der Reset setzt sonst 0 */ border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+        color: var(--color-primary); font-family: var(--font-body);
+    }
+    .mm-dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
+    .mm-dialog__kopf { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-slate-200); }
+    .mm-dialog__kopf h2 { font: 700 1.125rem/1.3 var(--font-heading); margin: 0; }
+    .mm-dialog__inhalt { padding: 1rem 1.25rem; overflow: auto; }
+    .mm-dialog__fuss { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.875rem 1.25rem; border-top: 1px solid var(--color-slate-200); background: var(--color-slate-50); }
+
+    .mm-vergleich { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .mm-vergleich th, .mm-vergleich td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--color-slate-100); }
+    .mm-vergleich th { font-weight: 600; color: var(--color-slate-500); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mm-vergleich__alt { color: var(--color-slate-500); text-decoration: line-through; text-decoration-color: var(--color-slate-400); }
+    .mm-vergleich__neu { font-weight: 600; }
+    .mm-vergleich__pfeil { color: var(--color-slate-400); width: 1.5rem; }
+
+    /* ============================================================
+       SUCHE
+       <div class="mm-search"><input type="search" data-mm-suche …><ul class="mm-search__liste" role="listbox" hidden></ul></div>
+       ============================================================ */
+    .mm-search { position: relative; }
+    .mm-search input {
+        width: 100%; min-height: 2.25rem; padding: 0.375rem 2rem 0.375rem 0.75rem;
+        border-radius: var(--radius-md); border: 1px solid var(--color-slate-300);
+        background: var(--color-white); color: var(--color-primary); font: 400 0.9375rem/1.3 var(--font-body);
+    }
+    .mm-appbar .mm-search input { border-color: transparent; background: rgba(255, 255, 255, 0.12); color: var(--color-white); }
+    .mm-appbar .mm-search input::placeholder { color: rgba(255, 255, 255, 0.7); }
+    .mm-appbar .mm-search input:focus { background: var(--color-white); color: var(--color-primary); }
+    .mm-search__taste {
+        position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
+        padding: 0 0.3125rem; border: 1px solid currentColor; border-radius: 4px;
+        font: 600 0.6875rem/1.4 var(--font-body); opacity: 0.6; pointer-events: none;
+    }
+    .mm-search input:focus ~ .mm-search__taste { display: none; }
+    .mm-search__liste {
+        position: absolute; left: 0; right: 0; top: calc(100% + 0.25rem); z-index: 60;
+        min-width: 20rem; max-height: 24rem; overflow-y: auto;
+        list-style: none; margin: 0; padding: 0.375rem;
+        background: var(--color-white); color: var(--color-primary);
+        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+    }
+    .mm-appbar .mm-search__liste { left: auto; width: 26rem; max-width: calc(100vw - 1.5rem); }
+    @media (max-width: 767px) { .mm-appbar .mm-search__liste { left: 0; width: auto; min-width: 0; } }
+    .mm-search__liste[hidden] { display: none; }
+    .mm-search__treffer { padding: 0.5rem 0.625rem; border-radius: var(--radius-sm); cursor: pointer; border-left: 3px solid var(--mm-gruppe, transparent); }
+    .mm-search__treffer[aria-selected="true"], .mm-search__treffer:hover { background: var(--color-slate-100); }
+    .mm-search__treffer strong { display: block; font-weight: 600; font-size: 0.9375rem; }
+    .mm-search__treffer span { display: block; font-size: 0.75rem; color: var(--color-slate-500); }
+    .mm-search__treffer mark { background: #FEF3C7; color: inherit; border-radius: 2px; }
+    .mm-search__leer { padding: 0.625rem; font-size: 0.875rem; color: var(--color-slate-500); }
+
+    /* ============================================================
+       ASSISTENT (Schrittanzeige; die Abfolge steuert die App)
+       ============================================================ */
+    .mm-schritte { display: flex; gap: 0.375rem; list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: mm-schritt; }
+    .mm-schritte li {
+        flex: 1; padding-top: 0.5rem; border-top: 4px solid var(--color-slate-200);
+        font-size: 0.75rem; color: var(--color-slate-500); counter-increment: mm-schritt;
+    }
+    .mm-schritte li::before { content: counter(mm-schritt) " · "; font-weight: 700; }
+    .mm-schritte li[data-mm-status="erledigt"] { border-top-color: var(--color-secondary); }
+    .mm-schritte li[aria-current="step"] { border-top-color: var(--color-accent); color: var(--color-primary); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mm-btn, .mm-schalter input, .mm-schalter input::after { transition: none; }
+        .mm-field[data-mm-treffer] { animation: none; box-shadow: inset 0 0 0 2px var(--color-accent); }
+    }
+
+    @media print {
+        .mm-appbar, .mm-adminnav, .mm-savebar, .mm-search { display: none !important; }
+        .mm-admin { display: block; padding: 0; }
+    }

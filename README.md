@@ -10,6 +10,9 @@ Gemeinsame CSS-Basis für alle MayMent Web-Apps und die Homepage.
 | `mayment-base.css` | Reset, alle Utility-Klassen, Animationen, Print-Styles |
 | `mayment-fonts.css` | `@font-face`-Regeln für die selbst gehosteten Schriften (ab v1.4.0) |
 | `fonts/` | Schriftdateien (woff2) und Lizenztexte, je Familie ein Unterordner |
+| `mayment-components.css` | Bausteine für App-Rahmen und Verwaltung, Präfix `mm-` (ab v1.6.0, optional) |
+| `mayment-components.js` | Kleine Helfer zu den Bausteinen als ES-Modul ohne Abhängigkeiten (ab v1.6.0, optional) |
+| `referenz/index.html` | Referenzseite aller Bausteine mit erfundenen Inhalten |
 
 ## Einbindung
 
@@ -23,7 +26,8 @@ es werden keine Besucher-IPs an Dritte übertragen):
 | `https://ds.mayment.de/<datei>` | aktueller Stand von `main` | 5 Minuten |
 | `https://ds.mayment.de/vX.Y.Z/<datei>` | fester Stand eines Release-Tags | 1 Jahr, unveränderlich |
 
-Verfügbar sind `mayment-tokens.css`, `mayment-base.css`, `mayment-fonts.css` und `fonts/`.
+Verfügbar sind `mayment-tokens.css`, `mayment-base.css`, `mayment-fonts.css` und `fonts/`,
+ab v1.6.0 zusätzlich `mayment-components.css`, `mayment-components.js` und `referenz/`.
 
 ```html
 <head>
@@ -141,6 +145,49 @@ Quelle der Dateien: [Fontsource](https://fontsource.org) (`@fontsource/<familie>
 <div class="no-print">   <!-- wird beim Drucken ausgeblendet -->
 <div class="print-only"> <!-- wird nur beim Drucken angezeigt -->
 ```
+
+## Bausteine (ab v1.6.0)
+
+Gemeinsame Bausteine für den Rahmen jeder App und für die Verwaltung (Einstellungen). Sie sind **rein zusätzlich**:
+alle Klassen beginnen mit `mm-`. Apps, die die Datei nicht einbinden, ändern sich nicht. Die Datei liegt bewusst ohne
+Cascade-Layer (sonst hebeln Resets ohne Layer, etwa ein Tailwind-v3-Preflight, die Bausteine aus) und wird **vor** `mayment-base.css`
+geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die Bausteine.
+
+```html
+<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-tokens.css">
+<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-components.css">   <!-- vor base -->
+<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
+<script type="module" src="https://ds.mayment.de/v1.6.0/mayment-components.js"></script> <!-- optional -->
+```
+
+| Baustein | Klassen / Attribute | Helfer im Script |
+|---|---|---|
+| App-Leiste | `.mm-appbar` mit `__brand`, `__nav` (Fachmenü), `__aktionen`; `[data-mm-appbar-umschalter]` | Fachmenü auf dem Smartphone ein- und ausklappen |
+| Klapp- und Benutzermenü | `.mm-menu`, `.mm-menu__liste`, `.mm-menu__eintrag`; Knopf mit `data-mm-menu aria-controls` | Öffnen, Pfeiltasten, Escape, Klick außerhalb |
+| Verwaltung | `.mm-admin` (Seitenleiste + Inhalt), `.mm-adminnav`, `.mm-navgruppe[data-gruppe]`, `.mm-uebersicht`, `.mm-gruppenkarte` | – |
+| Gruppen | `data-gruppe="fachlich"`, `"stammdaten"`, `"technik"` (Farbmarke) | – |
+| Nicht berechtigt | `data-mm-berechtigt="nein"` oder `.mm-nicht-berechtigt` blendet aus | – |
+| Reiter | `.mm-tabs[role=tablist]`, `.mm-tab[role=tab][aria-controls]`; `data-mm-adresse="reiter"` | Umschalten, Pfeiltasten, Reiter in der Adresse |
+| Feldzeile | `.mm-field` mit `__titel`, `__hilfe`, `__marken`, `__schluessel`, `__wert`, `__vorgabe`, `__fehler`; `.mm-eingabe` + `__einheit`; `.mm-schalter`; `.mm-field__anzeige` (nur Anzeige) | Änderung markieren, `data-mm-vorgabe` + `[data-mm-zuruecksetzen]`, `fehler(feld, text)` |
+| Speicherleiste | `.mm-savebar` in `[data-mm-formular]`, `[data-mm-anzahl]`, `[data-mm-verwerfen]`, `[data-mm-speichern]` | Zählt Änderungen, Verwerfen |
+| Gegenüberstellung | `dialog.mm-dialog[data-mm-gegenueberstellung]` mit `[data-mm-vergleich]`, `[data-mm-bestaetigen]` | Tabelle alt → neu, dann Ereignis `mm:speichern` |
+| Suche | `.mm-search` mit `input[data-mm-suche="<id eines JSON-Index>"]` | Treffer, Tastatur, Taste `/`, springt zum Feld (auch in verborgene Reiter) |
+| Marken | `.mm-marke` + `--geaendert`, `--steuerlich`, `--pflicht`, `--server`, `--zugang` oder `[data-gruppe]` | – |
+| Weiteres | `.mm-btn` (`--primaer`, `--link`), `.mm-hinweis`, `.mm-schritte` (Assistent) | – |
+
+**Aufgabenteilung:** Das Design System liefert Aussehen und kleine Helfer. Speichern, Protokoll, Assistent und die
+Rechteprüfung bleiben Logik der App; `data-mm-berechtigt="nein"` blendet nur aus, entscheiden muss der Server.
+Beim Speichern feuert das Formular `mm:speichern` mit `detail.aenderungen` (`schluessel`, `titel`, `alt`, `neu`,
+`altAnzeige`, `neuAnzeige`); nach erfolgreichem Speichern ruft die App `formular(form).uebernehmen()` auf.
+
+```js
+import { formular, fehler, suche } from 'https://ds.mayment.de/v1.6.0/mayment-components.js';
+form.addEventListener('mm:speichern', async ev => { /* speichern, Protokoll */ formular(form).uebernehmen(); });
+```
+
+Das Script startet von selbst und arbeitet über Ereignis-Delegation, also auch mit Inhalten, die später entstehen (z. B. React).
+Mit `<html data-mm-manuell>` startet es nicht von selbst; dann `init()` aufrufen. Ohne Modul-Import steht es auch als
+`window.MaymentBausteine` bereit. Alle Beispiele: `referenz/index.html`.
 
 ## Projekt-Apps
 

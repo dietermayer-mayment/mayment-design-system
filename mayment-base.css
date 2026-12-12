@@ -6,7 +6,8 @@
  * Setzt mayment-tokens.css voraus.
  *
  * Einbindung (MayMent-eigene Auslieferung, ohne Dritt-CDN):
- * <link rel="stylesheet" href="https://ds.mayment.de/v1.5.0/mayment-base.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
+ * Bausteine (ab v1.6.0, optional): mayment-components.css VOR dieser Datei einbinden.
  *
  * WICHTIG — CSS-Kaskadenregel:
  * Alle @media-Breakpoint-Blöcke (sm:, md:, lg:) stehen am ENDE der Datei,

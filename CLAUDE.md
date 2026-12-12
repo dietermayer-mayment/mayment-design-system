@@ -2,9 +2,10 @@
 
 ## Zweck
 Gemeinsame CSS-Basis (Brand-Tokens + Utility-Klassen im Tailwind-Stil) für alle MayMent-Web-Apps und die geplante Homepage.
-Reines Stylesheet-Repo: keine Laufzeit, kein Build, keine Logos (nur Farben/Fonts/Abstände).
+Stylesheet-Repo ohne Build und ohne Logos (nur Farben/Fonts/Abstände). Ab v1.6.0 kommen Bausteine (`mayment-components.css`) und ein
+optionales kleines ES-Modul ohne Abhängigkeiten (`mayment-components.js`) dazu.
 Das Repo ist **öffentlich** (Voraussetzung für die Auslieferung über `https://ds.mayment.de/`, früher jsDelivr, und für Submodule in privaten Repos).
-Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (nur die drei CSS-Dateien und `fonts/`);
+Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (bis v1.5.0 nur die drei CSS-Dateien und `fonts/`; ab v1.6.0 müssen auch `mayment-components.css`, `mayment-components.js` und `referenz/` mitkommen);
 `/` = Stand `main` (5 min Cache), `/vX.Y.Z/` = Tag (1 Jahr, immutable).
 
 ## Wer nutzt es
@@ -15,7 +16,7 @@ Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Re
 
 Folge: Jede Änderung auf `main` wirkt **sofort** in den `main`-Apps (nach ca. 5 min Abholung + 5 min Cache). **Das ist so gewollt** (Entscheidung Dieter Mayer, 15.11.2026): Design-Änderungen sollen ohne Einzelfreigabe direkt in diesen Apps ankommen. Deshalb gilt: Breaking Changes vermeiden, vor dem Push auf `main` die Auswirkung auf die `@main`-Apps bedenken.
 
-## Tech-Stack & Struktur
+Plain CSS (Custom Properties) plus ab v1.6.0 ein optionales ES-Modul ohne Abhängigkeiten; kein package.json, kein Build, keine CI.
 Nur plain CSS (Custom Properties), kein package.json, kein Node, keine Tests, kein Linter, keine CI.
 ```
 mayment-tokens.css   :root-Variablen: Farben, Slate-Skala, Fonts, Spacing, Radius, Schatten, Transitions
@@ -23,6 +24,10 @@ mayment-base.css     Reset/Base, Utility-Klassen, Animationen, Hover/Group-Hover
                      @media print (no-print/print-only), danach Responsive-Blöcke sm/md/lg
 mayment-fonts.css    @font-face für die selbst gehosteten Schriften (relative Pfade auf fonts/)
 fonts/<familie>/     woff2-Dateien + OFL.txt je Schriftfamilie
+mayment-components.css  Bausteine mit Präfix mm-, ohne Layer, vor base laden (App-Leiste, Menü, Verwaltung, Reiter, Feldzeile,
+                     Speicherleiste, Gegenüberstellung, Suche, Marken)
+mayment-components.js   optionale Helfer (ES-Modul, keine Abhängigkeiten, data-Attribute, Ereignis-Delegation)
+referenz/index.html  Referenzseite aller Bausteine, nur erfundene Inhalte
 README.md            Einbindung, Farb-/Font-Tabellen, Klassenbeispiele, Liste der Apps
 ```
 - `mayment-base.css` setzt `mayment-tokens.css` voraus (Reihenfolge: tokens, base, App-CSS).
@@ -47,6 +52,11 @@ oder in einer nutzenden App gegentesten (z. B. Submodul auf den neuen Commit set
 - Brand-Werte nur in `mayment-tokens.css` ändern; Utilities referenzieren `var(--…)`.
 - Nur **additive** Änderungen in Minor/Patch; Umbenennen/Entfernen von Klassen oder Tokens bricht `@main`-Consumer.
 - README-Tabelle „Projekt-Apps“ nennt nur die öffentlich erreichbaren Apps; interne Projekte nicht namentlich ins öffentliche README.
+- **Bausteine:** neue Klassen nur mit Präfix `mm-`, ohne Cascade-Layer (sonst gewinnen Resets ohne Layer), Einbindung vor `mayment-base.css`;
+  Selektoren flach halten (eine Klasse), damit Utilities und App-CSS sie überschreiben können. Das Script bleibt ohne
+  Abhängigkeiten und ohne Build; Speichern, Protokoll, Assistent und Rechteprüfung gehören in die App, nicht ins DS.
+  Referenzseite und Beispiele nur mit erfundenen Inhalten (z. B. „Musterfirma GmbH“). Prüfen: `python3 -m http.server` im Repo,
+  dann `referenz/index.html` im Browser (Desktop und Smartphone, Tastatur, Konsole ohne Fehler).
 - Umgebungsvariablen/Secrets: keine im Projekt; Repo ist öffentlich, also niemals Zugangsdaten oder interne Infos committen.
 
 ## Anforderungen & Dokumentation
