@@ -507,8 +507,7 @@
        Pflichthinweise (z. B. zu KI-Antworten) gehören nicht in die Zeile, sondern als .mm-hinweiszeile davor.
        Variante mm-footer--ohne-version für Anmeldeseiten: nur „© Jahr Firma · Datenschutz · Impressum“
        (Versionszeile weglassen; die Klasse blendet sie zusätzlich aus, falls sie doch im Markup steht).
-       Variante mm-footer--kunde für öffentliche Kundenseiten: „© Jahr Firma · Datenschutz · Impressum · Version & Lizenzen“,
-       der letzte Link dezent (a.mm-footer__dezent), ohne Versionszeile und Hash; die stehen erst auf der Lizenzseite.
+       Variante mm-footer--kunde für öffentliche Kundenseiten: kompakt im Stil der Homepage, eigener Aufbau (siehe unten).
        ============================================================ */
     .mm-footer {
         margin-top: auto;
@@ -532,10 +531,6 @@
     .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
     .mm-footer a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
     .mm-footer--ohne-version .mm-footer__version { display: none; }
-    .mm-footer--kunde .mm-footer__version { display: none; }
-    .mm-footer__links a.mm-footer__dezent { font-weight: 400; color: rgba(255, 255, 255, 0.7); }
-    .mm-footer__links a.mm-footer__dezent:hover { color: var(--color-white); }
-    .mm-footer--hell .mm-footer__links a.mm-footer__dezent { color: var(--color-slate-500); }
     /* Helle Fassung, z. B. unter Verwaltungsseiten */
     .mm-footer--hell { background: transparent; color: var(--color-slate-500); border-top: 1px solid var(--color-slate-200); }
     .mm-footer--hell .mm-footer__version { color: var(--color-slate-500); }
@@ -547,6 +542,47 @@
         .mm-footer__innen { flex-direction: column; text-align: center; gap: 0.375rem; padding: 1rem; }
         .mm-footer__links { margin-left: 0; justify-content: center; }
     }
+    /* ------------------------------------------------------------
+       Kunden-Fußzeile (mm-footer--kunde): kompakt im Stil der Homepage, Werte aus deren Fußzeile
+       (Goldlinie, max. 1200 px, weißes Logo 150 px breit, Leitspruch, Links, Unterzeile); Abstände kompakter.
+       Ohne Versionszeile und Hash; die stehen auf der Seite „Version & Lizenzen“.
+       <footer class="mm-footer mm-footer--kunde">
+         <div class="mm-footer__oben">
+           <div class="mm-footer__marke"><a href="https://…/"><img src="(weißes Logo aus dem Styleguide)" alt="…"></a>
+             <span class="mm-footer__leitspruch">Klar. Sicher. Zukunftsfähig.</span></div>
+           <nav class="mm-footer__kontakt" aria-label="Kontakt"><a href="…/kennenlernen/">Kennenlerngespräch buchen</a>
+             <a href="mailto:…">…</a><a href="https://…/">Zur Webseite →</a></nav>
+         </div>
+         <div class="mm-footer__unten"><span>© 2026 Musterfirma GmbH</span><a href="…">Impressum</a><a href="…">Datenschutz</a>
+           <a href="…">Version &amp; Lizenzen</a></div>
+       </footer>
+       ------------------------------------------------------------ */
+    .mm-footer--kunde { padding: 2rem 1.5rem 0; font-family: 'Open Sans', var(--font-body); }
+    .mm-footer__oben, .mm-footer__unten { max-width: 1200px; margin-inline: auto; }
+    .mm-footer__oben { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+    .mm-footer__marke { display: flex; align-items: center; gap: 1rem; }
+    .mm-footer__marke a { display: block; }
+    .mm-footer__marke img { display: block; width: 150px; height: auto; }
+    .mm-footer__leitspruch {
+        font: italic 700 0.6875rem/1.3 var(--font-brand); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);
+    }
+    .mm-footer__kontakt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+    .mm-footer__kontakt a { font-size: 0.875rem; color: rgba(255, 255, 255, 0.68); text-decoration: none; transition: color 0.2s ease; }
+    .mm-footer__kontakt a:hover { color: var(--color-accent); }
+    .mm-footer__unten {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0;
+        margin-top: 1.5rem; padding: 1.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font: 400 0.8125rem/1.5 var(--font-data); color: rgba(255, 255, 255, 0.42); text-align: center;
+    }
+    .mm-footer__unten a { color: rgba(255, 255, 255, 0.42); text-decoration: none; transition: color 0.2s; }
+    .mm-footer__unten a:hover { color: var(--color-accent); }
+    .mm-footer__unten > * + *::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.42); }
+    @media (max-width: 767px) {
+        .mm-footer__oben { flex-direction: column; text-align: center; }
+        .mm-footer__marke { flex-direction: column; gap: 0.5rem; }
+        .mm-footer__kontakt { justify-content: center; }
+    }
+
     /* Pflichthinweis über der Fußzeile */
     .mm-hinweiszeile {
         max-width: 80rem; margin: 1.5rem auto 0; padding: 0 1rem 0.75rem;
