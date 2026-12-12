@@ -496,7 +496,8 @@
 
     /* ============================================================
        FUSSZEILE
-       Links „© Jahr Firma“, dann ⓘ + Versionszeile als Link auf „Version & Lizenzen“, rechts Datenschutz · Impressum.
+       Drei Spalten: links „© Jahr Firma“, mittig ⓘ + Versionszeile als Link auf „Version & Lizenzen“, rechts Datenschutz · Impressum;
+       auf dem Handy untereinander und zentriert.
        „Version & Lizenzen“ steht oben nur im Benutzermenü, unten nur als dieser Link.
        <footer class="mm-footer"><div class="mm-footer__innen">
          <span class="mm-footer__copy">© 2026 Musterfirma GmbH</span>
@@ -519,6 +520,11 @@
         display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem;
         max-width: 80rem; margin: 0 auto; padding: 0.875rem 1rem;
     }
+    /* App-Fußzeile: drei Spalten – links „© Jahr Firma“, mittig ⓘ + Versionszeile, rechts „Datenschutz · Impressum“ */
+    .mm-footer:not(.mm-footer--kunde) .mm-footer__innen { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .mm-footer:not(.mm-footer--kunde) .mm-footer__copy { grid-column: 1; justify-self: start; }
+    .mm-footer:not(.mm-footer--kunde) .mm-footer__version { grid-column: 2; justify-self: center; text-align: center; }
+    .mm-footer:not(.mm-footer--kunde) .mm-footer__links { grid-column: 3; justify-self: end; margin-left: 0; }
     .mm-footer__copy { white-space: nowrap; }
     .mm-footer__version {
         font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; overflow-wrap: anywhere;
@@ -539,6 +545,7 @@
     .mm-footer--hell .mm-footer__links a:hover { color: var(--color-primary); }
     .mm-footer--hell .mm-footer__links a + a::before { color: var(--color-slate-400); }
     @media (max-width: 767px) {
+        .mm-footer:not(.mm-footer--kunde) .mm-footer__innen { display: flex; }
         .mm-footer__innen { flex-direction: column; text-align: center; gap: 0.375rem; padding: 1rem; }
         .mm-footer__links { margin-left: 0; justify-content: center; }
     }
