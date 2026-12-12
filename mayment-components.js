@@ -10,6 +10,7 @@
  * Mit <html data-mm-manuell> startet nichts von selbst; dann init() aufrufen.
  *
  * Helfer:  Klappmenüs · Menü-Umschalter der App-Leiste · Reiter (Tastatur, Adresse) · Kopieren
+ *          ab v1.7.0: meldung() (statt alert) · bestaetigen() (statt confirm)
  *          Änderungsmarkierung, Speicherleiste, Gegenüberstellung alt → neu
  *          Fehler am Feld · Suche mit Taste „/“
  * Nicht enthalten (Logik der App): Speichern, Protokoll, Assistent, Rechteprüfung.
@@ -388,6 +389,88 @@ async function kopieren(knopf) {
 }
 
 /* ============================================================
+   MELDUNGEN (ab v1.7.0)
+   meldung('Gespeichert.')                                → Erfolg, verschwindet nach 4 s
+   meldung('Neue Pauschalen gelten ab 01.01.', { art: 'hinweis' })
+   meldung('Speichern fehlgeschlagen: …', { art: 'fehler' }) → bleibt stehen, bis man sie schließt
+   Statt alert(). Fehler, die ein Feld betreffen, gehören an das Feld (fehler()), nicht in eine Meldung.
+   ============================================================ */
+function meldungsbereich() {
+    let b = document.querySelector('.mm-toasts');
+    if (!b) {
+        b = document.createElement('div');
+        b.className = 'mm-toasts';
+        b.setAttribute('aria-live', 'polite');
+        document.body.appendChild(b);
+    }
+    return b;
+}
+export function meldung(text, { art = 'erfolg', dauer } = {}) {
+    const t = document.createElement('div');
+    t.className = `mm-toast mm-toast--${art}`;
+    if (art === 'fehler') t.setAttribute('role', 'alert');
+    const inhalt = document.createElement('div');
+    inhalt.className = 'mm-toast__text';
+    inhalt.textContent = text;
+    const zu = document.createElement('button');
+    zu.type = 'button'; zu.className = 'mm-toast__zu'; zu.setAttribute('aria-label', 'Meldung schließen'); zu.textContent = '×';
+    const weg = () => t.remove();
+    zu.addEventListener('click', weg);
+    t.append(inhalt, zu);
+    meldungsbereich().appendChild(t);
+    const ms = dauer ?? (art === 'fehler' ? 0 : art === 'hinweis' ? 6000 : 4000);
+    if (ms > 0) setTimeout(weg, ms);
+    return weg;
+}
+
+/* ============================================================
+   BESTÄTIGEN (ab v1.7.0)
+   if (await bestaetigen({ titel: 'Betriebsstelle „Nord“ löschen?', text: 'Die Betriebsstelle und ihre 12 Zuordnungen
+       werden entfernt.', rueckgaengig: 'Nicht rückgängig zu machen.', tat: 'Löschen', gefahr: true })) { … }
+   Titel als Frage, Text in Klartext (was passiert), Rückweg genannt, der Knopf nennt die Tat. Escape = Abbrechen.
+   Bei gefahr liegt der Fokus zuerst auf „Abbrechen“.
+   ============================================================ */
+export function bestaetigen({ titel, text = '', rueckgaengig = '', tat = 'Bestätigen', abbrechen = 'Abbrechen', gefahr = false } = {}) {
+    return new Promise(aufloesen => {
+        const d = document.createElement('dialog');
+        d.className = 'mm-dialog';
+        const tid = id(d, 'mm-bestaetigen') + '-titel';
+        d.setAttribute('aria-labelledby', tid);
+        d.innerHTML = `<div class="mm-dialog__kopf"><h2 id="${tid}"></h2></div><div class="mm-dialog__inhalt"></div>`
+            + `<div class="mm-dialog__fuss"><button type="button" class="mm-btn" data-wahl="nein"></button>`
+            + `<button type="button" class="mm-btn ${gefahr ? 'mm-btn--gefahr' : 'mm-btn--primaer'}" data-wahl="ja"></button></div>`;
+        d.querySelector('h2').textContent = titel ?? '';
+        const inhalt = d.querySelector('.mm-dialog__inhalt');
+        for (const absatz of [].concat(text).filter(Boolean)) {
+            const p = document.createElement('p'); p.className = 'mm-dialog__text'; p.textContent = absatz; inhalt.appendChild(p);
+        }
+        if (rueckgaengig) { const p = document.createElement('p'); p.className = 'mm-dialog__rueckweg'; p.textContent = rueckgaengig; inhalt.appendChild(p); }
+        d.querySelector('[data-wahl="nein"]').textContent = abbrechen;
+        d.querySelector('[data-wahl="ja"]').textContent = tat;
+        let ergebnis = false;
+        d.addEventListener('click', ev => {
+            const b = ev.target.closest('[data-wahl]');
+            if (b) { ergebnis = b.dataset.wahl === 'ja'; d.close(); }
+        });
+        d.addEventListener('close', () => { d.remove(); aufloesen(ergebnis); });
+        document.body.appendChild(d);
+        d.showModal();
+        d.querySelector(gefahr ? '[data-wahl="nein"]' : '[data-wahl="ja"]').focus();
+    });
+}
+
+/* ============================================================
+   TABELLE: Zeilenklick (ab v1.7.0)
+   zeile.addEventListener('click', ev => { if (zeilenklickErlaubt(ev)) … });
+   false, wenn der Klick aus einem Knopf, Link, Feld, dem Aufklapp-Knopf, dem Detailbereich oder den Aktionen kommt:
+   Arbeitsschritte im aufgeklappten Bereich klappen die Zeile nie zu und lösen keinen Zeilenklick aus.
+   ============================================================ */
+export function zeilenklickErlaubt(ev) {
+    const t = ev.target;
+    return !(t.closest && t.closest('button, a, input, select, textarea, label, .mm-table__details, .mm-table__aktionen, .mm-table__aktionsspalte, .mm-table__auf'));
+}
+
+/* ============================================================
    START
    ============================================================ */
 export function init(wurzel = document) {
@@ -503,7 +586,7 @@ export function init(wurzel = document) {
     });
 }
 
-const api = { init, formular, fehler, suche };
+const api = { init, formular, fehler, suche, meldung, bestaetigen, zeilenklickErlaubt };
 if (typeof window !== 'undefined') window.MaymentBausteine = api;
 if (typeof document !== 'undefined' && !document.documentElement.hasAttribute('data-mm-manuell')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());

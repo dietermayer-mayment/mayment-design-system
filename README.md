@@ -14,6 +14,8 @@ Gemeinsame CSS-Basis für alle MayMent Web-Apps und die Homepage.
 | `mayment-components.js` | Kleine Helfer zu den Bausteinen als ES-Modul ohne Abhängigkeiten (ab v1.6.0, optional) |
 | `referenz/index.html` | Referenzseite aller Bausteine mit erfundenen Inhalten (dazu `referenz/anmeldung.html`) |
 | `vorlagen/anmeldung.html` | Eigenständige Anmeldeseite ohne JS und ohne externe Dateien, mit Platzhaltern (ab v1.6.0) |
+| `mayment-format.js`, `mayment-tabelle.js`, `mayment-symbole.js` | Formatierer, Tabellen-Logik und Linien-Symbole als ES-Module ohne Abhängigkeiten (ab v1.7.0) |
+| `vorlagen/fehler.html` | Eigenständige Fehlerseite mit Platzhaltern (ab v1.7.0) |
 
 ## Einbindung
 
@@ -193,6 +195,22 @@ form.addEventListener('mm:speichern', async ev => { /* speichern, Protokoll */ f
 Das Script startet von selbst und arbeitet über Ereignis-Delegation, also auch mit Inhalten, die später entstehen (z. B. React).
 Mit `<html data-mm-manuell>` startet es nicht von selbst; dann `init()` aufrufen. Ohne Modul-Import steht es auch als
 `window.MaymentBausteine` bereit. Alle Beispiele: `referenz/index.html`.
+
+## Ab v1.7.0: Tabelle, Formate, Symbole, Meldungen
+
+| Datei / Baustein | Inhalt |
+|---|---|
+| `mayment-format.js` | Formatierer (ES-Modul, ohne DOM): `datum`, `zeitpunkt` („09.12.2026, 14:05 Uhr“, mit `{ zone: true }` „(MEZ)“), `uhrzeit`, `betrag` („1.234,50 €“), `zahl` (mit `einheit`), `prozent`, `csvZahl` („1234,50“). Immer Europe/Berlin und de-DE, unabhängig vom Browser. Zeitpunkte mit Zone liefern; Werte ohne Zone gelten als UTC, reine Daten („JJJJ-MM-TT“) bleiben Kalendertage. |
+| `mayment-tabelle.js` | Tabellen-Logik als reine Funktionen: `auswerten` (Suche + Filter + Sortierung), `sortierungUmschalten` (Umschalt-Klick für mehrere), `sortStatus` (aria-sort, Rang), `ansichtPruefen`/`vorgabeAnsicht` (gespeicherte Ansicht je Benutzer, Format `{ version: 1, spalten, filter, sortierung, suche }`), `aufklappenUmschalten`/`alleAufklappen`, `zaehler` („N von M“), `auswahlWerte`, `csv` (Semikolon, UTF-8 mit BOM, Zahlen mit Komma). Die Hülle (Vue, React, Blade) baut jede App selbst; Beispiel in Vanilla-JS: `referenz/tabelle-beispiel.js`. |
+| `mm-table` | Aussehen: Werkzeugleiste (`__werkzeuge`, `__zaehler`), Kopf mit `.mm-table__sort` und `aria-sort`, Filterzeile, Zahlenspalten `.mm-table__zahl` (rechtsbündig, gleich breite Ziffern), aufklappbare Zeilen (`.mm-table__aufknopf[aria-expanded]` + `tr.mm-table__details`), Detailbereich in Abschnitten (`__abschnitt`, `__abschnittkopf`, `__abschnittstitel`), Posten-Karten (`.mm-posten`, `__karte`, `__symbol`, `__titel`, `__betrag`, `__chip`, `__vorschau`), Aktionen (`__aktionen` rechts im Abschnitt, Spalte `__aktionsspalte` mit dem nächsten Schritt und Menü „⋯“ `__mehr`), Zustände (`__zustand[data-mm-zustand=laden\|leer\|keine-treffer]`). Handy: Zeilen werden Karten (erste Datenspalte `__titel`, Beschriftung aus `data-label`), Knopf „Einzelheiten“ unter der Karte. |
+| `mayment-symbole.js` | Linien-Symbole statt Emojis (`symbol('auge')`, gleiche Größe 1em und Strichstärke 2, `currentColor`): info, mehr, beleg, auge, qr, haken, schliessen, stift, papierkorb, pfeil-rechts, download, warnung, kalender, suche, zahnrad, person, menue, schloss. |
+| `meldung()` | in `mayment-components.js`: Hinweis unten statt `alert()`. Erfolg verschwindet von selbst („Gespeichert.“), Fehler bleiben stehen, bis man sie schließt (`role=alert`). Fehler zu einem Feld gehören an das Feld (`fehler()`). |
+| `bestaetigen()` | in `mayment-components.js`: `await bestaetigen({ titel, text, rueckgaengig, tat, gefahr })` → `true`/`false`. Titel als Frage, Klartext, Rückweg genannt, der Knopf nennt die Tat. Gefährliche Knöpfe sind sonst rot umrandet (`.mm-btn--gefahr`), voll rot nur im Dialog. |
+| `zeilenklickErlaubt(ev)` | in `mayment-components.js`: Klicks aus Knöpfen, Feldern, Detailbereich oder Aktionen lösen keinen Zeilenklick aus. |
+| `.mm-probelauf` | Gelbes Band oben „Probelauf: Es wird nichts geschrieben“, dazu `.mm-probelauf-marke` an Knöpfen. |
+| `vorlagen/fehler.html` | Eigenständige Fehlerseite (403, 404, 419, 500, 503) ohne JS und ohne externe Dateien, mit Platzhaltern und Textvorschlägen; Fehlerkennung mit Uhrzeit, keine Version. |
+
+Prüfung der Module: `node pruefung/module.test.mjs` (am besten zusätzlich mit `TZ=America/New_York`). Referenzen: `referenz/tabelle.html`.
 
 ## Projekt-Apps
 

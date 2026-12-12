@@ -5,7 +5,7 @@ Gemeinsame CSS-Basis (Brand-Tokens + Utility-Klassen im Tailwind-Stil) für alle
 Stylesheet-Repo ohne Build und ohne Logos (nur Farben/Fonts/Abstände). Ab v1.6.0 kommen Bausteine (`mayment-components.css`) und ein
 optionales kleines ES-Modul ohne Abhängigkeiten (`mayment-components.js`) dazu.
 Das Repo ist **öffentlich** (Voraussetzung für die Auslieferung über `https://ds.mayment.de/`, früher jsDelivr, und für Submodule in privaten Repos).
-Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (bis v1.5.0 nur die drei CSS-Dateien und `fonts/`; ab v1.6.0 müssen auch `mayment-components.css`, `mayment-components.js`, `referenz/` und `vorlagen/` mitkommen);
+Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (bis v1.5.0 nur die drei CSS-Dateien und `fonts/`; ab v1.6.0 müssen auch `mayment-components.css`, `mayment-components.js`, `referenz/` und `vorlagen/` mitkommen, ab v1.7.0 zusätzlich `mayment-format.js`, `mayment-tabelle.js`, `mayment-symbole.js`);
 `/` = Stand `main` (5 min Cache), `/vX.Y.Z/` = Tag (1 Jahr, immutable).
 
 ## Wer nutzt es
@@ -30,6 +30,12 @@ mayment-components.js   optionale Helfer (ES-Modul, keine Abhängigkeiten, data-
 referenz/index.html  Referenzseite aller Bausteine, nur erfundene Inhalte
 referenz/anmeldung.html  Referenz der Anmeldeseite (mm-login)
 vorlagen/anmeldung.html  eigenständige Anmeldeseite ohne JS/externe Dateien mit Platzhaltern (für vorgeschaltete Anmelde-Dienste)
+mayment-format.js    Formatierer (ab v1.7.0): Datum, Zeitpunkt, Betrag, Zahl, CSV; immer Europe/Berlin, de-DE
+mayment-tabelle.js   Tabellen-Logik (ab v1.7.0): reine Funktionen ohne DOM (suchen, filtern, sortieren, aufklappen, Ansicht, CSV)
+mayment-symbole.js   Linien-Symbole (ab v1.7.0), SVG in currentColor, statt Emojis
+referenz/tabelle.html + tabelle-beispiel.js  Referenz mm-table mit Beispiel-Hülle in Vanilla-JS
+vorlagen/fehler.html eigenständige Fehlerseite (ab v1.7.0)
+pruefung/module.test.mjs  Prüfung der reinen Module mit Node (ohne Abhängigkeiten)
 README.md            Einbindung, Farb-/Font-Tabellen, Klassenbeispiele, Liste der Apps
 ```
 - `mayment-base.css` setzt `mayment-tokens.css` voraus (Reihenfolge: tokens, base, App-CSS).
@@ -54,6 +60,9 @@ oder in einer nutzenden App gegentesten (z. B. Submodul auf den neuen Commit set
 - Brand-Werte nur in `mayment-tokens.css` ändern; Utilities referenzieren `var(--…)`.
 - Nur **additive** Änderungen in Minor/Patch; Umbenennen/Entfernen von Klassen oder Tokens bricht `@main`-Consumer.
 - README-Tabelle „Projekt-Apps“ nennt nur die öffentlich erreichbaren Apps; interne Projekte nicht namentlich ins öffentliche README.
+- **Module ab v1.7.0** (`mayment-format.js`, `mayment-tabelle.js`, `mayment-symbole.js`): ohne DOM, ohne Abhängigkeiten, nur relative Importe
+  untereinander. Vor jedem Push `node pruefung/module.test.mjs` grün, zusätzlich mit `TZ=America/New_York` und `TZ=Asia/Tokyo`.
+  Gefährliche Knöpfe außerhalb des Bestätigen-Dialogs nur rot umrandet; Symbole nur aus `mayment-symbole.js`, keine Emojis.
 - **Bausteine:** neue Klassen nur mit Präfix `mm-`, ohne Cascade-Layer (sonst gewinnen Resets ohne Layer), Einbindung vor `mayment-base.css`;
   Selektoren flach halten (eine Klasse), damit Utilities und App-CSS sie überschreiben können. Das Script bleibt ohne
   Abhängigkeiten und ohne Build; Speichern, Protokoll, Assistent und Rechteprüfung gehören in die App, nicht ins DS.

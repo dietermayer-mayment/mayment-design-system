@@ -4,7 +4,8 @@
  * ============================================================
  * Gemeinsame Bausteine für App-Rahmen und Verwaltung (ab v1.6.0):
  * App-Leiste, Benutzermenü, Verwaltungs-Seitenleiste mit Übersicht,
- * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken, Fußzeile, Info-Symbol, Anmeldeseite.
+ * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken, Fußzeile, Info-Symbol, Anmeldeseite;
+ * ab v1.7.0 Tabelle (mm-table), Meldungen (mm-toast), Bestätigen, Probelauf-Band.
  *
  * Setzt mayment-tokens.css voraus. Rein zusätzlich: alle Klassen beginnen mit „mm-“.
  * Bewusst OHNE Cascade-Layer: Stile ohne Layer schlagen jeden Layer, so könnten
@@ -493,6 +494,9 @@
        ============================================================ */
     .mm-icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: -0.125em; }
     .mm-icon-info { stroke-width: 2; }
+    /* Weitere Linien-Symbole (gleiche Größe und Strichstärke, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 2,
+       stroke-linecap/-linejoin round); Pfade siehe README „Symbole“: mehr (⋯), beleg, auge (Vorschau), qr, haken, schliessen,
+       stift (bearbeiten), papierkorb (löschen), pfeil-rechts, download, warnung. Kein Emoji. */
 
     /* ============================================================
        FUSSZEILE
@@ -647,12 +651,227 @@
     .mm-schritte li[data-mm-status="erledigt"] { border-top-color: var(--color-secondary); }
     .mm-schritte li[aria-current="step"] { border-top-color: var(--color-accent); color: var(--color-primary); font-weight: 600; }
 
+    /* ============================================================
+       TABELLE (mm-table, ab v1.7.0)
+       Logik (suchen, filtern, sortieren, aufklappen, CSV) in mayment-tabelle.js, Darstellung baut die App.
+       <div class="mm-table">
+         <div class="mm-table__werkzeuge"> Suche · Zähler (.mm-table__zaehler) · Knöpfe (Spalten, CSV, Alle auf-/zuklappen) </div>
+         <div class="mm-table__rahmen"><table class="mm-table__tabelle">
+           <thead><tr><th aria-sort="ascending"><button class="mm-table__sort">Titel<span class="mm-table__sortpfeil"></span></button></th>…</tr>
+                  <tr class="mm-table__filterzeile"><th><input …></th>…</tr></thead>
+           <tbody><tr class="mm-table__zeile">
+                    <td class="mm-table__auf"><button class="mm-table__aufknopf" aria-expanded="false" aria-controls="d1">
+                      <span class="mm-table__pfeil" aria-hidden="true">▸</span><span class="mm-table__auftext">Einzelheiten</span></button></td>
+                    <td data-label="Titel">…</td><td class="mm-table__zahl" data-label="Betrag">…</td></tr>
+                  <tr class="mm-table__details" id="d1" hidden><td colspan="…">… (auch eine innere Tabelle)</td></tr></tbody>
+         </table></div>
+         <div class="mm-table__zustand">Wird geladen … | Keine Einträge … | Keine Treffer …</div>
+       </div>
+       Handy (< 768 px): Zeilen werden Karten, erste Datenspalte als Titel, Knopf „Einzelheiten“ unter der Karte.
+       ============================================================ */
+    .mm-table { font-family: var(--font-body); color: var(--color-primary); }
+    .mm-table__werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+    .mm-table__werkzeuge .mm-search { flex: 1 1 16rem; max-width: 24rem; }
+    .mm-table__zaehler { font-size: 0.875rem; color: var(--color-slate-500); font-variant-numeric: tabular-nums; margin-right: auto; }
+    .mm-table__rahmen {
+        overflow-x: auto; background: var(--color-white);
+        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    }
+    .mm-table__tabelle { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .mm-table__tabelle th, .mm-table__tabelle td { padding: 0.5625rem 0.75rem; text-align: left; vertical-align: top; }
+    .mm-table__tabelle thead th {
+        position: sticky; top: 0; z-index: 1; background: var(--color-slate-50);
+        border-bottom: 1px solid var(--color-slate-200); font-weight: 600; font-size: 0.8125rem; color: var(--color-slate-600); white-space: nowrap;
+    }
+    .mm-table__tabelle tbody tr.mm-table__zeile + tr.mm-table__zeile td,
+    .mm-table__tabelle tbody tr.mm-table__details + tr.mm-table__zeile td { border-top: 1px solid var(--color-slate-100); }
+    .mm-table__tabelle tbody tr.mm-table__zeile:hover td { background: var(--color-slate-50); }
+    .mm-table__zahl, .mm-table__tabelle th.mm-table__zahl { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mm-table__tabelle th.mm-table__zahl .mm-table__sort { justify-content: flex-end; }
+
+    .mm-table__sort {
+        display: inline-flex; align-items: center; gap: 0.25rem; width: 100%;
+        padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: inherit;
+    }
+    .mm-table__sort:hover { color: var(--color-primary); }
+    .mm-table__sortpfeil { width: 0.75rem; text-align: center; color: var(--color-slate-400); }
+    .mm-table__sortpfeil::before { content: "↕"; font-size: 0.75rem; opacity: 0.5; }
+    th[aria-sort="ascending"] .mm-table__sortpfeil::before  { content: "▲"; opacity: 1; color: var(--color-secondary); font-size: 0.625rem; }
+    th[aria-sort="descending"] .mm-table__sortpfeil::before { content: "▼"; opacity: 1; color: var(--color-secondary); font-size: 0.625rem; }
+    .mm-table__sortrang {
+        display: inline-grid; place-items: center; min-width: 1rem; height: 1rem; padding: 0 0.25rem; border-radius: 999px;
+        background: var(--color-secondary); color: var(--color-white); font-size: 0.625rem; font-weight: 700;
+    }
+
+    .mm-table__filterzeile th { padding-top: 0.375rem; padding-bottom: 0.5rem; background: var(--color-white); top: auto; position: static; }
+    .mm-table__filterzeile input, .mm-table__filterzeile select {
+        width: 100%; min-width: 6rem; min-height: 1.875rem; padding: 0.25rem 0.5rem;
+        border: 1px solid var(--color-slate-300); border-radius: var(--radius-sm); background: var(--color-white);
+        font: 400 0.8125rem/1.3 var(--font-body); color: var(--color-primary);
+    }
+    .mm-table__filterzeile input:focus, .mm-table__filterzeile select:focus { outline: none; border-color: var(--color-secondary); box-shadow: var(--mm-fokus); }
+
+    .mm-table__auf { width: 2.25rem; padding-right: 0 !important; }
+    .mm-table__aufknopf {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+        min-width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius-sm);
+        background: none; color: var(--color-slate-500); cursor: pointer; font: 600 0.8125rem/1 var(--font-body);
+    }
+    .mm-table__aufknopf:hover { background: var(--color-slate-100); color: var(--color-primary); }
+    .mm-table__aufknopf:focus-visible { outline: none; box-shadow: var(--mm-fokus); }
+    .mm-table__pfeil { display: inline-block; transition: transform 0.15s ease; }
+    .mm-table__aufknopf[aria-expanded="true"] .mm-table__pfeil { transform: rotate(90deg); }
+    .mm-table__auftext {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .mm-table__details[hidden] { display: none; }
+    .mm-table__details > td { background: var(--color-slate-50); border-top: 1px dashed var(--color-slate-200); padding: 0.75rem 1rem 0.875rem 2.75rem; }
+    .mm-table__details .mm-table__tabelle { background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-md); }
+    .mm-table__details .mm-table__tabelle thead th { position: static; }
+
+    /* Arbeitsschritte: Knopfleiste unten rechts im Detailbereich, optional kurze Aktionen am Zeilenende.
+       Klicks dort klappen die Zeile nie zu und lösen keinen Zeilenklick aus (zeilenklickErlaubt() in mayment-components.js).
+       Sichtbarkeit nach Recht: data-mm-berechtigt="nein" blendet aus, entscheiden muss der Server. Folgenreiches über bestaetigen(). */
+    .mm-table__aktionen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+    .mm-table__aktionsspalte { width: 1%; white-space: nowrap; text-align: right !important; }
+    .mm-table__aktionsspalte .mm-btn { min-height: 1.875rem; padding: 0.25rem 0.625rem; font-size: 0.8125rem; }
+    .mm-table__aktionsspalte .mm-btn + .mm-btn { margin-left: 0.25rem; }
+
+    /* Detailbereich in Abschnitten: kleine Überschrift links, Aktionen des Abschnitts rechts */
+    .mm-table__abschnitt + .mm-table__abschnitt { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--color-slate-200); }
+    .mm-table__abschnittkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
+    .mm-table__abschnittstitel {
+        margin: 0; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate-500);
+    }
+    .mm-table__abschnittkopf .mm-table__aktionen { margin-top: 0; }
+
+    /* Posten als Karten im Raster: zwei Spalten, mobil eine (Symbol, Titel, Betrag, Kennung als Chip, Vorschau) */
+    .mm-posten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .mm-posten__karte {
+        display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "symbol titel betrag" "symbol chip vorschau";
+        align-items: center; gap: 0.125rem 0.75rem; padding: 0.625rem 0.75rem;
+        background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-md);
+    }
+    .mm-posten__symbol { grid-area: symbol; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--color-slate-100); color: var(--color-secondary); }
+    .mm-posten__symbol .mm-icon { width: 1.125rem; height: 1.125rem; }
+    .mm-posten__titel { grid-area: titel; font-weight: 600; overflow-wrap: anywhere; }
+    .mm-posten__betrag { grid-area: betrag; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    .mm-posten__chip {
+        grid-area: chip; justify-self: start; padding: 0 0.5rem; border-radius: 999px; background: var(--color-slate-100); color: var(--color-slate-600);
+        font: 600 0.6875rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .mm-posten__vorschau { grid-area: vorschau; justify-self: end; }
+    @media (max-width: 767px) { .mm-posten { grid-template-columns: minmax(0, 1fr); } }
+
+    /* Zeilenspalte „Aktion“: nur der nächste Schritt, dazu ein Menü „⋯“ (Knopf .mm-table__mehr mit mm-icon) */
+    .mm-table__mehr { display: inline-grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; vertical-align: middle; }
+    .mm-table__mehr .mm-icon { width: 1rem; height: 1rem; }
+    .mm-table__aktionsspalte .mm-menu { display: inline-block; text-align: left; }
+
+    /* Ein fester Kopf darf nichts verdecken: Sprungziele halten Abstand zu App-Leiste und Tabellenkopf */
+    .mm-table__zeile, .mm-table__details { scroll-margin-top: calc(var(--mm-appbar-hoehe) + 3rem); }
+
+    .mm-table__zustand { padding: 2rem 1rem; text-align: center; color: var(--color-slate-500); font-size: 0.9375rem; }
+    .mm-table__zustand strong { display: block; color: var(--color-primary); font-weight: 600; margin-bottom: 0.25rem; }
+    .mm-table__zustand .mm-btn { margin-top: 0.75rem; }
+    .mm-table__zustand[data-mm-zustand="laden"]::before {
+        content: ""; display: block; width: 1.5rem; height: 1.5rem; margin: 0 auto 0.75rem; border-radius: 50%;
+        border: 3px solid var(--color-slate-200); border-top-color: var(--color-secondary); animation: mm-drehen 0.8s linear infinite;
+    }
+    @keyframes mm-drehen { to { transform: rotate(360deg); } }
+
+    @media (max-width: 767px) {
+        .mm-table__rahmen { overflow: visible; background: none; border: 0; box-shadow: none; }
+        /* nur die äußere Tabelle wird zu Karten; innere Tabellen im Detailbereich bleiben Tabellen */
+        .mm-table__rahmen > .mm-table__tabelle, .mm-table__rahmen > .mm-table__tabelle > tbody { display: block; }
+        .mm-table__rahmen > .mm-table__tabelle > thead > tr:first-child { display: none; }
+        .mm-table__filterzeile { display: none; }
+        .mm-table__tabelle tbody tr.mm-table__zeile {
+            display: flex; flex-direction: column; margin-bottom: 0.75rem; padding: 0.75rem 0.875rem;
+            background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+        }
+        .mm-table__tabelle tbody tr.mm-table__zeile:hover td { background: none; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border: 0 !important; text-align: right; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td::before { content: attr(data-label); color: var(--color-slate-500); font-weight: 600; text-align: left; flex-shrink: 0; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__titel { order: -1; display: block; text-align: left; font-weight: 600; font-size: 0.9375rem; padding-bottom: 0.375rem; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__titel::before { content: none; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__auf { order: 99; width: auto; padding-top: 0.5rem; justify-content: flex-start; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__auf::before { content: none; }
+        .mm-table__aufknopf { height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--color-slate-300); background: var(--color-white); color: var(--color-primary); }
+        .mm-table__auftext { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__aktionsspalte { order: 98; width: auto; justify-content: flex-start; padding-top: 0.5rem; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__aktionsspalte::before { content: none; }
+        .mm-table__aktionen { justify-content: stretch; }
+        .mm-table__aktionen .mm-btn { flex: 1 1 auto; }
+        .mm-table__tabelle tbody tr.mm-table__details { display: block; margin: -0.75rem 0 0.75rem; }
+        .mm-table__tabelle tbody tr.mm-table__details[hidden] { display: none; }
+        .mm-table__details > td { display: block; padding: 0.75rem; border: 1px solid var(--color-slate-200); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow-x: auto; }
+    }
+
+    /* ============================================================
+       MELDUNGEN (mm-toast, ab v1.7.0)
+       Erfolg kurz unten und von selbst weg („Gespeichert.“), Fehler bleiben stehen, bis man sie schließt.
+       Helfer: meldung(text, { art: 'erfolg' | 'hinweis' | 'fehler', dauer }) in mayment-components.js
+       ============================================================ */
+    .mm-toasts {
+        position: fixed; z-index: 100; left: 50%; bottom: 1rem; transform: translateX(-50%);
+        display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: min(28rem, calc(100vw - 2rem)); pointer-events: none;
+    }
+    .mm-toast {
+        display: flex; align-items: flex-start; gap: 0.75rem; width: 100%; padding: 0.75rem 0.875rem; pointer-events: auto;
+        background: var(--color-primary); color: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);
+        font: 400 0.9375rem/1.4 var(--font-body); animation: mm-toast-ein 0.2s ease-out;
+    }
+    .mm-toast__text { flex: 1; }
+    .mm-toast__zu { flex-shrink: 0; width: 1.75rem; height: 1.75rem; margin: -0.25rem -0.25rem 0 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; cursor: pointer; font-size: 1.125rem; line-height: 1; opacity: 0.8; }
+    .mm-toast__zu:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+    .mm-toast__zu:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+    .mm-toast--erfolg { border-left: 4px solid var(--color-success); }
+    .mm-toast--hinweis { border-left: 4px solid var(--color-accent); }
+    .mm-toast--fehler { background: #FEF2F2; color: var(--mm-fehler); border: 1px solid #FECACA; border-left: 4px solid var(--mm-fehler); }
+    .mm-toast--fehler .mm-toast__zu:hover { background: rgba(185, 28, 28, 0.08); }
+    @keyframes mm-toast-ein { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+
+    /* ============================================================
+       BESTÄTIGEN (ab v1.7.0)
+       Helfer: await bestaetigen({ titel: 'Beleg buchen?', text: 'Was passiert …', rueckgaengig: 'Rückgängig nur per Storno',
+               tat: 'Buchen', gefahr: false }) → true/false. Baut auf .mm-dialog auf. Der Knopf nennt die Tat, nie „OK“.
+       ============================================================ */
+    .mm-dialog__text { margin: 0; line-height: 1.5; }
+    .mm-dialog__text + .mm-dialog__text { margin-top: 0.5rem; }
+    .mm-dialog__rueckweg { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-slate-600); }
+    /* Gefährliche Knöpfe: sonst rot umrandet, voll rot nur im Bestätigen-Dialog */
+    .mm-btn--gefahr { background: var(--color-white); border-color: var(--mm-fehler); color: var(--mm-fehler); }
+    .mm-btn--gefahr:hover { background: #FEF2F2; border-color: #991B1B; color: #991B1B; }
+    .mm-dialog .mm-btn--gefahr { background: var(--mm-fehler); border-color: var(--mm-fehler); color: var(--color-white); }
+    .mm-dialog .mm-btn--gefahr:hover { background: #991B1B; border-color: #991B1B; color: var(--color-white); }
+
+    /* ============================================================
+       PROBELAUF-BAND (ab v1.7.0)
+       <div class="mm-probelauf" role="status">Probelauf: Es wird nichts geschrieben.</div> oben auf der Seite,
+       solange der Probelauf-Schalter an ist. Knöpfe sagen es auch: <span class="mm-probelauf-marke">Probelauf</span>
+       ============================================================ */
+    .mm-probelauf {
+        position: sticky; top: 0; z-index: 45;
+        padding: 0.5rem 1rem; text-align: center;
+        background: repeating-linear-gradient(-45deg, #FDE68A 0 12px, #FCD34D 12px 24px); color: #78350F;
+        font: 700 0.875rem/1.3 var(--font-body); border-bottom: 1px solid #F59E0B;
+    }
+    .mm-appbar + .mm-probelauf, .mm-probelauf + .mm-appbar { top: 0; }
+    .mm-probelauf-marke {
+        display: inline-block; margin-left: 0.375rem; padding: 0 0.375rem; border-radius: 999px;
+        background: #FDE68A; color: #78350F; font-size: 0.6875rem; font-weight: 700; line-height: 1.5; vertical-align: 0.1em;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .mm-btn, .mm-schalter input, .mm-schalter input::after { transition: none; }
         .mm-field[data-mm-treffer] { animation: none; box-shadow: inset 0 0 0 2px var(--color-accent); }
+        .mm-toast, .mm-table__pfeil { animation: none; transition: none; }
+        .mm-table__zustand[data-mm-zustand="laden"]::before { animation-duration: 3s; }
     }
 
     @media print {
-        .mm-appbar, .mm-adminnav, .mm-savebar, .mm-search, .mm-footer__links { display: none !important; }
+        .mm-appbar, .mm-adminnav, .mm-savebar, .mm-search, .mm-footer__links, .mm-toasts, .mm-table__werkzeuge, .mm-table__filterzeile, .mm-table__auf { display: none !important; }
+        .mm-table__details[hidden] { display: table-row !important; }
         .mm-admin { display: block; padding: 0; }
     }

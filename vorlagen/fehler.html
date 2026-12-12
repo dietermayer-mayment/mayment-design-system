@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  MayMent Design System – Fehlerseite (ab v1.7.0), eigenständige Vorlage ohne JavaScript und ohne externe Dateien.
+  Gilt für 403, 404, 419, 500 und 503: im App-Rahmen (Farben, Fußzeile), Klartext, was passiert ist und was man tun kann,
+  Link zur Startseite und eine Fehlerkennung mit Uhrzeit für Rückfragen. Keine technischen Details, keine Version.
+  Muss auch funktionieren, wenn die App oder ds.mayment.de nicht erreichbar ist: deshalb alles in dieser Datei.
+
+  Platzhalter (vom Server einzusetzen, HTML-maskiert):
+    APP-NAME, CODE (z. B. 404), TITEL, TEXT (was passiert ist), WAS-TUN (was man tun kann), STARTSEITE-URL,
+    FEHLERKENNUNG (z. B. zufällige Kennung aus dem Fehlerprotokoll), ZEIT (TT.MM.JJJJ, HH:MM Uhr, deutsche Zeit),
+    FIRMA, JAHR, DATENSCHUTZ-URL, IMPRESSUM-URL. Logo optional: <img class="fs-logo" src="…" alt="">.
+  Vorschläge für Texte:
+    403  Kein Zugriff – Für diese Seite fehlt dir die Berechtigung. – Wende dich an die Verwaltung der App, wenn du sie brauchst.
+    404  Seite nicht gefunden – Diese Adresse gibt es nicht (mehr). – Prüfe die Adresse oder gehe zur Startseite.
+    419  Sitzung abgelaufen – Aus Sicherheitsgründen wurde die Seite zurückgesetzt. – Lade die Seite neu und versuche es noch einmal.
+    500  Etwas ist schiefgelaufen – Die App konnte deine Anfrage nicht ausführen. – Versuche es später noch einmal; bei Rückfragen nenne die Fehlerkennung.
+    503  Kurz nicht erreichbar – Die App wird gerade gewartet. – Versuche es in ein paar Minuten noch einmal.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CODE – TITEL · APP-NAME</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif; color: #1D3557; background: #F8FAFC; }
+  .fs { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .fs-kopf { background: #1D3557; color: #fff; padding: 0 1rem; min-height: 3.5rem; display: flex; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); }
+  .fs-kopf a { color: inherit; text-decoration: none; font: 700 1.0625rem/1 "Montserrat", "Segoe UI", system-ui, sans-serif; }
+  .fs-mitte { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .fs-karte { width: 100%; max-width: 32rem; padding: 2rem; background: #fff; border: 1px solid #E2E8F0; border-radius: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .fs-logo { display: block; height: 2.5rem; width: auto; margin-bottom: 1rem; }
+  .fs-code { display: inline-block; padding: .125rem .625rem; border-radius: 999px; background: #F1F5F9; color: #475569; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+  h1 { margin-top: .75rem; font: 700 1.5rem/1.25 "Poppins", "Segoe UI", system-ui, sans-serif; }
+  .fs-text { margin-top: .75rem; line-height: 1.55; color: #334155; }
+  .fs-tun { margin-top: .5rem; line-height: 1.55; color: #334155; }
+  .fs-knopf { display: inline-flex; align-items: center; min-height: 2.5rem; margin-top: 1.5rem; padding: 0 1rem; border-radius: .5rem; background: #1D3557; color: #fff; font-weight: 600; text-decoration: none; }
+  .fs-knopf:hover { background: #16294a; }
+  .fs-knopf:focus-visible, a:focus-visible { outline: 2px solid #E9C46A; outline-offset: 2px; }
+  .fs-kennung { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #F1F5F9; font-size: .8125rem; color: #64748B; }
+  .fs-kennung code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #334155; overflow-wrap: anywhere; }
+  .mm-footer { background: #1D3557; color: rgba(255,255,255,.78); border-top: 3px solid #E9C46A; font-size: .8125rem; line-height: 1.5; }
+  .mm-footer__innen { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; max-width: 80rem; margin: 0 auto; padding: .875rem 1rem; }
+  .mm-footer__links { display: flex; flex-wrap: wrap; margin-left: auto; }
+  .mm-footer__links a { color: #fff; font-weight: 600; text-decoration: none; }
+  .mm-footer__links a:hover { color: #E9C46A; text-decoration: underline; }
+  .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 .5rem; color: rgba(255,255,255,.5); font-weight: 400; }
+  .mm-footer a:focus-visible { outline: 2px solid #E9C46A; outline-offset: 2px; }
+  @media (max-width: 767px) { .mm-footer__innen { flex-direction: column; text-align: center; gap: .375rem; padding: 1rem; } .mm-footer__links { margin-left: 0; justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="fs">
+  <header class="fs-kopf"><a href="STARTSEITE-URL">APP-NAME</a></header>
+  <main class="fs-mitte">
+    <div class="fs-karte">
+      <span class="fs-code">Fehler CODE</span>
+      <h1>TITEL</h1>
+      <p class="fs-text">TEXT</p>
+      <p class="fs-tun">WAS-TUN</p>
+      <a class="fs-knopf" href="STARTSEITE-URL">Zur Startseite</a>
+      <p class="fs-kennung">Fehlerkennung <code>FEHLERKENNUNG</code> · ZEIT</p>
+    </div>
+  </main>
+  <footer class="mm-footer">
+    <div class="mm-footer__innen">
+      <span>© JAHR FIRMA</span>
+      <nav class="mm-footer__links" aria-label="Rechtliches"><a href="DATENSCHUTZ-URL">Datenschutz</a><a href="IMPRESSUM-URL">Impressum</a></nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabelle – MayMent Design System</title>
+<meta name="description" content="Referenz der Tabelle mm-table mit aufklappbaren Zeilen, Meldungen, Bestätigen und Probelauf-Band (ab v1.7.0). Alle Inhalte sind erfunden.">
+<link rel="stylesheet" href="../mayment-fonts.css">
+<link rel="stylesheet" href="../mayment-tokens.css">
+<link rel="stylesheet" href="../mayment-components.css">
+<link rel="stylesheet" href="../mayment-base.css">
+<style>
+  .ref-seite { max-width: 80rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  .ref-seite h1 { font: 700 1.5rem/1.25 var(--font-heading); margin: 0 0 .25rem; color: var(--color-primary); }
+  .ref-seite > p { color: var(--color-slate-600); margin: 0 0 1rem; max-width: 52rem; }
+  .ref-schalter { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; font-size: .875rem; }
+</style>
+<script type="module" src="./tabelle-beispiel.js"></script>
+</head>
+<body>
+<div class="mm-probelauf" id="probelauf-band" role="status" hidden>Probelauf: Es wird nichts geschrieben.</div>
+<main class="ref-seite">
+  <h1>Vorgänge</h1>
+  <p>Referenz der Tabelle ab v1.7.0. Suche, Filter je Spalte, Sortieren (Umschalt-Klick für mehrere), Spaltenwahl, CSV, aufklappbare Zeilen mit
+    Abschnitten, Posten-Karten und Arbeitsschritten. „Löschen“ ist mit <code>data-mm-berechtigt="nein"</code> ausgeblendet. Alle Inhalte sind erfunden.</p>
+  <div class="ref-schalter">
+    <label class="mm-schalter"><input type="checkbox" id="probelauf-schalter"> <span>Probelauf-Band zeigen</span></label>
+  </div>
+  <div class="mm-table" id="tabelle"></div>
+</main>
+</body>
+</html>
