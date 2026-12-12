@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  MayMent Design System – Anmeldeseite (Regel 12), eigenständige Vorlage ohne JavaScript und ohne externe Dateien.
+  Für Dienste, die die Anmeldeseite selbst ausliefern (z. B. ein vorgeschalteter Anmelde-Dienst), und als Muster für Apps.
+  Anpassen (Platzhalter in Großbuchstaben):
+    APP-NAME, ZWECK (ein Satz), FIRMA, JAHR, DATENSCHUTZ-URL, IMPRESSUM-URL, LOGO-URL (oder das <img> entfernen),
+    ANMELDE-URL (Ziel des Knopfs) und ggf. versteckte Felder (z. B. Rücksprung-Adresse).
+    Beispiel für oauth2-proxy (custom templates, sign_in.html): action="{{.ProxyPrefix}}/start",
+    <input type="hidden" name="rd" value="{{.Redirect}}">.
+  Zustand: den passenden Block unten einsetzen oder weglassen (Abgemeldet / wartet auf Freigabe / Kein Zugang / Sitzung abgelaufen):
+         <div class="mm-login__zustand" data-mm-zustand="abgemeldet" role="status"><strong>Du bist abgemeldet.</strong>Bis zum nächsten Mal.</div>
+         <div class="mm-login__zustand" data-mm-zustand="wartet" role="status"><strong>Dein Konto wartet auf Freigabe.</strong>Sobald ein Admin deinen Zugang freigibt, kannst du dich hier anmelden.</div>
+         <div class="mm-login__zustand" data-mm-zustand="kein-zugang" role="status"><strong>Kein Zugang.</strong>Dein Konto ist für diese App nicht freigegeben. Wende dich bei Bedarf an die Verwaltung der App.</div>
+         <div class="mm-login__zustand" data-mm-zustand="abgelaufen" role="status"><strong>Sitzung abgelaufen.</strong>Bitte melde dich erneut an. Deine Eingaben bleiben erhalten, soweit die App sie zwischengespeichert hat.</div>
+  Werte wie im Design System (mayment-tokens.css, mayment-components.css: mm-login, mm-btn-microsoft, mm-footer--ohne-version).
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anmelden – APP-NAME</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif; color: #1D3557; background: #1D3557; }
+  .mm-login { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(135deg, #1D3557 0%, #457B9D 100%); }
+  .mm-login__mitte { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+  .mm-login__karte { width: 100%; max-width: 26rem; padding: 2.25rem 2rem 2rem; text-align: center; background: #fff; border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1); }
+  .mm-login__logo { display: block; height: 3rem; width: auto; margin: 0 auto 1.25rem; }
+  .mm-login__app { font: 700 1.375rem/1.25 "Poppins", "Segoe UI", system-ui, sans-serif; }
+  .mm-login__zweck { margin-top: .5rem; color: #475569; font-size: .9375rem; line-height: 1.5; }
+  .mm-login__zustand { margin-top: 1.25rem; padding: .75rem .875rem; border-radius: .5rem; text-align: left; font-size: .875rem; line-height: 1.45; border: 1px solid #BFDBFE; background: #EFF6FF; }
+  .mm-login__zustand strong { display: block; font-weight: 600; }
+  .mm-login__zustand[data-mm-zustand="abgemeldet"] { border-color: #A7F3D0; background: #ECFDF5; }
+  .mm-login__zustand[data-mm-zustand="wartet"] { border-color: #FDE68A; background: #FFFBEB; }
+  .mm-login__zustand[data-mm-zustand="kein-zugang"] { border-color: #FECACA; background: #FEF2F2; }
+  .mm-login__zustand[data-mm-zustand="abgelaufen"] { border-color: #E2E8F0; background: #F8FAFC; }
+  .mm-login__form { margin-top: 1.5rem; }
+  .mm-login__hinweis { margin-top: 1rem; font-size: .8125rem; color: #64748B; }
+  .mm-btn-microsoft { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; height: 41px; padding: 0 12px;
+    background: #fff; color: #5E5E5E; border: 1px solid #8C8C8C; border-radius: 0; font: 600 15px/1 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  .mm-btn-microsoft:hover { background: #F3F3F3; }
+  .mm-btn-microsoft:focus-visible { outline: 2px solid #1D3557; outline-offset: 2px; }
+  .mm-btn-microsoft svg { width: 21px; height: 21px; flex-shrink: 0; }
+  .mm-footer { background: #1D3557; color: rgba(255,255,255,.78); border-top: 3px solid #E9C46A; font-size: .8125rem; line-height: 1.5; }
+  .mm-footer__innen { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; max-width: 80rem; margin: 0 auto; padding: .875rem 1rem; }
+  .mm-footer__links { display: flex; flex-wrap: wrap; margin-left: auto; }
+  .mm-footer__links a { color: #fff; font-weight: 600; text-decoration: none; }
+  .mm-footer__links a:hover { color: #E9C46A; text-decoration: underline; }
+  .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 .5rem; color: rgba(255,255,255,.5); font-weight: 400; }
+  .mm-footer a:focus-visible { outline: 2px solid #E9C46A; outline-offset: 2px; }
+  @media (max-width: 767px) { .mm-footer__innen { flex-direction: column; text-align: center; gap: .375rem; padding: 1rem; } .mm-footer__links { margin-left: 0; justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="mm-login">
+  <main class="mm-login__mitte">
+    <div class="mm-login__karte">
+      <img class="mm-login__logo" src="LOGO-URL" alt="">
+      <h1 class="mm-login__app">APP-NAME</h1>
+      <p class="mm-login__zweck">ZWECK</p>
+      <!-- Zustand hier einsetzen (siehe Kopfkommentar) -->
+      <form class="mm-login__form" method="get" action="ANMELDE-URL">
+        <button class="mm-btn-microsoft" type="submit"><svg viewBox="0 0 21 21" aria-hidden="true" focusable="false"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg><span>Mit Microsoft anmelden</span></button>
+      </form>
+      <p class="mm-login__hinweis">Zugang nur nach Freigabe.</p>
+    </div>
+  </main>
+  <footer class="mm-footer">
+    <div class="mm-footer__innen">
+      <span>© JAHR FIRMA</span>
+      <nav class="mm-footer__links" aria-label="Rechtliches"><a href="DATENSCHUTZ-URL">Datenschutz</a><a href="IMPRESSUM-URL">Impressum</a></nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

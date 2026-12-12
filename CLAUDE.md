@@ -5,7 +5,7 @@ Gemeinsame CSS-Basis (Brand-Tokens + Utility-Klassen im Tailwind-Stil) für alle
 Stylesheet-Repo ohne Build und ohne Logos (nur Farben/Fonts/Abstände). Ab v1.6.0 kommen Bausteine (`mayment-components.css`) und ein
 optionales kleines ES-Modul ohne Abhängigkeiten (`mayment-components.js`) dazu.
 Das Repo ist **öffentlich** (Voraussetzung für die Auslieferung über `https://ds.mayment.de/`, früher jsDelivr, und für Submodule in privaten Repos).
-Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (bis v1.5.0 nur die drei CSS-Dateien und `fonts/`; ab v1.6.0 müssen auch `mayment-components.css`, `mayment-components.js` und `referenz/` mitkommen);
+Auslieferung: `ds.mayment.de` holt alle 5 min `main` und alle Tags aus diesem Repo (bis v1.5.0 nur die drei CSS-Dateien und `fonts/`; ab v1.6.0 müssen auch `mayment-components.css`, `mayment-components.js`, `referenz/` und `vorlagen/` mitkommen);
 `/` = Stand `main` (5 min Cache), `/vX.Y.Z/` = Tag (1 Jahr, immutable).
 
 ## Wer nutzt es
@@ -28,6 +28,8 @@ mayment-components.css  Bausteine mit Präfix mm-, ohne Layer, vor base laden (A
                      Speicherleiste, Gegenüberstellung, Suche, Marken)
 mayment-components.js   optionale Helfer (ES-Modul, keine Abhängigkeiten, data-Attribute, Ereignis-Delegation)
 referenz/index.html  Referenzseite aller Bausteine, nur erfundene Inhalte
+referenz/anmeldung.html  Referenz der Anmeldeseite (mm-login)
+vorlagen/anmeldung.html  eigenständige Anmeldeseite ohne JS/externe Dateien mit Platzhaltern (für vorgeschaltete Anmelde-Dienste)
 README.md            Einbindung, Farb-/Font-Tabellen, Klassenbeispiele, Liste der Apps
 ```
 - `mayment-base.css` setzt `mayment-tokens.css` voraus (Reihenfolge: tokens, base, App-CSS).

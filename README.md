@@ -12,7 +12,8 @@ Gemeinsame CSS-Basis für alle MayMent Web-Apps und die Homepage.
 | `fonts/` | Schriftdateien (woff2) und Lizenztexte, je Familie ein Unterordner |
 | `mayment-components.css` | Bausteine für App-Rahmen und Verwaltung, Präfix `mm-` (ab v1.6.0, optional) |
 | `mayment-components.js` | Kleine Helfer zu den Bausteinen als ES-Modul ohne Abhängigkeiten (ab v1.6.0, optional) |
-| `referenz/index.html` | Referenzseite aller Bausteine mit erfundenen Inhalten |
+| `referenz/index.html` | Referenzseite aller Bausteine mit erfundenen Inhalten (dazu `referenz/anmeldung.html`) |
+| `vorlagen/anmeldung.html` | Eigenständige Anmeldeseite ohne JS und ohne externe Dateien, mit Platzhaltern (ab v1.6.0) |
 
 ## Einbindung
 
@@ -176,6 +177,7 @@ geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die
 | Marken | `.mm-marke` + `--geaendert`, `--steuerlich`, `--pflicht`, `--server`, `--zugang` oder `[data-gruppe]` | – |
 | Fußzeile | `.mm-footer` mit `__copy` (© Jahr Firma), `a.__version` (Symbol ⓘ + Versionszeile als Link auf „Version & Lizenzen“), `__links` (Datenschutz · Impressum); helle Fassung `--hell`; Anmeldeseiten `--ohne-version` (nur © · Datenschutz · Impressum); öffentliche Kundenseiten `--kunde` (© · Datenschutz · Impressum · dezent `a.__dezent` „Version & Lizenzen“, ohne Versionszeile); Pflichthinweise als `.mm-hinweiszeile` davor | – |
 | Info-Symbol | `svg.mm-icon.mm-icon-info` (Linien-Symbol in `currentColor`, kein Emoji; Markup im Kommentar von `mayment-components.css`) | – |
+| Anmeldeseite (Regel 12) | `.mm-login` mit `__mitte`, `__karte`, `__logo`, `__app`, `__zweck`, `__zustand[data-mm-zustand=abgemeldet\|wartet\|kein-zugang\|abgelaufen]`, `__form`, `__hinweis`; Knopf `.mm-btn-microsoft` (nach Microsoft-Vorgaben); Fußzeile `--ohne-version`. Eigenständige Vorlage ohne JS: `vorlagen/anmeldung.html`; Referenz `referenz/anmeldung.html` | – |
 | Weiteres | `.mm-btn` (`--primaer`, `--link`), `.mm-hinweis`, `.mm-schritte` (Assistent) | – |
 
 **Aufgabenteilung:** Das Design System liefert Aussehen und kleine Helfer. Speichern, Protokoll, Assistent und die

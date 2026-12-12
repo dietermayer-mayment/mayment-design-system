@@ -4,7 +4,7 @@
  * ============================================================
  * Gemeinsame Bausteine für App-Rahmen und Verwaltung (ab v1.6.0):
  * App-Leiste, Benutzermenü, Verwaltungs-Seitenleiste mit Übersicht,
- * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken, Fußzeile, Info-Symbol.
+ * Reiter, Feldzeile, Speicherleiste, Gegenüberstellung, Suche, Marken, Fußzeile, Info-Symbol, Anmeldeseite.
  *
  * Setzt mayment-tokens.css voraus. Rein zusätzlich: alle Klassen beginnen mit „mm-“.
  * Bewusst OHNE Cascade-Layer: Stile ohne Layer schlagen jeden Layer, so könnten
@@ -552,6 +552,51 @@
         max-width: 80rem; margin: 1.5rem auto 0; padding: 0 1rem 0.75rem;
         font-size: 0.75rem; line-height: 1.5; color: var(--color-slate-500); text-align: center;
     }
+
+    /* ============================================================
+       ANMELDESEITE (mm-login, Regel 12)
+       Eine Seite für alle internen Apps: Logo + App-Name, ein Satz Zweck, Zustand (optional),
+       „Mit Microsoft anmelden“, Hinweis „Zugang nur nach Freigabe“, Fußzeile mm-footer--ohne-version.
+       Zustände: <div class="mm-login__zustand" data-mm-zustand="abgemeldet | wartet | kein-zugang | abgelaufen" role="status">
+       Eigenständige Fassung ohne JS (z. B. für einen vorgeschalteten Anmelde-Dienst): vorlagen/anmeldung.html
+       ============================================================ */
+    .mm-login {
+        min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        font-family: var(--font-body); color: var(--color-primary);
+    }
+    .mm-login__mitte { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .mm-login__karte {
+        width: 100%; max-width: 26rem; padding: 2.25rem 2rem 2rem; text-align: center;
+        background: var(--color-white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+    }
+    .mm-login__logo { display: block; height: 3rem; width: auto; margin: 0 auto 1.25rem; }
+    .mm-login__app { font: 700 1.375rem/1.25 var(--font-heading); margin: 0; }
+    .mm-login__zweck { margin: 0.5rem 0 0; color: var(--color-slate-600); font-size: 0.9375rem; line-height: 1.5; }
+    .mm-login__zustand {
+        margin: 1.25rem 0 0; padding: 0.75rem 0.875rem; border-radius: var(--radius-md); text-align: left;
+        font-size: 0.875rem; line-height: 1.45; border: 1px solid #BFDBFE; background: #EFF6FF;
+    }
+    .mm-login__zustand strong { display: block; font-weight: 600; }
+    .mm-login__zustand[data-mm-zustand="abgemeldet"]  { border-color: #A7F3D0; background: #ECFDF5; }
+    .mm-login__zustand[data-mm-zustand="wartet"]      { border-color: #FDE68A; background: #FFFBEB; }
+    .mm-login__zustand[data-mm-zustand="kein-zugang"] { border-color: #FECACA; background: #FEF2F2; }
+    .mm-login__zustand[data-mm-zustand="abgelaufen"]  { border-color: var(--color-slate-200); background: var(--color-slate-50); }
+    .mm-login__form { margin: 1.5rem 0 0; }
+    .mm-login__hinweis { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-login > .mm-footer { margin-top: 0; }
+
+    /* Knopf „Mit Microsoft anmelden“ nach den Vorgaben von Microsoft (helle Fassung: weiß, Rand #8C8C8C,
+       Text #5E5E5E, Segoe UI Semibold 15 px, Höhe 41 px, Logo aus vier Quadraten). */
+    .mm-btn-microsoft {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+        width: 100%; height: 41px; padding: 0 12px;
+        background: #FFFFFF; color: #5E5E5E; border: 1px solid #8C8C8C; border-radius: 0;
+        font: 600 15px/1 "Segoe UI", var(--font-body), system-ui, sans-serif; cursor: pointer; text-decoration: none;
+    }
+    .mm-btn-microsoft:hover { background: #F3F3F3; }
+    .mm-btn-microsoft:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .mm-btn-microsoft svg { width: 21px; height: 21px; flex-shrink: 0; }
 
     /* ============================================================
        ASSISTENT (Schrittanzeige; die Abfolge steuert die App)
