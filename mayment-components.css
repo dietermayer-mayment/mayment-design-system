@@ -370,6 +370,27 @@
     .mm-field__test[data-mm-status="ok"] { color: #047857; }
     .mm-field__test[data-mm-status="fehler"] { color: var(--mm-fehler); }
 
+    /* Zugang: nur der Name des Eintrags in der Schlüsselablage, nie der Wert.
+       <div class="mm-zugang">
+         <div class="mm-zugang__eintrag"><code id="z1">Dienst · API-Zugang</code>
+           <button class="mm-btn" type="button" data-mm-kopieren="#z1">Kopieren</button></div>
+         <div class="mm-zugang__aktionen">
+           <a class="mm-btn" href="(Adresse aus der App-Konfiguration)" target="_blank" rel="noopener noreferrer">Schlüsselablage öffnen <span aria-hidden="true">↗</span><span class="mm-sr-only"> (neuer Tab)</span></a>
+           <button class="mm-btn" type="button">Verbindung testen</button> <span class="mm-field__test" role="status"></span></div>
+       </div> */
+    .mm-zugang { display: flex; flex-direction: column; gap: 0.5rem; }
+    .mm-zugang__eintrag {
+        display: flex; align-items: center; gap: 0.5rem; min-height: 2.375rem; padding: 0.25rem 0.25rem 0.25rem 0.625rem;
+        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md); background: var(--color-slate-50);
+    }
+    .mm-zugang__eintrag code {
+        flex: 1; min-width: 0; overflow-wrap: anywhere;
+        font: 400 0.875rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--color-primary);
+    }
+    .mm-zugang__eintrag .mm-btn { min-height: 1.875rem; padding: 0.25rem 0.625rem; font-size: 0.8125rem; }
+    .mm-zugang__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .mm-btn[data-mm-kopiert] { border-color: #A7F3D0; background: #ECFDF5; color: #047857; }
+
     /* ============================================================
        MARKEN
        ============================================================ */

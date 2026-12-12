@@ -244,13 +244,19 @@
           <div class="mm-field" id="feld-zugang" data-mm-suchwoerter="API Schlüssel Zugang Telematik" data-mm-pfad="Technik › Fuhrpark › Anbindung">
             <div>
               <span class="mm-field__titel">Zugang zum Telematik-Dienst</span>
-              <p class="mm-field__hilfe">Der Zugang liegt im Passwort-Tresor und wird per Skript verteilt. Hier lässt sich nur die Verbindung prüfen.</p>
+              <p class="mm-field__hilfe">Der Zugang liegt in der Schlüsselablage und wird per Skript verteilt. Die App zeigt nur den Namen des Eintrags, nie den Wert.</p>
               <div class="mm-field__marken"><span class="mm-marke mm-marke--zugang">Zugang</span></div>
               <code class="mm-field__schluessel">telematik.zugang</code>
             </div>
             <div class="mm-field__wert">
-              <div class="mm-field__anzeige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>liegt im Passwort-Tresor</div>
-              <div><button class="mm-btn" type="button" id="verbindung-testen">Verbindung testen</button> <span class="mm-field__test" id="test-ergebnis" role="status"></span></div>
+              <div class="mm-zugang">
+                <div class="mm-zugang__eintrag"><code id="zugang-eintrag">Telematik · API-Zugang</code>
+                  <button class="mm-btn" type="button" data-mm-kopieren="#zugang-eintrag" aria-label="Eintragsname kopieren">Kopieren</button></div>
+                <div class="mm-zugang__aktionen">
+                  <a class="mm-btn" href="#" target="_blank" rel="noopener noreferrer">Schlüsselablage öffnen <span aria-hidden="true">↗</span><span class="mm-sr-only"> (neuer Tab)</span></a>
+                  <button class="mm-btn" type="button" id="verbindung-testen">Verbindung testen</button> <span class="mm-field__test" id="test-ergebnis" role="status"></span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="mm-field" id="feld-intervall" data-mm-pfad="Technik › Fuhrpark › Anbindung">

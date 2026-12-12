@@ -9,7 +9,7 @@
  * funktioniert also auch mit Inhalten, die später entstehen (z. B. React).
  * Mit <html data-mm-manuell> startet nichts von selbst; dann init() aufrufen.
  *
- * Helfer:  Klappmenüs · Menü-Umschalter der App-Leiste · Reiter (Tastatur, Adresse)
+ * Helfer:  Klappmenüs · Menü-Umschalter der App-Leiste · Reiter (Tastatur, Adresse) · Kopieren
  *          Änderungsmarkierung, Speicherleiste, Gegenüberstellung alt → neu
  *          Fehler am Feld · Suche mit Taste „/“
  * Nicht enthalten (Logik der App): Speichern, Protokoll, Assistent, Rechteprüfung.
@@ -366,6 +366,28 @@ function sucheTaste(input, ev) {
 }
 
 /* ============================================================
+   KOPIEREN (z. B. Eintragsname eines Zugangs)
+   <button data-mm-kopieren="#element-id">Kopieren</button>  kopiert den Text des Elements
+   <button data-mm-kopieren="Text">Kopieren</button>         kopiert den Text selbst
+   ============================================================ */
+async function kopieren(knopf) {
+    const quelle = knopf.getAttribute('data-mm-kopieren') || '';
+    const el = quelle.startsWith('#') ? document.getElementById(quelle.slice(1)) : null;
+    const text = el ? el.textContent.trim() : quelle;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { /* z. B. ohne HTTPS */ }
+    if (!ok && el) {   // Ersatz: Text markieren, dann kann man selbst kopieren
+        const r = document.createRange(); r.selectNodeContents(el);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    const alt = knopf.dataset.mmText || (knopf.dataset.mmText = knopf.textContent);
+    knopf.textContent = ok ? 'Kopiert' : 'Markiert – Strg+C';
+    knopf.toggleAttribute('data-mm-kopiert', ok);
+    clearTimeout(knopf._mmZeit);
+    knopf._mmZeit = setTimeout(() => { knopf.textContent = alt; knopf.removeAttribute('data-mm-kopiert'); }, 1800);
+}
+
+/* ============================================================
    START
    ============================================================ */
 export function init(wurzel = document) {
@@ -388,6 +410,7 @@ export function init(wurzel = document) {
         if (!ev.target.closest('.mm-search')) $$('input[data-mm-suche][aria-expanded="true"]').forEach(sucheSchliessen);
         if (!t) return;
         if (t.matches('[data-mm-menu]')) { ev.preventDefault(); menuUmschalten(t); return; }
+        if (t.matches('[data-mm-kopieren]')) { ev.preventDefault(); kopieren(t); return; }
         if (t.matches('[data-mm-appbar-umschalter]')) {
             const leiste = t.closest('.mm-appbar');
             const auf = leiste.getAttribute('data-mm-offen') !== 'ja';

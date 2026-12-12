@@ -169,6 +169,7 @@ geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die
 | Nicht berechtigt | `data-mm-berechtigt="nein"` oder `.mm-nicht-berechtigt` blendet aus | – |
 | Reiter | `.mm-tabs[role=tablist]`, `.mm-tab[role=tab][aria-controls]`; `data-mm-adresse="reiter"` | Umschalten, Pfeiltasten, Reiter in der Adresse |
 | Feldzeile | `.mm-field` mit `__titel`, `__hilfe`, `__marken`, `__schluessel`, `__wert`, `__vorgabe`, `__fehler`; `.mm-eingabe` + `__einheit`; `.mm-schalter`; `.mm-field__anzeige` (nur Anzeige) | Änderung markieren, `data-mm-vorgabe` + `[data-mm-zuruecksetzen]`, `fehler(feld, text)` |
+| Zugang | `.mm-zugang` mit `__eintrag` (Name des Eintrags in der Schlüsselablage, nie der Wert) und `__aktionen` (Ablage öffnen ↗ mit Adresse aus der App-Konfiguration, Verbindung testen) | `[data-mm-kopieren="#id"]` kopiert den Eintragsnamen |
 | Speicherleiste | `.mm-savebar` in `[data-mm-formular]`, `[data-mm-anzahl]`, `[data-mm-verwerfen]`, `[data-mm-speichern]` | Zählt Änderungen, Verwerfen |
 | Gegenüberstellung | `dialog.mm-dialog[data-mm-gegenueberstellung]` mit `[data-mm-vergleich]`, `[data-mm-bestaetigen]` | Tabelle alt → neu, dann Ereignis `mm:speichern` |
 | Suche | `.mm-search` mit `input[data-mm-suche="<id eines JSON-Index>"]` | Treffer, Tastatur, Taste `/`, springt zum Feld (auch in verborgene Reiter) |
