@@ -173,7 +173,8 @@ geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die
 | Gegenüberstellung | `dialog.mm-dialog[data-mm-gegenueberstellung]` mit `[data-mm-vergleich]`, `[data-mm-bestaetigen]` | Tabelle alt → neu, dann Ereignis `mm:speichern` |
 | Suche | `.mm-search` mit `input[data-mm-suche="<id eines JSON-Index>"]` | Treffer, Tastatur, Taste `/`, springt zum Feld (auch in verborgene Reiter) |
 | Marken | `.mm-marke` + `--geaendert`, `--steuerlich`, `--pflicht`, `--server`, `--zugang` oder `[data-gruppe]` | – |
-| Fußzeile | `.mm-footer` mit `__copy` (© Jahr Firma), `__version` (Versionszeile), `__links` (Version & Lizenzen · Datenschutz · Impressum); helle Fassung `--hell`; Pflichthinweise als `.mm-hinweiszeile` davor | – |
+| Fußzeile | `.mm-footer` mit `__copy` (© Jahr Firma), `a.__version` (Symbol ⓘ + Versionszeile als Link auf „Version & Lizenzen“), `__links` (Datenschutz · Impressum); helle Fassung `--hell`; Anmeldeseiten `--ohne-version` (nur © · Datenschutz · Impressum); Pflichthinweise als `.mm-hinweiszeile` davor | – |
+| Info-Symbol | `svg.mm-icon.mm-icon-info` (Linien-Symbol in `currentColor`, kein Emoji; Markup im Kommentar von `mayment-components.css`) | – |
 | Weiteres | `.mm-btn` (`--primaer`, `--link`), `.mm-hinweis`, `.mm-schritte` (Assistent) | – |
 
 **Aufgabenteilung:** Das Design System liefert Aussehen und kleine Helfer. Speichern, Protokoll, Assistent und die
