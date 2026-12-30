@@ -22,8 +22,9 @@
    ============================================================ */
 
 /* Reset und Element-Stile liegen in @layer base (ab v1.5.0): So gewinnen in Apps mit Cascade-Layern (z. B. Tailwind v4,
-   Utilities in @layer utilities) deren Utilities wieder gegen diese Grundstile. In Apps ohne Layer ändert sich nichts.
-   Die DS-Utilities unten bleiben ohne Layer. */
+   Utilities in @layer utilities) deren Utilities wieder gegen diese Grundstile. Achtung: Regeln in @layer base verlieren
+   gegen jede Regel ohne Layer, unabhängig von der Spezifität. Fremd-CSS ohne Layer (Framework, CMS, App-CSS) überstimmt
+   deshalb auch den Reset (z. B. margin: 0). Die DS-Utilities unten bleiben ohne Layer. */
 @layer base {
     *, *::before, *::after {
         box-sizing: border-box;

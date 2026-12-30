@@ -87,3 +87,8 @@ Als Submodul oder lokale Kopie: Tag `v2.0.0` (bzw. für die Abnahme `v2.0.0-rc.N
 - Pillen (`border-radius: 9999px`) auf `--radius-sm` umstellen.
 - Verläufe durch einfarbige Flächen ersetzen.
 - Status immer mit Wort und Symbol, nie nur über Farbe.
+- **Wer von v1.4.0 oder älter kommt:** Seit v1.5.0 liegen Reset und Element-Stile in `@layer base`. Regeln in einem Layer
+  verlieren gegen jede Regel ohne Layer, egal wie spezifisch. CSS ohne Layer aus Frameworks, CMS-Themes oder der App selbst
+  überstimmt deshalb jetzt auch den Reset. Beispiel: Eine Theme-Regel `.columns { margin-bottom: 1.75em }` setzt sich gegen
+  `* { margin: 0 }` durch, unter dem Block entsteht zusätzlicher Abstand. Nach der Umstellung Abstände prüfen und
+  unerwünschte Fremdregeln im App-CSS gezielt zurücksetzen.
