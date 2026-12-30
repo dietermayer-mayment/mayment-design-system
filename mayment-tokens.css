@@ -1,50 +1,63 @@
 /*
  * ============================================================
- * MAYMENT DESIGN SYSTEM — Tokens
+ * MAYMENT DESIGN SYSTEM — Tokens (v2.0.0)
  * ============================================================
- * Brand-Farben, Typografie und Design-Werte für alle MayMent Apps.
- * Diese Datei hier anpassen um das Brand zentral zu steuern.
+ * Farben, Typografie und Design-Werte für alle MayMent-Apps.
+ * Werte nur hier ändern; alle Bausteine und Utilities nutzen var(--…).
  *
  * Einbindung (MayMent-eigene Auslieferung, ohne Dritt-CDN):
- * <link rel="stylesheet" href="https://ds.mayment.de/mayment-tokens.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-fonts.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-tokens.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-base.css">
  *
- * Schriften selbst hosten: mayment-fonts.css + fonts/ in die App kopieren
- * bzw. per Build einbinden (vor dieser Datei laden).
- * Nicht von Google Fonts laden (DSGVO: überträgt Besucher-IPs an Google).
+ * Nur helle Fassung. Keine Schatten, keine Verläufe.
+ * Alte Namen aus v1.x stehen unten als Alias (veraltet, entfallen in v3.0.0).
+ * Zuordnung alt → neu: MIGRATION-v2.md
  * ============================================================
  */
 
 :root {
-    /* --- Hauptfarben --- */
-    --color-primary:   #1D3557;   /* MayMent Dunkelblau */
-    --color-secondary: #457B9D;   /* MayMent Mittelblau */
-    --color-accent:    #E9C46A;   /* MayMent Gold */
+    /* --- Oberfläche --- */
+    --color-primary:      #1D414B;   /* Ozeanblau: Überschriften, Primär-Buttons, aktive Zustände */
+    --color-primary-deep: #16343C;   /* Ozeanblau dunkel: Hover Primär, dunkle Fläche unter Ozeanblau */
+    --color-accent:       #E9C46A;   /* Messing: Hauptbutton, Messinglinie, aktiver App-Menüpunkt */
+    --color-accent-deep:  #D2B05F;   /* Messing 10 % dunkler: Hover Hauptbutton */
+    --color-surface:      #E4E7E1;   /* Betongrau: Flächen, Fußzeile, Startbereich */
+    --color-ink:          #1F2A2E;   /* Tinte: Fließtext */
+    --color-muted:        #4F5D61;   /* Grau: Labels, Nebentexte */
+    --color-line:         #C9D1CF;   /* Linie: Rahmen, Trennlinien */
+    --color-line-fine:    #D5DBD7;   /* feine Linie */
+    --color-white:        #FFFFFF;
 
-    /* --- Neutrale Farben --- */
-    --color-light:     #F8FAFC;
-    --color-white:     #ffffff;
+    /* --- Marke (nur Logo und App-Marken, nicht für Oberflächen) --- */
+    --color-brand-navy:  #1D3557;
+    --color-brand-cream: #FDF6EF;
 
-    /* --- Status-Farben --- */
-    --color-danger:    #EF4444;
-    --color-success:   #10B981;
-    --color-warning:   #F59E0B;
-
-    /* --- Grautöne (Slate-Skala) --- */
-    --color-slate-50:  #F8FAFC;
-    --color-slate-100: #F1F5F9;
-    --color-slate-200: #E2E8F0;
-    --color-slate-300: #CBD5E1;
-    --color-slate-400: #94A3B8;
-    --color-slate-500: #64748B;
-    --color-slate-600: #475569;
-    --color-slate-700: #334155;
-    --color-slate-800: #1E293B;
+    /* --- Status: dunkler Ton für Text/Symbol/Rand, -bg nur als Hinterlegung --- */
+    --color-danger:     #B91C1C;
+    --color-danger-bg:  #FDECEC;
+    --color-success:    #046C4E;
+    --color-success-bg: #E3F4EE;
+    --color-warning:    #92400E;
+    --color-warning-bg: #FDF1DC;
+    /* Information nutzt Ozeanblau (--color-primary), keine eigene Statusfarbe */
 
     /* --- Typografie --- */
-    --font-heading: 'Poppins', sans-serif;
-    --font-body:    'Open Sans', sans-serif;
-    --font-data:    'Lato', sans-serif;
-    --font-brand:   'Montserrat', sans-serif;
+    --font-heading: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+    --font-body:    'Libre Franklin', Arial, sans-serif;
+    --font-heading-stretch: 112%;    /* Archivo-Breite für Display, H1, H2, Labels */
+
+    --text-display: 3.625rem;  /* 58px */
+    --text-h1:      2.25rem;   /* 36px */
+    --text-h2:      2rem;      /* 32px */
+    --text-h3:      1.25rem;   /* 20px */
+    --text-lead:    1.1875rem; /* 19px */
+    --text-body:    1rem;      /* 16px */
+    --text-small:   0.875rem;  /* 14px, auch Tabellen */
+    --text-label:   0.75rem;   /* 12px, Versalien */
+    --tracking-label: 0.14em;
+    --leading-body:  1.55;
+    --leading-heading: 1.15;
 
     /* --- Abstände --- */
     --spacing-1:  0.25rem;
@@ -53,28 +66,62 @@
     --spacing-4:  1rem;
     --spacing-6:  1.5rem;
     --spacing-8:  2rem;
+    --spacing-10: 2.5rem;
     --spacing-12: 3rem;
 
-    /* --- Eckenradius --- */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
-    --radius-xl: 1rem;
+    /* --- Radien --- */
+    --radius-sm:    0.375rem;  /* 6px: Buttons, Inputs, Menü-Flächen */
+    --radius-lg:    0.75rem;   /* 12px: Karten, App-Rahmen, Symbolfelder */
+    --radius-badge: 0.25rem;   /* 4px: Abschnittsnummer-Plakette */
 
-    /* --- Schatten --- */
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    /* --- Fase (abgeschrägte Ecke oben links und unten rechts) --- */
+    --fase-btn:   10px;        /* nur Hauptbutton */
+    --fase-plate: 18px;        /* nur Typenschild */
+
+    /* --- Linien --- */
+    --line-brass: 2px solid var(--color-accent);  /* unter dem Kopf, über der Fußzeile */
+    --line-fine:  1px solid var(--color-line);
+
+    /* --- Fokus (einziger „Schatten“) --- */
+    --focus-ring: 0 0 0 3px rgba(233, 196, 106, 0.45);
 
     /* --- Übergänge --- */
     --transition-fast:   all 0.15s ease;
     --transition-normal: all 0.2s ease;
-    --transition-slow:   all 0.5s ease-out;
+    --transition-slow:   all 0.5s ease;
 
     /* --- Breakpoints (nur als Referenz, in CSS nicht direkt nutzbar) ---
      * sm:  640px
      * md:  768px
      * lg: 1024px
+     * Container: max. 1440px inkl. Rand 72px (Inhalt 1296px)
      */
+
+    /* ========================================================
+     * Veraltet (v1.x) – Alias auf die neuen Werte, entfallen in v3.0.0
+     * ======================================================== */
+    --color-secondary: var(--color-primary);
+    --color-light:     var(--color-surface);
+
+    --color-slate-50:  var(--color-surface);
+    --color-slate-100: var(--color-surface);
+    --color-slate-200: var(--color-line-fine);
+    --color-slate-300: var(--color-line);
+    --color-slate-400: var(--color-muted);
+    --color-slate-500: var(--color-muted);
+    --color-slate-600: var(--color-muted);
+    --color-slate-700: var(--color-ink);
+    --color-slate-800: var(--color-ink);
+
+    --font-data:  var(--font-body);
+    --font-brand: var(--font-heading);
+
+    --radius-md:   var(--radius-sm);
+    --radius-xl:   var(--radius-lg);
+    --radius-full: var(--radius-sm);
+
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
 }
