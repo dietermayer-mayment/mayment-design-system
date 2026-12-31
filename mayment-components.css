@@ -191,6 +191,91 @@
         .mm-appbar__name { font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
         .mm-appbar--kunde .mm-btn--haupt { padding: 0.5rem 0.875rem; min-height: 2.5rem; font-size: 0.875rem; }
     }
+    /* Umbruchpunkt wählbar: Apps mit vielen Menüpunkten schalten die mobile Leiste früher ein.
+       mm-appbar--umbruch-lg: unter 1024 px, mm-appbar--umbruch-xl: unter 1280 px, mm-appbar--umbruch-2xl: unter 1536 px.
+       Ohne Modifier gilt 768 px. CSS-Variablen wirken in @media nicht, deshalb feste Stufen. */
+    @media (max-width: 1023px) {
+        .mm-appbar.mm-appbar--umbruch-lg { flex-wrap: wrap; gap: 0.5rem; padding: 0 0.75rem; }
+        .mm-appbar--umbruch-lg .mm-appbar__umschalter { display: inline-flex; order: -1; }
+        .mm-appbar--umbruch-lg .mm-appbar__nav {
+            order: 10; flex-basis: 100%; flex-direction: column; display: none;
+            padding-bottom: 0.5rem;
+        }
+        .mm-appbar.mm-appbar--umbruch-lg[data-mm-offen="ja"] .mm-appbar__nav { display: flex; }
+        .mm-appbar--umbruch-lg .mm-appbar__nav > a, .mm-appbar--umbruch-lg .mm-appbar__nav > button, .mm-appbar--umbruch-lg .mm-appbar__nav .mm-menu > button {
+            min-height: 2.75rem; border-bottom: 0; border-left: 3px solid transparent; width: 100%;
+        }
+        .mm-appbar--umbruch-lg .mm-appbar__nav [aria-current="page"] { border-left-color: var(--color-accent); }
+        .mm-appbar--umbruch-lg .mm-appbar__nav .mm-menu__liste { position: static; box-shadow: none; margin: 0 0 0.25rem 1rem; }
+        .mm-appbar.mm-appbar--umbruch-lg .mm-search { width: 100%; order: 11; padding-bottom: 0.5rem; display: none; }
+        .mm-appbar.mm-appbar--umbruch-lg[data-mm-offen="ja"] .mm-search { display: block; }
+        .mm-appbar--umbruch-lg .mm-appbar__aktion .mm-appbar__text { display: none; }
+        .mm-appbar--umbruch-lg .mm-appbar__trenner, .mm-appbar--umbruch-lg .mm-appbar__bereich { display: none; }
+        .mm-appbar--umbruch-lg .mm-appbar__aktionen { margin-left: auto; }
+        .mm-appbar--umbruch-lg .mm-appbar__firma { display: none; }
+        .mm-appbar.mm-appbar--umbruch-lg { flex-wrap: nowrap; }
+        .mm-appbar.mm-appbar--umbruch-lg[data-mm-offen="ja"] { flex-wrap: wrap; }
+        .mm-appbar--umbruch-lg .mm-appbar__brand { flex-shrink: 1; min-width: 0; }
+        .mm-appbar--umbruch-lg .mm-appbar__brand img, .mm-appbar--umbruch-lg .mm-appbar__zeichen { width: 2rem; height: 2rem; }
+        .mm-appbar--umbruch-lg .mm-appbar__markentext { min-width: 0; }
+        .mm-appbar--umbruch-lg .mm-appbar__name { font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+        .mm-appbar--umbruch-lg.mm-appbar--kunde .mm-btn--haupt { padding: 0.5rem 0.875rem; min-height: 2.5rem; font-size: 0.875rem; }
+    }
+    @media (max-width: 1279px) {
+        .mm-appbar.mm-appbar--umbruch-xl { flex-wrap: wrap; gap: 0.5rem; padding: 0 0.75rem; }
+        .mm-appbar--umbruch-xl .mm-appbar__umschalter { display: inline-flex; order: -1; }
+        .mm-appbar--umbruch-xl .mm-appbar__nav {
+            order: 10; flex-basis: 100%; flex-direction: column; display: none;
+            padding-bottom: 0.5rem;
+        }
+        .mm-appbar.mm-appbar--umbruch-xl[data-mm-offen="ja"] .mm-appbar__nav { display: flex; }
+        .mm-appbar--umbruch-xl .mm-appbar__nav > a, .mm-appbar--umbruch-xl .mm-appbar__nav > button, .mm-appbar--umbruch-xl .mm-appbar__nav .mm-menu > button {
+            min-height: 2.75rem; border-bottom: 0; border-left: 3px solid transparent; width: 100%;
+        }
+        .mm-appbar--umbruch-xl .mm-appbar__nav [aria-current="page"] { border-left-color: var(--color-accent); }
+        .mm-appbar--umbruch-xl .mm-appbar__nav .mm-menu__liste { position: static; box-shadow: none; margin: 0 0 0.25rem 1rem; }
+        .mm-appbar.mm-appbar--umbruch-xl .mm-search { width: 100%; order: 11; padding-bottom: 0.5rem; display: none; }
+        .mm-appbar.mm-appbar--umbruch-xl[data-mm-offen="ja"] .mm-search { display: block; }
+        .mm-appbar--umbruch-xl .mm-appbar__aktion .mm-appbar__text { display: none; }
+        .mm-appbar--umbruch-xl .mm-appbar__trenner, .mm-appbar--umbruch-xl .mm-appbar__bereich { display: none; }
+        .mm-appbar--umbruch-xl .mm-appbar__aktionen { margin-left: auto; }
+        .mm-appbar--umbruch-xl .mm-appbar__firma { display: none; }
+        .mm-appbar.mm-appbar--umbruch-xl { flex-wrap: nowrap; }
+        .mm-appbar.mm-appbar--umbruch-xl[data-mm-offen="ja"] { flex-wrap: wrap; }
+        .mm-appbar--umbruch-xl .mm-appbar__brand { flex-shrink: 1; min-width: 0; }
+        .mm-appbar--umbruch-xl .mm-appbar__brand img, .mm-appbar--umbruch-xl .mm-appbar__zeichen { width: 2rem; height: 2rem; }
+        .mm-appbar--umbruch-xl .mm-appbar__markentext { min-width: 0; }
+        .mm-appbar--umbruch-xl .mm-appbar__name { font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+        .mm-appbar--umbruch-xl.mm-appbar--kunde .mm-btn--haupt { padding: 0.5rem 0.875rem; min-height: 2.5rem; font-size: 0.875rem; }
+    }
+    @media (max-width: 1535px) {
+        .mm-appbar.mm-appbar--umbruch-2xl { flex-wrap: wrap; gap: 0.5rem; padding: 0 0.75rem; }
+        .mm-appbar--umbruch-2xl .mm-appbar__umschalter { display: inline-flex; order: -1; }
+        .mm-appbar--umbruch-2xl .mm-appbar__nav {
+            order: 10; flex-basis: 100%; flex-direction: column; display: none;
+            padding-bottom: 0.5rem;
+        }
+        .mm-appbar.mm-appbar--umbruch-2xl[data-mm-offen="ja"] .mm-appbar__nav { display: flex; }
+        .mm-appbar--umbruch-2xl .mm-appbar__nav > a, .mm-appbar--umbruch-2xl .mm-appbar__nav > button, .mm-appbar--umbruch-2xl .mm-appbar__nav .mm-menu > button {
+            min-height: 2.75rem; border-bottom: 0; border-left: 3px solid transparent; width: 100%;
+        }
+        .mm-appbar--umbruch-2xl .mm-appbar__nav [aria-current="page"] { border-left-color: var(--color-accent); }
+        .mm-appbar--umbruch-2xl .mm-appbar__nav .mm-menu__liste { position: static; box-shadow: none; margin: 0 0 0.25rem 1rem; }
+        .mm-appbar.mm-appbar--umbruch-2xl .mm-search { width: 100%; order: 11; padding-bottom: 0.5rem; display: none; }
+        .mm-appbar.mm-appbar--umbruch-2xl[data-mm-offen="ja"] .mm-search { display: block; }
+        .mm-appbar--umbruch-2xl .mm-appbar__aktion .mm-appbar__text { display: none; }
+        .mm-appbar--umbruch-2xl .mm-appbar__trenner, .mm-appbar--umbruch-2xl .mm-appbar__bereich { display: none; }
+        .mm-appbar--umbruch-2xl .mm-appbar__aktionen { margin-left: auto; }
+        .mm-appbar--umbruch-2xl .mm-appbar__firma { display: none; }
+        .mm-appbar.mm-appbar--umbruch-2xl { flex-wrap: nowrap; }
+        .mm-appbar.mm-appbar--umbruch-2xl[data-mm-offen="ja"] { flex-wrap: wrap; }
+        .mm-appbar--umbruch-2xl .mm-appbar__brand { flex-shrink: 1; min-width: 0; }
+        .mm-appbar--umbruch-2xl .mm-appbar__brand img, .mm-appbar--umbruch-2xl .mm-appbar__zeichen { width: 2rem; height: 2rem; }
+        .mm-appbar--umbruch-2xl .mm-appbar__markentext { min-width: 0; }
+        .mm-appbar--umbruch-2xl .mm-appbar__name { font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+        .mm-appbar--umbruch-2xl.mm-appbar--kunde .mm-btn--haupt { padding: 0.5rem 0.875rem; min-height: 2.5rem; font-size: 0.875rem; }
+    }
+
 
     /* ============================================================
        BENUTZERMENÜ / KLAPPMENÜ

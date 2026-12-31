@@ -45,6 +45,10 @@
         overflow-x: hidden;
     }
 
+    /* Textlinks in Ozeanblau statt Browser-Blau; :where hält die Spezifität bei 0, Bausteine und Utilities gewinnen */
+    :where(a) { color: var(--color-primary); }
+    :where(a):hover { text-decoration-thickness: 2px; }
+
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-heading);
         font-weight: 700;
@@ -573,7 +577,7 @@
    PRINT-STYLES
    ============================================================ */
 
-.no-print    { display: block; }
+/* no-print setzt außerhalb des Drucks kein display (sonst würden Flex-Bausteine wie mm-appbar zu Block-Boxen) */
 .print-only  { display: none; }
 
 @media print {

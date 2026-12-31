@@ -104,3 +104,7 @@ Als Submodul oder lokale Kopie: Tag `v2.0.0` (bzw. für die Abnahme `v2.0.0-rc.N
   bekommen `no-underline` (ab v2.0.0-rc.2).
 - **Klassennamen der App mit Präfix `mm-`:** Mit `mayment-components.css` sind u. a. `mm-btn`, `mm-field`, `mm-table`,
   `mm-footer`, `mm-icon` belegt. Gleichnamige eigene Klassen der App umbenennen (z. B. `app-feld`) oder auf die Bausteine umstellen.
+- **App-Leiste mit vielen Menüpunkten:** Statt eigener Media-Queries den Umbruchpunkt per Modifier wählen:
+  `mm-appbar--umbruch-lg` (unter 1024 px), `mm-appbar--umbruch-xl` (unter 1280 px), `mm-appbar--umbruch-2xl` (unter 1536 px), ab v2.0.0-rc.2.
+- **Textlinks** sind ab v2.0.0-rc.2 Ozeanblau (`:where(a)`, Spezifität 0). Eigene Linkfarben der App gewinnen weiterhin.
+- **`no-print`** setzt ab v2.0.0-rc.2 außerhalb des Drucks kein `display` mehr. Wer sich auf `display: block` verlassen hat, setzt es selbst.
