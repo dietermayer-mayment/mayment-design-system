@@ -20,7 +20,9 @@
  * ============================================================
  */
 
-const STANDARD = new URL('./icons/mayment-icons.svg', import.meta.url).href;
+// Die Cache-Version des Skripts (z. B. mayment-icons.js?v=v2.0.0 in einer lokalen Kopie) gilt auch fürs Sprite,
+// sonst hielte ein Browser nach einem DS-Wechsel ein altes Sprite fest. Ohne ?v= (ds.mayment.de/vX.Y.Z/) bleibt die Adresse gleich.
+const STANDARD = (() => { const u = new URL('./icons/mayment-icons.svg', import.meta.url); u.search = new URL(import.meta.url).search; return u.href; })();
 const KENNUNG = 'mm-symbole-sprite';
 let laden = null;
 
