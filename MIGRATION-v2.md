@@ -92,3 +92,12 @@ Als Submodul oder lokale Kopie: Tag `v2.0.0` (bzw. für die Abnahme `v2.0.0-rc.N
   überstimmt deshalb jetzt auch den Reset. Beispiel: Eine Theme-Regel `.columns { margin-bottom: 1.75em }` setzt sich gegen
   `* { margin: 0 }` durch, unter dem Block entsteht zusätzlicher Abstand. Nach der Umstellung Abstände prüfen und
   unerwünschte Fremdregeln im App-CSS gezielt zurücksetzen.
+- **Überschriften auf farbigen Flächen:** Die Basis färbt `h1`–`h6` Ozeanblau. Eine Überschrift erbt die Textfarbe ihres
+  Behälters deshalb nicht mehr von selbst. Ohne eigene Farbe steht sie auf dunklen Flächen (z. B. `bg-primary`) Ozeanblau auf
+  Ozeanblau und ist unsichtbar. Ab v2.0.0-rc.2 erben Überschriften in Behältern mit `text-white`, `text-accent`, `text-ink`
+  oder `text-primary` die Farbe. Wer die Textfarbe über eigenes CSS setzt, gibt der Überschrift selbst eine Farbe
+  (z. B. `class="text-white"`) oder setzt im App-CSS `color: inherit`. Nach der Umstellung alle dunklen Flächen ansehen.
+- **Links:** Die Basis nimmt Links die Unterstreichung nicht weg. Karten oder Flächen, die als Ganzes ein Link sind,
+  bekommen `no-underline` (ab v2.0.0-rc.2).
+- **Klassennamen der App mit Präfix `mm-`:** Mit `mayment-components.css` sind u. a. `mm-btn`, `mm-field`, `mm-table`,
+  `mm-footer`, `mm-icon` belegt. Gleichnamige eigene Klassen der App umbenennen (z. B. `app-feld`) oder auf die Bausteine umstellen.

@@ -52,6 +52,12 @@
         line-height: var(--leading-heading);
     }
 
+    /* Auf farbigen Flächen mit eigener Textfarbe (z. B. bg-primary text-white) erben Überschriften diese Farbe,
+       sonst wären sie Ozeanblau auf Ozeanblau. Liegt in der Ebene base, App-CSS ohne Ebene gewinnt weiterhin. */
+    :is(.text-white, .text-accent, .text-ink, .text-primary) :is(h1, h2, h3, h4, h5, h6) {
+        color: inherit;
+    }
+
     h1, h2 {
         font-weight: 800;
         font-stretch: var(--font-heading-stretch);
@@ -398,6 +404,7 @@
 .normal-case { text-transform: none; }
 .italic      { font-style: italic; }
 .underline   { text-decoration: underline; }
+.no-underline { text-decoration: none; }
 
 .leading-tight   { line-height: 1.25; }
 .leading-snug    { line-height: 1.375; }

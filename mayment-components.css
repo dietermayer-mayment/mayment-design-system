@@ -202,24 +202,24 @@
         position: absolute; right: 0; top: calc(100% + 0.25rem); z-index: 50;
         min-width: 13rem; padding: 0.375rem;
         background: var(--color-white); color: var(--color-primary);
-        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--color-line-fine); border-radius: var(--radius-lg);
+
         font: 400 0.9375rem/1.4 var(--font-body);
     }
     .mm-appbar__nav .mm-menu__liste { left: 0; right: auto; }
     .mm-menu__liste[hidden] { display: none; }
-    .mm-menu__kopf { padding: 0.5rem 0.625rem 0.625rem; border-bottom: 1px solid var(--color-slate-100); margin-bottom: 0.25rem; }
+    .mm-menu__kopf { padding: 0.5rem 0.625rem 0.625rem; border-bottom: 1px solid var(--color-surface); margin-bottom: 0.25rem; }
     .mm-menu__kopf strong { display: block; font-weight: 600; }
-    .mm-menu__kopf span { font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-menu__kopf span { font-size: 0.8125rem; color: var(--color-muted); }
     .mm-menu__eintrag {
         display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%;
         padding: 0.5rem 0.625rem; border-radius: var(--radius-sm);
         color: inherit; text-decoration: none; text-align: left; background: none; border: 0; cursor: pointer;
         font: inherit;
     }
-    .mm-menu__eintrag:hover, .mm-menu__eintrag:focus-visible { background: var(--color-slate-100); }
-    .mm-menu__eintrag small { color: var(--color-slate-500); font-size: 0.75rem; }
-    .mm-menu__trenner { height: 1px; margin: 0.25rem 0; background: var(--color-slate-100); border: 0; }
+    .mm-menu__eintrag:hover, .mm-menu__eintrag:focus-visible { background: var(--color-surface); }
+    .mm-menu__eintrag small { color: var(--color-muted); font-size: 0.75rem; }
+    .mm-menu__trenner { height: 1px; margin: 0.25rem 0; background: var(--color-surface); border: 0; }
     .mm-menu__eintrag--gefahr { color: var(--mm-fehler); }
 
     /* ============================================================
@@ -236,18 +236,18 @@
     .mm-adminnav { font-size: 0.9375rem; }
     @media (min-width: 1024px) { .mm-adminnav { position: sticky; top: calc(var(--mm-appbar-hoehe) + 1rem); align-self: start; } }
     .mm-adminnav__start {
-        display: block; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-radius: var(--radius-md);
+        display: block; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-radius: var(--radius-sm);
         font-weight: 600; color: inherit; text-decoration: none;
     }
-    .mm-adminnav__start:hover { background: var(--color-slate-100); }
-    .mm-adminnav__start[aria-current="page"] { background: var(--color-white); box-shadow: var(--shadow-sm); }
+    .mm-adminnav__start:hover { background: var(--color-surface); }
+    .mm-adminnav__start[aria-current="page"] { background: var(--color-white); }
 
-    .mm-navgruppe { margin-bottom: 1rem; --mm-gruppe: var(--color-slate-400); }
+    .mm-navgruppe { margin-bottom: 1rem; --mm-gruppe: var(--color-muted); }
     .mm-navgruppe__titel {
         display: flex; align-items: center; gap: 0.5rem;
         padding: 0 0.75rem 0.375rem; margin: 0;
         font: 700 0.75rem/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase;
-        color: var(--color-slate-500);
+        color: var(--color-muted);
     }
     .mm-navgruppe__titel::before {
         content: ""; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--mm-gruppe); flex-shrink: 0;
@@ -256,12 +256,12 @@
     .mm-navgruppe a {
         display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
         padding: 0.4375rem 0.75rem; border-left: 3px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-        color: var(--color-slate-700); text-decoration: none;
+        color: var(--color-ink); text-decoration: none;
     }
-    .mm-navgruppe a:hover { background: var(--color-slate-100); color: var(--color-primary); }
+    .mm-navgruppe a:hover { background: var(--color-surface); color: var(--color-primary); }
     .mm-navgruppe a[aria-current="page"] {
         border-left-color: var(--mm-gruppe); background: var(--color-white); color: var(--color-primary);
-        font-weight: 600; box-shadow: var(--shadow-sm);
+        font-weight: 600;
     }
 
     [data-gruppe="fachlich"]   { --mm-gruppe: var(--mm-gruppe-fachlich); }
@@ -269,33 +269,33 @@
     [data-gruppe="technik"]    { --mm-gruppe: var(--mm-gruppe-technik); }
 
     @media (max-width: 1023px) {
-        .mm-adminnav { border-bottom: 1px solid var(--color-slate-200); padding-bottom: 0.5rem; }
+        .mm-adminnav { border-bottom: 1px solid var(--color-line-fine); padding-bottom: 0.5rem; }
         .mm-adminnav details > summary { cursor: pointer; }
     }
 
     .mm-admin__kopf { margin-bottom: 1rem; }
-    .mm-admin__pfad { font-size: 0.8125rem; color: var(--color-slate-500); margin: 0 0 0.25rem; }
+    .mm-admin__pfad { font-size: 0.8125rem; color: var(--color-muted); margin: 0 0 0.25rem; }
     .mm-admin__pfad a { color: inherit; }
     .mm-admin__titel { font: 700 1.5rem/1.25 var(--font-heading); margin: 0; }
-    .mm-admin__text { color: var(--color-slate-600); margin: 0.375rem 0 0; max-width: 48rem; }
+    .mm-admin__text { color: var(--color-muted); margin: 0.375rem 0 0; max-width: 48rem; }
 
     /* Übersicht: drei Gruppen nebeneinander */
     .mm-uebersicht { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
     .mm-gruppenkarte {
-        background: var(--color-white); border: 1px solid var(--color-slate-200); border-top: 4px solid var(--mm-gruppe);
-        border-radius: var(--radius-lg); padding: 1rem 1.125rem; box-shadow: var(--shadow-sm);
+        background: var(--color-white); border: 1px solid var(--color-line-fine); border-top: 4px solid var(--mm-gruppe);
+        border-radius: var(--radius-lg); padding: 1rem 1.125rem;
     }
     .mm-gruppenkarte h2, .mm-gruppenkarte h3 { font: 700 1.0625rem/1.3 var(--font-heading); margin: 0 0 0.25rem; }
-    .mm-gruppenkarte p { color: var(--color-slate-600); font-size: 0.875rem; margin: 0 0 0.75rem; }
+    .mm-gruppenkarte p { color: var(--color-muted); font-size: 0.875rem; margin: 0 0 0.75rem; }
     .mm-gruppenkarte ul { list-style: none; margin: 0; padding: 0; }
-    .mm-gruppenkarte li + li { border-top: 1px solid var(--color-slate-100); }
+    .mm-gruppenkarte li + li { border-top: 1px solid var(--color-surface); }
     .mm-gruppenkarte li a { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4375rem 0; color: var(--color-primary); text-decoration: none; }
-    .mm-gruppenkarte li a:hover { color: var(--color-secondary); text-decoration: underline; }
+    .mm-gruppenkarte li a:hover { color: var(--color-primary); text-decoration: underline; }
 
     /* Hinweiskasten (z. B. „Einrichtung: 2 offene Punkte“) */
     .mm-hinweis {
         display: flex; align-items: flex-start; gap: 0.75rem;
-        padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);
+        padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: var(--radius-sm);
         background: color-mix(in srgb, var(--color-primary) 8%, white); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, white); color: var(--color-primary); font-size: 0.9375rem;
     }
     .mm-hinweis--warnung { background: var(--mm-geaendert-hell); border-color: color-mix(in srgb, var(--color-warning) 35%, white); }
@@ -309,16 +309,16 @@
        ============================================================ */
     .mm-tabs {
         display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: thin;
-        border-bottom: 1px solid var(--color-slate-200); margin-bottom: 1.25rem;
+        border-bottom: 1px solid var(--color-line-fine); margin-bottom: 1.25rem;
     }
     .mm-tab {
         position: relative; flex-shrink: 0;
         padding: 0.625rem 1rem; margin-bottom: -1px;
         background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
-        font: 600 0.9375rem/1.2 var(--font-body); color: var(--color-slate-500); text-decoration: none;
+        font: 600 0.9375rem/1.2 var(--font-body); color: var(--color-muted); text-decoration: none;
     }
     .mm-tab:hover { color: var(--color-primary); }
-    .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { color: var(--color-primary); border-bottom-color: var(--color-secondary); }
+    .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { color: var(--color-primary); border-bottom-color: var(--color-primary); }
     .mm-tab[data-mm-geaendert]::after {
         content: ""; position: absolute; top: 0.5rem; right: 0.375rem;
         width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--mm-geaendert);
@@ -330,11 +330,11 @@
        Links: Titel, Hilfe, Marken, Schlüssel · Rechts: Bedienelement, Vorgabe, zurücksetzen
        ============================================================ */
     .mm-feldliste {
-        background: var(--color-white); border: 1px solid var(--color-slate-200);
-        border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+        background: var(--color-white); border: 1px solid var(--color-line-fine);
+        border-radius: var(--radius-lg);
     }
     .mm-feldliste__titel {
-        margin: 0; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--color-slate-200);
+        margin: 0; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--color-line-fine);
         font: 700 1rem/1.3 var(--font-heading);
     }
     .mm-feldliste + .mm-feldliste { margin-top: 1.25rem; }
@@ -344,36 +344,36 @@
         padding: 1rem 1.25rem; border-left: 3px solid transparent;
         scroll-margin-top: calc(var(--mm-appbar-hoehe) + 1rem);
     }
-    .mm-field + .mm-field { border-top: 1px solid var(--color-slate-100); }
+    .mm-field + .mm-field { border-top: 1px solid var(--color-surface); }
     @media (max-width: 767px) { .mm-field { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 1rem; } }
 
     .mm-field__titel { display: block; font-weight: 600; color: var(--color-primary); margin: 0; }
-    .mm-field__hilfe { color: var(--color-slate-600); font-size: 0.875rem; margin: 0.125rem 0 0; }
+    .mm-field__hilfe { color: var(--color-muted); font-size: 0.875rem; margin: 0.125rem 0 0; }
     .mm-field__marken { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
-    .mm-field__schluessel { display: block; margin-top: 0.375rem; font: 400 0.75rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--color-slate-400); }
+    .mm-field__schluessel { display: block; margin-top: 0.375rem; font: 400 0.75rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--color-muted); }
 
     .mm-field__wert { display: flex; flex-direction: column; gap: 0.375rem; }
     .mm-eingabe { display: flex; align-items: stretch; }
     .mm-eingabe > input, .mm-eingabe > select, .mm-eingabe > textarea,
     .mm-field__wert > input, .mm-field__wert > select, .mm-field__wert > textarea {
         width: 100%; min-height: 2.375rem; padding: 0.4375rem 0.625rem;
-        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md);
+        border: 1px solid var(--color-line); border-radius: var(--radius-sm);
         background: var(--color-white); color: var(--color-primary);
         font: 400 0.9375rem/1.4 var(--font-body);
     }
     .mm-eingabe > input:focus, .mm-eingabe > select:focus, .mm-eingabe > textarea:focus,
     .mm-field__wert > input:focus, .mm-field__wert > select:focus, .mm-field__wert > textarea:focus {
-        outline: none; border-color: var(--color-secondary); box-shadow: var(--mm-fokus);
+        outline: none; border-color: var(--color-primary); box-shadow: var(--mm-fokus);
     }
     .mm-eingabe__einheit {
         display: flex; align-items: center; padding: 0 0.625rem;
-        border: 1px solid var(--color-slate-300); border-left: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
-        background: var(--color-slate-50); color: var(--color-slate-600); font-size: 0.875rem; white-space: nowrap;
+        border: 1px solid var(--color-line); border-left: 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        background: var(--color-surface); color: var(--color-muted); font-size: 0.875rem; white-space: nowrap;
     }
-    .mm-eingabe > input:has(+ .mm-eingabe__einheit) { border-radius: var(--radius-md) 0 0 var(--radius-md); }
-    .mm-field__vorgabe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-eingabe > input:has(+ .mm-eingabe__einheit) { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+    .mm-field__vorgabe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--color-muted); }
     .mm-field__vorgabe button { font-size: 0.8125rem; }
-    .mm-field__beispiel { font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-field__beispiel { font-size: 0.8125rem; color: var(--color-muted); }
     .mm-field__fehler { display: none; font-size: 0.8125rem; font-weight: 600; color: var(--mm-fehler); }
 
     /* Schalter (Checkbox als Kippschalter) */
@@ -381,14 +381,14 @@
     .mm-schalter input {
         appearance: none; -webkit-appearance: none; flex-shrink: 0;
         width: 2.5rem; height: 1.375rem; border-radius: 999px; border: 0;
-        background: var(--color-slate-300); position: relative; cursor: pointer; transition: var(--transition-fast);
+        background: var(--color-line); position: relative; cursor: pointer; transition: var(--transition-fast);
     }
     .mm-schalter input::after {
         content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem;
-        width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-white); box-shadow: var(--shadow-sm);
+        width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-white); border: 1px solid var(--color-line);
         transition: var(--transition-fast);
     }
-    .mm-schalter input:checked { background: var(--color-secondary); }
+    .mm-schalter input:checked { background: var(--color-primary); }
     .mm-schalter input:checked::after { transform: translateX(1.125rem); }
     .mm-schalter input:focus-visible { outline: none; box-shadow: var(--mm-fokus); }
 
@@ -404,11 +404,11 @@
     .mm-field__anzeige {
         display: flex; align-items: center; gap: 0.5rem;
         min-height: 2.375rem; padding: 0.4375rem 0.625rem;
-        border: 1px dashed var(--color-slate-300); border-radius: var(--radius-md);
-        background: var(--color-slate-50); color: var(--color-slate-700); font-size: 0.9375rem;
+        border: 1px dashed var(--color-line); border-radius: var(--radius-sm);
+        background: var(--color-surface); color: var(--color-ink); font-size: 0.9375rem;
     }
-    .mm-field__anzeige svg { width: 1rem; height: 1rem; color: var(--color-slate-500); flex-shrink: 0; }
-    .mm-field__test { font-size: 0.8125rem; color: var(--color-slate-600); }
+    .mm-field__anzeige svg { width: 1rem; height: 1rem; color: var(--color-muted); flex-shrink: 0; }
+    .mm-field__test { font-size: 0.8125rem; color: var(--color-muted); }
     .mm-field__test[data-mm-status="ok"] { color: var(--color-success); }
     .mm-field__test[data-mm-status="fehler"] { color: var(--mm-fehler); }
 
@@ -423,7 +423,7 @@
     .mm-zugang { display: flex; flex-direction: column; gap: 0.5rem; }
     .mm-zugang__eintrag {
         display: flex; align-items: center; gap: 0.5rem; min-height: 2.375rem; padding: 0.25rem 0.25rem 0.25rem 0.625rem;
-        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md); background: var(--color-slate-50);
+        border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface);
     }
     .mm-zugang__eintrag code {
         flex: 1; min-width: 0; overflow-wrap: anywhere;
@@ -440,14 +440,14 @@
         display: inline-flex; align-items: center; gap: 0.25rem;
         padding: 0.0625rem 0.5rem; border-radius: 999px;
         font: 600 0.6875rem/1.5 var(--font-body); letter-spacing: 0.02em; white-space: nowrap;
-        background: var(--color-slate-100); color: var(--color-slate-700); border: 1px solid var(--color-slate-200);
+        background: var(--color-surface); color: var(--color-ink); border: 1px solid var(--color-line-fine);
     }
     .mm-marke--geaendert   { background: var(--mm-geaendert-hell); color: var(--mm-geaendert); border-color: color-mix(in srgb, var(--color-warning) 35%, white); }
     .mm-marke--steuerlich  { background: color-mix(in srgb, var(--color-primary) 8%, white); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, white); }
     .mm-marke--pflicht     { background: var(--color-danger-bg); color: var(--mm-fehler); border-color: color-mix(in srgb, var(--color-danger) 35%, white); }
-    .mm-marke--server      { background: var(--color-slate-100); color: var(--color-slate-600); }
+    .mm-marke--server      { background: var(--color-surface); color: var(--color-muted); }
     .mm-marke--zugang      { background: var(--color-success-bg); color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 35%, white); }
-    .mm-marke[data-gruppe] { background: var(--color-white); border-color: var(--color-slate-200); color: var(--color-slate-700); }
+    .mm-marke[data-gruppe] { background: var(--color-white); border-color: var(--color-line-fine); color: var(--color-ink); }
     .mm-marke[data-gruppe]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--mm-gruppe); }
     .mm-field:not([data-mm-geaendert]) .mm-marke--geaendert { display: none; }
 
@@ -459,7 +459,7 @@
         display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
         margin-top: 1.25rem; padding: 0.75rem 1rem;
         background: var(--color-primary); color: var(--color-white);
-        border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-xl);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         font: 400 0.9375rem/1.3 var(--font-body);
     }
     .mm-savebar[hidden] { display: none; }
@@ -475,21 +475,21 @@
        ============================================================ */
     .mm-dialog {
         width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem);
-        margin: auto; padding: 0;   /* margin: auto zentriert, der Reset setzt sonst 0 */ border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+        margin: auto; padding: 0;   /* margin: auto zentriert, der Reset setzt sonst 0 */ border: 1px solid var(--color-line); border-top: 4px solid var(--color-primary); border-radius: var(--radius-lg);
         color: var(--color-primary); font-family: var(--font-body);
     }
-    .mm-dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
-    .mm-dialog__kopf { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-slate-200); }
+    .mm-dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 55%, transparent); }
+    .mm-dialog__kopf { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line-fine); }
     .mm-dialog__kopf h2 { font: 700 1.125rem/1.3 var(--font-heading); margin: 0; }
     .mm-dialog__inhalt { padding: 1rem 1.25rem; overflow: auto; }
-    .mm-dialog__fuss { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.875rem 1.25rem; border-top: 1px solid var(--color-slate-200); background: var(--color-slate-50); }
+    .mm-dialog__fuss { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.875rem 1.25rem; border-top: 1px solid var(--color-line-fine); background: var(--color-surface); }
 
     .mm-vergleich { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-    .mm-vergleich th, .mm-vergleich td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--color-slate-100); }
-    .mm-vergleich th { font-weight: 600; color: var(--color-slate-500); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .mm-vergleich__alt { color: var(--color-slate-500); text-decoration: line-through; text-decoration-color: var(--color-slate-400); }
+    .mm-vergleich th, .mm-vergleich td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid var(--color-surface); }
+    .mm-vergleich th { font-weight: 600; color: var(--color-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mm-vergleich__alt { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-muted); }
     .mm-vergleich__neu { font-weight: 600; }
-    .mm-vergleich__pfeil { color: var(--color-slate-400); width: 1.5rem; }
+    .mm-vergleich__pfeil { color: var(--color-muted); width: 1.5rem; }
 
     /* ============================================================
        SUCHE
@@ -498,7 +498,7 @@
     .mm-search { position: relative; }
     .mm-search input {
         width: 100%; min-height: 2.25rem; padding: 0.375rem 2rem 0.375rem 0.75rem;
-        border-radius: var(--radius-md); border: 1px solid var(--color-slate-300);
+        border-radius: var(--radius-sm); border: 1px solid var(--color-line);
         background: var(--color-white); color: var(--color-primary); font: 400 0.9375rem/1.3 var(--font-body);
     }
     .mm-appbar .mm-search input { border-color: var(--color-line); background: var(--color-white); color: var(--color-ink); }
@@ -515,17 +515,17 @@
         min-width: 20rem; max-height: 24rem; overflow-y: auto;
         list-style: none; margin: 0; padding: 0.375rem;
         background: var(--color-white); color: var(--color-primary);
-        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+        border: 1px solid var(--color-line-fine); border-radius: var(--radius-lg);
     }
     .mm-appbar .mm-search__liste { left: auto; width: 26rem; max-width: calc(100vw - 1.5rem); }
     @media (max-width: 767px) { .mm-appbar .mm-search__liste { left: 0; width: auto; min-width: 0; } }
     .mm-search__liste[hidden] { display: none; }
     .mm-search__treffer { padding: 0.5rem 0.625rem; border-radius: var(--radius-sm); cursor: pointer; border-left: 3px solid var(--mm-gruppe, transparent); }
-    .mm-search__treffer[aria-selected="true"], .mm-search__treffer:hover { background: var(--color-slate-100); }
+    .mm-search__treffer[aria-selected="true"], .mm-search__treffer:hover { background: var(--color-surface); }
     .mm-search__treffer strong { display: block; font-weight: 600; font-size: 0.9375rem; }
-    .mm-search__treffer span { display: block; font-size: 0.75rem; color: var(--color-slate-500); }
+    .mm-search__treffer span { display: block; font-size: 0.75rem; color: var(--color-muted); }
     .mm-search__treffer mark { background: var(--color-warning-bg); color: inherit; border-radius: 2px; }
-    .mm-search__leer { padding: 0.625rem; font-size: 0.875rem; color: var(--color-slate-500); }
+    .mm-search__leer { padding: 0.625rem; font-size: 0.875rem; color: var(--color-muted); }
 
     /* ============================================================
        SYMBOL „INFO“ (mm-icon-info)
@@ -633,7 +633,7 @@
     /* Pflichthinweis über der Fußzeile */
     .mm-hinweiszeile {
         max-width: 80rem; margin: 1.5rem auto 0; padding: 0 1rem 0.75rem;
-        font-size: 0.75rem; line-height: 1.5; color: var(--color-slate-500); text-align: center;
+        font-size: 0.75rem; line-height: 1.5; color: var(--color-muted); text-align: center;
     }
 
     /* ============================================================
@@ -645,28 +645,28 @@
        ============================================================ */
     .mm-login {
         min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
-        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        background: var(--color-primary);
         font-family: var(--font-body); color: var(--color-primary);
     }
     .mm-login__mitte { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
     .mm-login__karte {
         width: 100%; max-width: 26rem; padding: 2.25rem 2rem 2rem; text-align: center;
-        background: var(--color-white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+        background: var(--color-white); border-radius: var(--radius-lg);
     }
     .mm-login__logo { display: block; height: 3rem; width: auto; margin: 0 auto 1.25rem; }
     .mm-login__app { font: 700 1.375rem/1.25 var(--font-heading); margin: 0; }
-    .mm-login__zweck { margin: 0.5rem 0 0; color: var(--color-slate-600); font-size: 0.9375rem; line-height: 1.5; }
+    .mm-login__zweck { margin: 0.5rem 0 0; color: var(--color-muted); font-size: 0.9375rem; line-height: 1.5; }
     .mm-login__zustand {
-        margin: 1.25rem 0 0; padding: 0.75rem 0.875rem; border-radius: var(--radius-md); text-align: left;
+        margin: 1.25rem 0 0; padding: 0.75rem 0.875rem; border-radius: var(--radius-sm); text-align: left;
         font-size: 0.875rem; line-height: 1.45; border: 1px solid color-mix(in srgb, var(--color-primary) 30%, white); background: color-mix(in srgb, var(--color-primary) 8%, white);
     }
     .mm-login__zustand strong { display: block; font-weight: 600; }
     .mm-login__zustand[data-mm-zustand="abgemeldet"]  { border-color: color-mix(in srgb, var(--color-success) 35%, white); background: var(--color-success-bg); }
     .mm-login__zustand[data-mm-zustand="wartet"]      { border-color: color-mix(in srgb, var(--color-warning) 35%, white); background: var(--color-warning-bg); }
     .mm-login__zustand[data-mm-zustand="kein-zugang"] { border-color: color-mix(in srgb, var(--color-danger) 35%, white); background: var(--color-danger-bg); }
-    .mm-login__zustand[data-mm-zustand="abgelaufen"]  { border-color: var(--color-slate-200); background: var(--color-slate-50); }
+    .mm-login__zustand[data-mm-zustand="abgelaufen"]  { border-color: var(--color-line-fine); background: var(--color-surface); }
     .mm-login__form { margin: 1.5rem 0 0; }
-    .mm-login__hinweis { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-slate-500); }
+    .mm-login__hinweis { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-muted); }
     .mm-login > .mm-footer { margin-top: 0; }
 
     /* Knopf „Mit Microsoft anmelden“ nach den Vorgaben von Microsoft (helle Fassung: weiß, Rand #8C8C8C,
@@ -686,11 +686,11 @@
        ============================================================ */
     .mm-schritte { display: flex; gap: 0.375rem; list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: mm-schritt; }
     .mm-schritte li {
-        flex: 1; padding-top: 0.5rem; border-top: 4px solid var(--color-slate-200);
-        font-size: 0.75rem; color: var(--color-slate-500); counter-increment: mm-schritt;
+        flex: 1; padding-top: 0.5rem; border-top: 4px solid var(--color-line-fine);
+        font-size: 0.75rem; color: var(--color-muted); counter-increment: mm-schritt;
     }
     .mm-schritte li::before { content: counter(mm-schritt) " · "; font-weight: 700; }
-    .mm-schritte li[data-mm-status="erledigt"] { border-top-color: var(--color-secondary); }
+    .mm-schritte li[data-mm-status="erledigt"] { border-top-color: var(--color-primary); }
     .mm-schritte li[aria-current="step"] { border-top-color: var(--color-accent); color: var(--color-primary); font-weight: 600; }
 
     /* ============================================================
@@ -714,20 +714,20 @@
     .mm-table { font-family: var(--font-body); color: var(--color-primary); }
     .mm-table__werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
     .mm-table__werkzeuge .mm-search { flex: 1 1 16rem; max-width: 24rem; }
-    .mm-table__zaehler { font-size: 0.875rem; color: var(--color-slate-500); font-variant-numeric: tabular-nums; margin-right: auto; }
+    .mm-table__zaehler { font-size: 0.875rem; color: var(--color-muted); font-variant-numeric: tabular-nums; margin-right: auto; }
     .mm-table__rahmen {
         overflow-x: auto; background: var(--color-white);
-        border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+        border: 1px solid var(--color-line-fine); border-radius: var(--radius-lg);
     }
     .mm-table__tabelle { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     .mm-table__tabelle th, .mm-table__tabelle td { padding: 0.5625rem 0.75rem; text-align: left; vertical-align: top; }
     .mm-table__tabelle thead th {
-        position: sticky; top: 0; z-index: 1; background: var(--color-slate-50);
-        border-bottom: 1px solid var(--color-slate-200); font-weight: 600; font-size: 0.8125rem; color: var(--color-slate-600); white-space: nowrap;
+        position: sticky; top: 0; z-index: 1; background: var(--color-surface);
+        border-bottom: 1px solid var(--color-line-fine); font-weight: 600; font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap;
     }
     .mm-table__tabelle tbody tr.mm-table__zeile + tr.mm-table__zeile td,
-    .mm-table__tabelle tbody tr.mm-table__details + tr.mm-table__zeile td { border-top: 1px solid var(--color-slate-100); }
-    .mm-table__tabelle tbody tr.mm-table__zeile:hover td { background: var(--color-slate-50); }
+    .mm-table__tabelle tbody tr.mm-table__details + tr.mm-table__zeile td { border-top: 1px solid var(--color-surface); }
+    .mm-table__tabelle tbody tr.mm-table__zeile:hover td { background: var(--color-surface); }
     .mm-table__zahl, .mm-table__tabelle th.mm-table__zahl { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .mm-table__tabelle th.mm-table__zahl .mm-table__sort { justify-content: flex-end; }
 
@@ -736,30 +736,30 @@
         padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: inherit;
     }
     .mm-table__sort:hover { color: var(--color-primary); }
-    .mm-table__sortpfeil { width: 0.75rem; text-align: center; color: var(--color-slate-400); }
+    .mm-table__sortpfeil { width: 0.75rem; text-align: center; color: var(--color-muted); }
     .mm-table__sortpfeil::before { content: "↕"; font-size: 0.75rem; opacity: 0.5; }
-    th[aria-sort="ascending"] .mm-table__sortpfeil::before  { content: "▲"; opacity: 1; color: var(--color-secondary); font-size: 0.625rem; }
-    th[aria-sort="descending"] .mm-table__sortpfeil::before { content: "▼"; opacity: 1; color: var(--color-secondary); font-size: 0.625rem; }
+    th[aria-sort="ascending"] .mm-table__sortpfeil::before  { content: "▲"; opacity: 1; color: var(--color-primary); font-size: 0.625rem; }
+    th[aria-sort="descending"] .mm-table__sortpfeil::before { content: "▼"; opacity: 1; color: var(--color-primary); font-size: 0.625rem; }
     .mm-table__sortrang {
         display: inline-grid; place-items: center; min-width: 1rem; height: 1rem; padding: 0 0.25rem; border-radius: 999px;
-        background: var(--color-secondary); color: var(--color-white); font-size: 0.625rem; font-weight: 700;
+        background: var(--color-primary); color: var(--color-white); font-size: 0.625rem; font-weight: 700;
     }
 
     .mm-table__filterzeile th { padding-top: 0.375rem; padding-bottom: 0.5rem; background: var(--color-white); top: auto; position: static; }
     .mm-table__filterzeile input, .mm-table__filterzeile select {
         width: 100%; min-width: 6rem; min-height: 1.875rem; padding: 0.25rem 0.5rem;
-        border: 1px solid var(--color-slate-300); border-radius: var(--radius-sm); background: var(--color-white);
+        border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-white);
         font: 400 0.8125rem/1.3 var(--font-body); color: var(--color-primary);
     }
-    .mm-table__filterzeile input:focus, .mm-table__filterzeile select:focus { outline: none; border-color: var(--color-secondary); box-shadow: var(--mm-fokus); }
+    .mm-table__filterzeile input:focus, .mm-table__filterzeile select:focus { outline: none; border-color: var(--color-primary); box-shadow: var(--mm-fokus); }
 
     .mm-table__auf { width: 2.25rem; padding-right: 0 !important; }
     .mm-table__aufknopf {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
         min-width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius-sm);
-        background: none; color: var(--color-slate-500); cursor: pointer; font: 600 0.8125rem/1 var(--font-body);
+        background: none; color: var(--color-muted); cursor: pointer; font: 600 0.8125rem/1 var(--font-body);
     }
-    .mm-table__aufknopf:hover { background: var(--color-slate-100); color: var(--color-primary); }
+    .mm-table__aufknopf:hover { background: var(--color-surface); color: var(--color-primary); }
     .mm-table__aufknopf:focus-visible { outline: none; box-shadow: var(--mm-fokus); }
     .mm-table__pfeil { display: inline-block; transition: transform 0.15s ease; }
     .mm-table__aufknopf[aria-expanded="true"] .mm-table__pfeil { transform: rotate(90deg); }
@@ -767,8 +767,8 @@
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     .mm-table__details[hidden] { display: none; }
-    .mm-table__details > td { background: var(--color-slate-50); border-top: 1px dashed var(--color-slate-200); padding: 0.75rem 1rem 0.875rem 2.75rem; }
-    .mm-table__details .mm-table__tabelle { background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-md); }
+    .mm-table__details > td { background: var(--color-surface); border-top: 1px dashed var(--color-line-fine); padding: 0.75rem 1rem 0.875rem 2.75rem; }
+    .mm-table__details .mm-table__tabelle { background: var(--color-white); border: 1px solid var(--color-line-fine); border-radius: var(--radius-sm); }
     .mm-table__details .mm-table__tabelle thead th { position: static; }
 
     /* Arbeitsschritte: Knopfleiste unten rechts im Detailbereich, optional kurze Aktionen am Zeilenende.
@@ -780,10 +780,10 @@
     .mm-table__aktionsspalte .mm-btn + .mm-btn { margin-left: 0.25rem; }
 
     /* Detailbereich in Abschnitten: kleine Überschrift links, Aktionen des Abschnitts rechts */
-    .mm-table__abschnitt + .mm-table__abschnitt { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--color-slate-200); }
+    .mm-table__abschnitt + .mm-table__abschnitt { margin-top: 1rem; padding-top: 0.875rem; border-top: 1px solid var(--color-line-fine); }
     .mm-table__abschnittkopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
     .mm-table__abschnittstitel {
-        margin: 0; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate-500);
+        margin: 0; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted);
     }
     .mm-table__abschnittkopf .mm-table__aktionen { margin-top: 0; }
 
@@ -792,14 +792,14 @@
     .mm-posten__karte {
         display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "symbol titel betrag" "symbol chip vorschau";
         align-items: center; gap: 0.125rem 0.75rem; padding: 0.625rem 0.75rem;
-        background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-md);
+        background: var(--color-white); border: 1px solid var(--color-line-fine); border-radius: var(--radius-sm);
     }
-    .mm-posten__symbol { grid-area: symbol; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--color-slate-100); color: var(--color-secondary); }
+    .mm-posten__symbol { grid-area: symbol; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-primary); }
     .mm-posten__symbol .mm-icon { width: 1.125rem; height: 1.125rem; }
     .mm-posten__titel { grid-area: titel; font-weight: 600; overflow-wrap: anywhere; }
     .mm-posten__betrag { grid-area: betrag; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
     .mm-posten__chip {
-        grid-area: chip; justify-self: start; padding: 0 0.5rem; border-radius: 999px; background: var(--color-slate-100); color: var(--color-slate-600);
+        grid-area: chip; justify-self: start; padding: 0 0.5rem; border-radius: 999px; background: var(--color-surface); color: var(--color-muted);
         font: 600 0.6875rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .mm-posten__vorschau { grid-area: vorschau; justify-self: end; }
@@ -813,12 +813,12 @@
     /* Ein fester Kopf darf nichts verdecken: Sprungziele halten Abstand zu App-Leiste und Tabellenkopf */
     .mm-table__zeile, .mm-table__details { scroll-margin-top: calc(var(--mm-appbar-hoehe) + 3rem); }
 
-    .mm-table__zustand { padding: 2rem 1rem; text-align: center; color: var(--color-slate-500); font-size: 0.9375rem; }
+    .mm-table__zustand { padding: 2rem 1rem; text-align: center; color: var(--color-muted); font-size: 0.9375rem; }
     .mm-table__zustand strong { display: block; color: var(--color-primary); font-weight: 600; margin-bottom: 0.25rem; }
     .mm-table__zustand .mm-btn { margin-top: 0.75rem; }
     .mm-table__zustand[data-mm-zustand="laden"]::before {
         content: ""; display: block; width: 1.5rem; height: 1.5rem; margin: 0 auto 0.75rem; border-radius: 50%;
-        border: 3px solid var(--color-slate-200); border-top-color: var(--color-secondary); animation: mm-drehen 0.8s linear infinite;
+        border: 3px solid var(--color-line-fine); border-top-color: var(--color-primary); animation: mm-drehen 0.8s linear infinite;
     }
     @keyframes mm-drehen { to { transform: rotate(360deg); } }
 
@@ -830,16 +830,16 @@
         .mm-table__filterzeile { display: none; }
         .mm-table__tabelle tbody tr.mm-table__zeile {
             display: flex; flex-direction: column; margin-bottom: 0.75rem; padding: 0.75rem 0.875rem;
-            background: var(--color-white); border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+            background: var(--color-white); border: 1px solid var(--color-line-fine); border-radius: var(--radius-lg);
         }
         .mm-table__tabelle tbody tr.mm-table__zeile:hover td { background: none; }
         .mm-table__tabelle tbody tr.mm-table__zeile td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border: 0 !important; text-align: right; }
-        .mm-table__tabelle tbody tr.mm-table__zeile td::before { content: attr(data-label); color: var(--color-slate-500); font-weight: 600; text-align: left; flex-shrink: 0; }
+        .mm-table__tabelle tbody tr.mm-table__zeile td::before { content: attr(data-label); color: var(--color-muted); font-weight: 600; text-align: left; flex-shrink: 0; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__titel { order: -1; display: block; text-align: left; font-weight: 600; font-size: 0.9375rem; padding-bottom: 0.375rem; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__titel::before { content: none; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__auf { order: 99; width: auto; padding-top: 0.5rem; justify-content: flex-start; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__auf::before { content: none; }
-        .mm-table__aufknopf { height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--color-slate-300); background: var(--color-white); color: var(--color-primary); }
+        .mm-table__aufknopf { height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--color-line); background: var(--color-white); color: var(--color-primary); }
         .mm-table__auftext { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__aktionsspalte { order: 98; width: auto; justify-content: flex-start; padding-top: 0.5rem; }
         .mm-table__tabelle tbody tr.mm-table__zeile td.mm-table__aktionsspalte::before { content: none; }
@@ -847,7 +847,7 @@
         .mm-table__aktionen .mm-btn { flex: 1 1 auto; }
         .mm-table__tabelle tbody tr.mm-table__details { display: block; margin: -0.75rem 0 0.75rem; }
         .mm-table__tabelle tbody tr.mm-table__details[hidden] { display: none; }
-        .mm-table__details > td { display: block; padding: 0.75rem; border: 1px solid var(--color-slate-200); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow-x: auto; }
+        .mm-table__details > td { display: block; padding: 0.75rem; border: 1px solid var(--color-line-fine); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow-x: auto; }
     }
 
     /* ============================================================
@@ -861,7 +861,7 @@
     }
     .mm-toast {
         display: flex; align-items: flex-start; gap: 0.75rem; width: 100%; padding: 0.75rem 0.875rem; pointer-events: auto;
-        background: var(--color-primary); color: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);
+        background: var(--color-primary); color: var(--color-white); border-radius: var(--radius-lg);
         font: 400 0.9375rem/1.4 var(--font-body); animation: mm-toast-ein 0.2s ease-out;
     }
     .mm-toast__text { flex: 1; }
@@ -881,7 +881,7 @@
        ============================================================ */
     .mm-dialog__text { margin: 0; line-height: 1.5; }
     .mm-dialog__text + .mm-dialog__text { margin-top: 0.5rem; }
-    .mm-dialog__rueckweg { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-slate-600); }
+    .mm-dialog__rueckweg { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-muted); }
     /* Gefährliche Knöpfe: sonst rot umrandet, voll rot nur im Bestätigen-Dialog */
     .mm-btn--gefahr { background: var(--color-white); border-color: var(--mm-fehler); color: var(--mm-fehler); }
     .mm-btn--gefahr:hover { background: var(--color-danger-bg); border-color: color-mix(in srgb, var(--color-danger) 80%, black); color: color-mix(in srgb, var(--color-danger) 80%, black); }
