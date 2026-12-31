@@ -108,3 +108,7 @@ Als Submodul oder lokale Kopie: Tag `v2.0.0` (bzw. für die Abnahme `v2.0.0-rc.N
   `mm-appbar--umbruch-lg` (unter 1024 px), `mm-appbar--umbruch-xl` (unter 1280 px), `mm-appbar--umbruch-2xl` (unter 1536 px), ab v2.0.0-rc.2.
 - **Textlinks** sind ab v2.0.0-rc.2 Ozeanblau (`:where(a)`, Spezifität 0). Eigene Linkfarben der App gewinnen weiterhin.
 - **`no-print`** setzt ab v2.0.0-rc.2 außerhalb des Drucks kein `display` mehr. Wer sich auf `display: block` verlassen hat, setzt es selbst.
+- **Schriften prüfen:** `document.fonts.check('16px Archivo')` ohne Probetext meldet die Schriften fälschlich als nicht geladen,
+  weil das Leerzeichen auch im latin-ext-Schnitt liegt, den eine deutschsprachige Seite meist nie lädt. Immer mit echtem Text prüfen,
+  z. B. `document.fonts.check('16px Archivo', 'Prüfung')`, oder nach `await document.fonts.ready` die geladenen Einträge in
+  `document.fonts` ansehen.
