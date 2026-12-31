@@ -6,7 +6,7 @@
  * Setzt mayment-tokens.css voraus.
  *
  * Einbindung (MayMent-eigene Auslieferung, ohne Dritt-CDN):
- * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-base.css">
  * Bausteine (ab v1.6.0, optional): mayment-components.css VOR dieser Datei einbinden.
  *
  * WICHTIG — CSS-Kaskadenregel:
@@ -39,15 +39,22 @@
 
     body {
         font-family: var(--font-body);
-        background-color: var(--color-light);
-        color: var(--color-primary);
-        line-height: 1.6;
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        line-height: var(--leading-body);
         overflow-x: hidden;
     }
 
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-heading);
         font-weight: 700;
+        color: var(--color-primary);
+        line-height: var(--leading-heading);
+    }
+
+    h1, h2 {
+        font-weight: 800;
+        font-stretch: var(--font-heading-stretch);
     }
 
     button {
@@ -60,15 +67,22 @@
     }
 
     input, textarea, select {
-        border: 1px solid var(--color-slate-200);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
         outline: none;
         font-family: inherit;
         font-size: inherit;
+        color: var(--color-ink);
     }
 
     input:focus, textarea:focus, select:focus {
-        border-color: var(--color-accent);
-        box-shadow: 0 0 0 2px rgba(233, 196, 106, 0.2);
+        border-color: var(--color-primary);
+        box-shadow: var(--focus-ring);
+    }
+
+    :focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
     }
 
     footer ul {
@@ -310,18 +324,22 @@
 .bg-primary   { background-color: var(--color-primary); }
 .bg-secondary { background-color: var(--color-secondary); }
 .bg-accent    { background-color: var(--color-accent); }
+.bg-surface   { background-color: var(--color-surface); }
+.bg-danger-bg  { background-color: var(--color-danger-bg); }
+.bg-success-bg { background-color: var(--color-success-bg); }
+.bg-warning-bg { background-color: var(--color-warning-bg); }
 .bg-slate-50  { background-color: var(--color-slate-50); }
 .bg-slate-100 { background-color: var(--color-slate-100); }
-.bg-slate-200 { background-color: var(--color-slate-200); }
+.bg-slate-200 { background-color: var(--color-line-fine); }
 .bg-success   { background-color: var(--color-success); }
 .bg-danger    { background-color: var(--color-danger); }
 .bg-warning   { background-color: var(--color-warning); }
 
 .bg-gradient-primary {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: var(--color-primary); /* v2: keine Verläufe */
 }
 .bg-gradient-accent {
-    background: linear-gradient(135deg, var(--color-accent) 0%, #f0a500 100%);
+    background: var(--color-accent); /* v2: keine Verläufe */
 }
 
 
@@ -335,8 +353,10 @@
 .text-accent    { color: var(--color-accent); }
 .text-success   { color: var(--color-success); }
 .text-danger    { color: var(--color-danger); }
+.text-ink       { color: var(--color-ink); }
+.text-muted     { color: var(--color-muted); }
 .text-warning   { color: var(--color-warning); }
-.text-slate-200 { color: var(--color-slate-200); }
+.text-slate-200 { color: var(--color-line-fine); }
 .text-slate-300 { color: var(--color-slate-300); }
 .text-slate-400 { color: var(--color-slate-400); }
 .text-slate-500 { color: var(--color-slate-500); }
@@ -366,6 +386,7 @@
 .font-normal   { font-weight: 400; }
 .font-semibold { font-weight: 600; }
 .font-bold     { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
 .font-black    { font-weight: 900; }
 
 .text-left   { text-align: left; }
@@ -402,20 +423,23 @@
 .rounded-2xl  { border-radius: 1rem; }
 .rounded-full { border-radius: 9999px; }
 
-.border    { border: 1px solid var(--color-slate-200); }
+.border    { border: 1px solid var(--color-line-fine); }
 .border-2  { border-width: 2px; border-style: solid; }
-.border-t  { border-top: 1px solid var(--color-slate-200); }
-.border-b  { border-bottom: 1px solid var(--color-slate-200); }
+.border-t  { border-top: 1px solid var(--color-line-fine); }
+.border-b  { border-bottom: 1px solid var(--color-line-fine); }
 .border-t-4 { border-top-width: 4px; border-top-style: solid; }
+.border-t-2 { border-top-width: 2px; border-top-style: solid; }
+.border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
 
 .border-primary   { border-color: var(--color-primary); }
 .border-secondary { border-color: var(--color-secondary); }
 .border-accent    { border-color: var(--color-accent); }
+.border-line      { border-color: var(--color-line); }
 .border-success   { border-color: var(--color-success); }
 .border-danger    { border-color: var(--color-danger); }
 .border-warning   { border-color: var(--color-warning); }
 .border-slate-100 { border-color: var(--color-slate-100); }
-.border-slate-200 { border-color: var(--color-slate-200); }
+.border-slate-200 { border-color: var(--color-line-fine); }
 .border-slate-300 { border-color: var(--color-slate-300); }
 
 
@@ -427,7 +451,7 @@
 .shadow-md    { box-shadow: var(--shadow-md); }
 .shadow-lg    { box-shadow: var(--shadow-lg); }
 .shadow-xl    { box-shadow: var(--shadow-xl); }
-.shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06); }
+.shadow-inner { box-shadow: none; }
 .shadow-none  { box-shadow: none; }
 
 
@@ -499,14 +523,14 @@
 .hover\:text-secondary:hover { color: var(--color-secondary); }
 .hover\:text-accent:hover    { color: var(--color-accent); }
 .hover\:text-white:hover     { color: var(--color-white); }
-.hover\:text-red-500:hover   { color: #ef4444; }
+.hover\:text-red-500:hover   { color: var(--color-danger); }
 .hover\:border-accent:hover     { border-color: var(--color-accent); }
 .hover\:border-secondary:hover  { border-color: var(--color-secondary); }
 
 /* Group-Hover */
 .group:hover .group-hover\:text-accent    { color: var(--color-accent); }
 .group:hover .group-hover\:text-secondary { color: var(--color-secondary); }
-.group:hover .group-hover\:text-red-500   { color: #ef4444; }
+.group:hover .group-hover\:text-red-500   { color: var(--color-danger); }
 
 
 /* ============================================================
