@@ -1,0 +1,670 @@
+{
+  "version": "1.4",
+  "stand": "2026-12-30",
+  "quelle": "Lucide 1.96.0 (ISC-Lizenz), selbst gehostet",
+  "strich": 2,
+  "raster": 24,
+  "hinweis": "App-Marken sind eigene Bildmarken und nicht Teil des Design Systems.",
+  "symbole": [
+    {
+      "schluessel": "instandhaltungsstrategien",
+      "zweck": "Instandhaltungsstrategien",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "wrench",
+      "datei": "svg/mm-wrench.svg"
+    },
+    {
+      "schluessel": "materiallogistikstrategien",
+      "zweck": "Materiallogistikstrategien",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "boxes",
+      "datei": "svg/mm-boxes.svg"
+    },
+    {
+      "schluessel": "digitalisierungsstrategien",
+      "zweck": "Digitalisierungsstrategien",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "radio",
+      "datei": "svg/mm-radio.svg"
+    },
+    {
+      "schluessel": "bahntechnik-und-ecm",
+      "zweck": "Bahntechnik & ECM",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "train-track",
+      "datei": "svg/mm-train-track.svg"
+    },
+    {
+      "schluessel": "elektrotechnik-und-vde-1000-10",
+      "zweck": "Elektrotechnik & VDE 1000-10",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "zap",
+      "datei": "svg/mm-zap.svg"
+    },
+    {
+      "schluessel": "ih-integration",
+      "zweck": "IH-Integration neuer Anlagen & Fahrzeuge",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "puzzle",
+      "datei": "svg/mm-puzzle.svg"
+    },
+    {
+      "schluessel": "technische-unterstuetzung",
+      "zweck": "Technische Unterstützung Eisenbahnfahrzeuge",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "hard-hat",
+      "datei": "svg/mm-hard-hat.svg"
+    },
+    {
+      "schluessel": "tool-box",
+      "zweck": "MayMent Tool Box",
+      "gruppe": "Leistungsbereiche (Website, Angebote)",
+      "lucide": "toolbox",
+      "datei": "svg/mm-toolbox.svg"
+    },
+    {
+      "schluessel": "start",
+      "zweck": "Start",
+      "gruppe": "Navigation",
+      "lucide": "house",
+      "datei": "svg/mm-house.svg"
+    },
+    {
+      "schluessel": "uebersicht",
+      "zweck": "Übersicht / Dashboard",
+      "gruppe": "Navigation",
+      "lucide": "layout-dashboard",
+      "datei": "svg/mm-layout-dashboard.svg"
+    },
+    {
+      "schluessel": "suche",
+      "zweck": "Suche",
+      "gruppe": "Navigation",
+      "lucide": "search",
+      "datei": "svg/mm-search.svg"
+    },
+    {
+      "schluessel": "menue",
+      "zweck": "Menü",
+      "gruppe": "Navigation",
+      "lucide": "menu",
+      "datei": "svg/mm-menu.svg"
+    },
+    {
+      "schluessel": "benachrichtigungen",
+      "zweck": "Benachrichtigungen",
+      "gruppe": "Navigation",
+      "lucide": "bell",
+      "datei": "svg/mm-bell.svg"
+    },
+    {
+      "schluessel": "einstellungen",
+      "zweck": "Einstellungen",
+      "gruppe": "Navigation",
+      "lucide": "settings",
+      "datei": "svg/mm-settings.svg"
+    },
+    {
+      "schluessel": "benutzer",
+      "zweck": "Benutzer / Profil",
+      "gruppe": "Navigation",
+      "lucide": "user",
+      "datei": "svg/mm-user.svg"
+    },
+    {
+      "schluessel": "team",
+      "zweck": "Team / Benutzerverwaltung",
+      "gruppe": "Navigation",
+      "lucide": "users",
+      "datei": "svg/mm-users.svg"
+    },
+    {
+      "schluessel": "hilfe",
+      "zweck": "Hilfe",
+      "gruppe": "Navigation",
+      "lucide": "circle-help",
+      "datei": "svg/mm-circle-help.svg"
+    },
+    {
+      "schluessel": "abmelden",
+      "zweck": "Abmelden",
+      "gruppe": "Navigation",
+      "lucide": "log-out",
+      "datei": "svg/mm-log-out.svg"
+    },
+    {
+      "schluessel": "zurueck",
+      "zweck": "Zurück",
+      "gruppe": "Navigation",
+      "lucide": "arrow-left",
+      "datei": "svg/mm-arrow-left.svg"
+    },
+    {
+      "schluessel": "weitere-aktionen",
+      "zweck": "Weitere Aktionen",
+      "gruppe": "Navigation",
+      "lucide": "ellipsis",
+      "datei": "svg/mm-ellipsis.svg"
+    },
+    {
+      "schluessel": "neu-anlegen",
+      "zweck": "Neu anlegen",
+      "gruppe": "Aktionen",
+      "lucide": "plus",
+      "datei": "svg/mm-plus.svg"
+    },
+    {
+      "schluessel": "bearbeiten",
+      "zweck": "Bearbeiten",
+      "gruppe": "Aktionen",
+      "lucide": "pencil",
+      "datei": "svg/mm-pencil.svg"
+    },
+    {
+      "schluessel": "loeschen",
+      "zweck": "Löschen",
+      "gruppe": "Aktionen",
+      "lucide": "trash-2",
+      "datei": "svg/mm-trash-2.svg"
+    },
+    {
+      "schluessel": "speichern",
+      "zweck": "Speichern",
+      "gruppe": "Aktionen",
+      "lucide": "save",
+      "datei": "svg/mm-save.svg"
+    },
+    {
+      "schluessel": "schliessen",
+      "zweck": "Schließen / Abbrechen",
+      "gruppe": "Aktionen",
+      "lucide": "x",
+      "datei": "svg/mm-x.svg"
+    },
+    {
+      "schluessel": "hochladen",
+      "zweck": "Hochladen",
+      "gruppe": "Aktionen",
+      "lucide": "upload",
+      "datei": "svg/mm-upload.svg"
+    },
+    {
+      "schluessel": "herunterladen",
+      "zweck": "Herunterladen",
+      "gruppe": "Aktionen",
+      "lucide": "download",
+      "datei": "svg/mm-download.svg"
+    },
+    {
+      "schluessel": "exportieren",
+      "zweck": "Exportieren",
+      "gruppe": "Aktionen",
+      "lucide": "file-output",
+      "datei": "svg/mm-file-output.svg"
+    },
+    {
+      "schluessel": "importieren",
+      "zweck": "Importieren",
+      "gruppe": "Aktionen",
+      "lucide": "file-input",
+      "datei": "svg/mm-file-input.svg"
+    },
+    {
+      "schluessel": "drucken",
+      "zweck": "Drucken",
+      "gruppe": "Aktionen",
+      "lucide": "printer",
+      "datei": "svg/mm-printer.svg"
+    },
+    {
+      "schluessel": "teilen",
+      "zweck": "Teilen / Freigeben",
+      "gruppe": "Aktionen",
+      "lucide": "share-2",
+      "datei": "svg/mm-share-2.svg"
+    },
+    {
+      "schluessel": "kopieren",
+      "zweck": "Kopieren",
+      "gruppe": "Aktionen",
+      "lucide": "copy",
+      "datei": "svg/mm-copy.svg"
+    },
+    {
+      "schluessel": "filtern",
+      "zweck": "Filtern",
+      "gruppe": "Aktionen",
+      "lucide": "funnel",
+      "datei": "svg/mm-funnel.svg"
+    },
+    {
+      "schluessel": "sortieren",
+      "zweck": "Sortieren",
+      "gruppe": "Aktionen",
+      "lucide": "arrow-up-down",
+      "datei": "svg/mm-arrow-up-down.svg"
+    },
+    {
+      "schluessel": "aktualisieren",
+      "zweck": "Aktualisieren",
+      "gruppe": "Aktionen",
+      "lucide": "refresh-cw",
+      "datei": "svg/mm-refresh-cw.svg"
+    },
+    {
+      "schluessel": "senden",
+      "zweck": "Senden",
+      "gruppe": "Aktionen",
+      "lucide": "send",
+      "datei": "svg/mm-send.svg"
+    },
+    {
+      "schluessel": "genehmigen",
+      "zweck": "Genehmigen",
+      "gruppe": "Aktionen",
+      "lucide": "check-check",
+      "datei": "svg/mm-check-check.svg"
+    },
+    {
+      "schluessel": "ablehnen",
+      "zweck": "Ablehnen",
+      "gruppe": "Aktionen",
+      "lucide": "ban",
+      "datei": "svg/mm-ban.svg"
+    },
+    {
+      "schluessel": "scannen",
+      "zweck": "Scannen / Foto",
+      "gruppe": "Aktionen",
+      "lucide": "scan-line",
+      "datei": "svg/mm-scan-line.svg"
+    },
+    {
+      "schluessel": "erledigt",
+      "zweck": "Erledigt / erfolgreich",
+      "gruppe": "Status",
+      "lucide": "circle-check",
+      "datei": "svg/mm-circle-check.svg"
+    },
+    {
+      "schluessel": "warnung",
+      "zweck": "Warnung",
+      "gruppe": "Status",
+      "lucide": "triangle-alert",
+      "datei": "svg/mm-triangle-alert.svg"
+    },
+    {
+      "schluessel": "fehler",
+      "zweck": "Fehler",
+      "gruppe": "Status",
+      "lucide": "circle-x",
+      "datei": "svg/mm-circle-x.svg"
+    },
+    {
+      "schluessel": "information",
+      "zweck": "Information",
+      "gruppe": "Status",
+      "lucide": "info",
+      "datei": "svg/mm-info.svg"
+    },
+    {
+      "schluessel": "offen",
+      "zweck": "Offen",
+      "gruppe": "Status",
+      "lucide": "circle-dashed",
+      "datei": "svg/mm-circle-dashed.svg"
+    },
+    {
+      "schluessel": "in-bearbeitung",
+      "zweck": "In Bearbeitung",
+      "gruppe": "Status",
+      "lucide": "hourglass",
+      "datei": "svg/mm-hourglass.svg"
+    },
+    {
+      "schluessel": "ueberfaellig",
+      "zweck": "Überfällig",
+      "gruppe": "Status",
+      "lucide": "alarm-clock",
+      "datei": "svg/mm-alarm-clock.svg"
+    },
+    {
+      "schluessel": "gesperrt",
+      "zweck": "Gesperrt",
+      "gruppe": "Status",
+      "lucide": "lock",
+      "datei": "svg/mm-lock.svg"
+    },
+    {
+      "schluessel": "online",
+      "zweck": "Verbunden / online",
+      "gruppe": "Status",
+      "lucide": "wifi",
+      "datei": "svg/mm-wifi.svg"
+    },
+    {
+      "schluessel": "offline",
+      "zweck": "Keine Verbindung / offline",
+      "gruppe": "Status",
+      "lucide": "wifi-off",
+      "datei": "svg/mm-wifi-off.svg"
+    },
+    {
+      "schluessel": "entwurf",
+      "zweck": "Entwurf",
+      "gruppe": "Status",
+      "lucide": "file-pen",
+      "datei": "svg/mm-file-pen.svg"
+    },
+    {
+      "schluessel": "beleg",
+      "zweck": "Beleg",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "receipt",
+      "datei": "svg/mm-receipt.svg"
+    },
+    {
+      "schluessel": "rechnung",
+      "zweck": "Rechnung",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "file-text",
+      "datei": "svg/mm-file-text.svg"
+    },
+    {
+      "schluessel": "buchung",
+      "zweck": "Buchung / Buchungsstapel",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "book-check",
+      "datei": "svg/mm-book-check.svg"
+    },
+    {
+      "schluessel": "konto",
+      "zweck": "Konto / Kontenrahmen",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "list-tree",
+      "datei": "svg/mm-list-tree.svg"
+    },
+    {
+      "schluessel": "steuer",
+      "zweck": "Steuer / ELSTER",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "landmark",
+      "datei": "svg/mm-landmark.svg"
+    },
+    {
+      "schluessel": "stunden",
+      "zweck": "Stunden / Zeiterfassung",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "clock",
+      "datei": "svg/mm-clock.svg"
+    },
+    {
+      "schluessel": "kunde",
+      "zweck": "Kunde",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "building-2",
+      "datei": "svg/mm-building-2.svg"
+    },
+    {
+      "schluessel": "projekt",
+      "zweck": "Projekt",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "folder-kanban",
+      "datei": "svg/mm-folder-kanban.svg"
+    },
+    {
+      "schluessel": "auftrag",
+      "zweck": "Auftrag",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "clipboard-list",
+      "datei": "svg/mm-clipboard-list.svg"
+    },
+    {
+      "schluessel": "vertrag",
+      "zweck": "Vertrag",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "file-signature",
+      "datei": "svg/mm-file-signature.svg"
+    },
+    {
+      "schluessel": "frist",
+      "zweck": "Frist / Fälligkeit",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "calendar-clock",
+      "datei": "svg/mm-calendar-clock.svg"
+    },
+    {
+      "schluessel": "termin",
+      "zweck": "Termin",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "calendar",
+      "datei": "svg/mm-calendar.svg"
+    },
+    {
+      "schluessel": "bewirtung",
+      "zweck": "Bewirtung",
+      "gruppe": "Fachobjekte – Kaufmännisch",
+      "lucide": "utensils",
+      "datei": "svg/mm-utensils.svg"
+    },
+    {
+      "schluessel": "reise",
+      "zweck": "Reise / Etappe",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "map-pin",
+      "datei": "svg/mm-map-pin.svg"
+    },
+    {
+      "schluessel": "fahrzeug",
+      "zweck": "Fahrzeug / Fuhrpark",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "car",
+      "datei": "svg/mm-car.svg"
+    },
+    {
+      "schluessel": "fahrtenbuch",
+      "zweck": "Fahrtenbuch",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "notebook-pen",
+      "datei": "svg/mm-notebook-pen.svg"
+    },
+    {
+      "schluessel": "kilometerstand",
+      "zweck": "Kilometerstand / Tacho",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "gauge",
+      "datei": "svg/mm-gauge.svg"
+    },
+    {
+      "schluessel": "tankkarte",
+      "zweck": "Tankkarte",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "fuel",
+      "datei": "svg/mm-fuel.svg"
+    },
+    {
+      "schluessel": "garantie",
+      "zweck": "Garantie",
+      "gruppe": "Fachobjekte – Reise & Fuhrpark",
+      "lucide": "shield-check",
+      "datei": "svg/mm-shield-check.svg"
+    },
+    {
+      "schluessel": "dokument",
+      "zweck": "Dokument",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "file",
+      "datei": "svg/mm-file.svg"
+    },
+    {
+      "schluessel": "ordner",
+      "zweck": "Ordner / Ablage",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "folder",
+      "datei": "svg/mm-folder.svg"
+    },
+    {
+      "schluessel": "eingang",
+      "zweck": "Eingang",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "inbox",
+      "datei": "svg/mm-inbox.svg"
+    },
+    {
+      "schluessel": "texterkennung",
+      "zweck": "Texterkennung (OCR)",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "scan-text",
+      "datei": "svg/mm-scan-text.svg"
+    },
+    {
+      "schluessel": "board",
+      "zweck": "Board / Aufgaben",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "square-kanban",
+      "datei": "svg/mm-square-kanban.svg"
+    },
+    {
+      "schluessel": "glossar",
+      "zweck": "Glossar",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "book-a",
+      "datei": "svg/mm-book-a.svg"
+    },
+    {
+      "schluessel": "uebersetzen",
+      "zweck": "Übersetzen",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "languages",
+      "datei": "svg/mm-languages.svg"
+    },
+    {
+      "schluessel": "diktat",
+      "zweck": "Diktat",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "mic",
+      "datei": "svg/mm-mic.svg"
+    },
+    {
+      "schluessel": "quelle",
+      "zweck": "Quelle / Verweis",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "link",
+      "datei": "svg/mm-link.svg"
+    },
+    {
+      "schluessel": "assistent",
+      "zweck": "Assistent (KI, Fragen & Antworten)",
+      "gruppe": "Fachobjekte – Wissen & Text",
+      "lucide": "bot-message-square",
+      "datei": "svg/mm-bot-message-square.svg"
+    },
+    {
+      "schluessel": "zug",
+      "zweck": "Zug / Fahrzeugdiagnose",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "train-front",
+      "datei": "svg/mm-train-front.svg"
+    },
+    {
+      "schluessel": "ereignis",
+      "zweck": "Ereignis / Diagnosemeldung",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "flag",
+      "datei": "svg/mm-flag.svg"
+    },
+    {
+      "schluessel": "karte",
+      "zweck": "Karte / Fahrtverlauf",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "map",
+      "datei": "svg/mm-map.svg"
+    },
+    {
+      "schluessel": "softwarestand",
+      "zweck": "Softwarestand",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "binary",
+      "datei": "svg/mm-binary.svg"
+    },
+    {
+      "schluessel": "cpu-last",
+      "zweck": "CPU-Last",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "cpu",
+      "datei": "svg/mm-cpu.svg"
+    },
+    {
+      "schluessel": "bremsentest",
+      "zweck": "Bremsentest",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "disc",
+      "datei": "svg/mm-disc.svg"
+    },
+    {
+      "schluessel": "netz",
+      "zweck": "Netz / Leittechniknetz",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "ethernet-port",
+      "datei": "svg/mm-ethernet-port.svg"
+    },
+    {
+      "schluessel": "diagnosedatei",
+      "zweck": "Diagnosedatei",
+      "gruppe": "Fachobjekte – Technik & Diagnose",
+      "lucide": "file-chart-column",
+      "datei": "svg/mm-file-chart-column.svg"
+    },
+    {
+      "schluessel": "organisation",
+      "zweck": "Organisation / Zuständigkeiten",
+      "gruppe": "Fachobjekte – Organisation & Prozesse",
+      "lucide": "network",
+      "datei": "svg/mm-network.svg"
+    },
+    {
+      "schluessel": "prozess",
+      "zweck": "Prozess / Ablauf",
+      "gruppe": "Fachobjekte – Organisation & Prozesse",
+      "lucide": "workflow",
+      "datei": "svg/mm-workflow.svg"
+    },
+    {
+      "schluessel": "vordruck",
+      "zweck": "Vordrucke / Formularvorlagen",
+      "gruppe": "Fachobjekte – Organisation & Prozesse",
+      "lucide": "file-stack",
+      "datei": "svg/mm-file-stack.svg"
+    }
+  ],
+  "app_marken": [
+    {
+      "schluessel": "reisekosten",
+      "zweck": "Reisekosten"
+    },
+    {
+      "schluessel": "buchhaltung",
+      "zweck": "Buchhaltung"
+    },
+    {
+      "schluessel": "firmenwissen",
+      "zweck": "Firmenwissen"
+    },
+    {
+      "schluessel": "duktus",
+      "zweck": "Duktus"
+    },
+    {
+      "schluessel": "diagnose-werkzeuge",
+      "zweck": "Diagnose-Werkzeuge"
+    },
+    {
+      "schluessel": "mayment-cloud",
+      "zweck": "MayMent Cloud (Nextcloud)"
+    },
+    {
+      "schluessel": "feedback-verwaltung",
+      "zweck": "Feedback-Verwaltung (intern)"
+    }
+  ]
+}

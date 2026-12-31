@@ -41,23 +41,23 @@ function zeilenHtml(z, sichtbar) {
     const naechster = NAECHSTER[z.status];
     const zellen = sichtbar.map((s, i) => `<td class="${[istZahl(s) ? 'mm-table__zahl' : '', i === 0 ? 'mm-table__titel' : ''].join(' ').trim()}" data-label="${esc(s.titel)}">${esc(anzeige(z, s))}</td>`).join('');
     const aktion = `<td class="mm-table__aktionsspalte">${naechster ? `<button class="mm-btn" type="button" data-tat="${naechster}" data-id="${z.id}">${naechster}</button>` : ''}`
-        + `<div class="mm-menu"><button class="mm-btn mm-table__mehr" type="button" data-mm-menu aria-controls="m-${z.id}" aria-label="Weitere Aktionen zu ${esc(z.nr)}">${symbol('mehr')}</button>`
+        + `<div class="mm-menu"><button class="mm-btn mm-table__mehr" type="button" data-mm-menu aria-controls="m-${z.id}" aria-label="Weitere Aktionen zu ${esc(z.nr)}">${symbol('weitere-aktionen')}</button>`
         + `<div class="mm-menu__liste" id="m-${z.id}" hidden><button class="mm-menu__eintrag" type="button" data-tat="QR-Code" data-id="${z.id}">QR-Code</button>`
         + `<button class="mm-menu__eintrag" type="button" data-tat="CSV" data-id="${z.id}">Als CSV</button></div></div></td>`;
     const posten = z.posten.map(p => `<div class="mm-posten__karte"><span class="mm-posten__symbol">${symbol('beleg')}</span>`
         + `<span class="mm-posten__titel">${esc(p.titel)}</span><span class="mm-posten__betrag">${betrag(p.betrag)}</span>`
-        + `<span class="mm-posten__chip">${esc(p.kennung)}</span><button class="mm-btn mm-btn--link mm-posten__vorschau" type="button" data-tat="Vorschau" data-id="${z.id}">${symbol('auge')} Vorschau</button></div>`).join('');
+        + `<span class="mm-posten__chip">${esc(p.kennung)}</span><button class="mm-btn mm-btn--link mm-posten__vorschau" type="button" data-tat="Vorschau" data-id="${z.id}">${symbol('dokument')} Vorschau</button></div>`).join('');
     const verlauf = `<table class="mm-table__tabelle"><thead><tr><th>Wann</th><th>Was</th></tr></thead><tbody>`
         + z.verlauf.map(v => `<tr><td>${esc(zeitpunkt(v.wann))}</td><td>${esc(v.was)}</td></tr>`).join('') + `</tbody></table>`;
     const details = `<tr class="mm-table__details" id="${id}"${auf ? '' : ' hidden'}><td colspan="${sichtbar.length + 2}">`
         + `<section class="mm-table__abschnitt"><div class="mm-table__abschnittkopf"><h3 class="mm-table__abschnittstitel">Posten</h3>`
-        + `<div class="mm-table__aktionen"><button class="mm-btn" type="button" data-tat="Beleg bearbeiten" data-id="${z.id}">${symbol('stift')} Beleg bearbeiten</button></div></div>`
+        + `<div class="mm-table__aktionen"><button class="mm-btn" type="button" data-tat="Beleg bearbeiten" data-id="${z.id}">${symbol('bearbeiten')} Beleg bearbeiten</button></div></div>`
         + `<div class="mm-posten">${posten}</div></section>`
         + `<section class="mm-table__abschnitt"><div class="mm-table__abschnittkopf"><h3 class="mm-table__abschnittstitel">Verlauf</h3></div>${verlauf}</section>`
         + `<div class="mm-table__aktionen">`
-        + `<button class="mm-btn mm-btn--gefahr" type="button" data-tat="Ablehnen" data-id="${z.id}">${symbol('schliessen')} Ablehnen</button>`
-        + `<button class="mm-btn" type="button" data-tat="Löschen" data-id="${z.id}" data-mm-berechtigt="nein">${symbol('papierkorb')} Löschen</button>`
-        + (naechster === 'Buchen' ? `<button class="mm-btn mm-btn--primaer" type="button" data-tat="Buchen" data-id="${z.id}">${symbol('haken')} Buchen</button>` : '')
+        + `<button class="mm-btn mm-btn--gefahr" type="button" data-tat="Ablehnen" data-id="${z.id}">${symbol('ablehnen')} Ablehnen</button>`
+        + `<button class="mm-btn" type="button" data-tat="Löschen" data-id="${z.id}" data-mm-berechtigt="nein">${symbol('loeschen')} Löschen</button>`
+        + (naechster === 'Buchen' ? `<button class="mm-btn mm-btn--primaer" type="button" data-tat="Buchen" data-id="${z.id}">${symbol('buchung')} Buchen</button>` : '')
         + `</div></td></tr>`;
     return `<tr class="mm-table__zeile" data-id="${z.id}"><td class="mm-table__auf"><button class="mm-table__aufknopf" type="button" aria-expanded="${auf}" aria-controls="${id}" aria-label="Einzelheiten zu ${esc(z.nr)}">`
         + `<span class="mm-table__pfeil" aria-hidden="true">▸</span><span class="mm-table__auftext">Einzelheiten</span></button></td>${zellen}${aktion}</tr>${details}`;
@@ -92,7 +92,7 @@ function zeichnen() {
         <button class="mm-btn" type="button" data-tat="alle">${alleOffen(offen, ids) ? 'Alle zuklappen' : 'Alle aufklappen'}</button>
         <div class="mm-menu"><button class="mm-btn" type="button" data-mm-menu aria-controls="spaltenwahl">Spalten</button>
           <div class="mm-menu__liste" id="spaltenwahl" hidden>${spaltenwahl}<hr class="mm-menu__trenner"><button class="mm-menu__eintrag" type="button" data-tat="zuruecksetzen">Zurücksetzen</button></div></div>
-        <button class="mm-btn" type="button" data-tat="csv">${symbol('download')} CSV</button>
+        <button class="mm-btn" type="button" data-tat="csv">${symbol('exportieren')} CSV</button>
       </div>
       <div class="mm-table__rahmen"><table class="mm-table__tabelle">
         <thead><tr><th class="mm-table__auf"><span class="mm-sr-only">Aufklappen</span></th>${kopf}<th class="mm-table__aktionsspalte">Aktion</th></tr>
