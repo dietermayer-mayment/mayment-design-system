@@ -2,20 +2,29 @@
 
 Gemeinsame CSS-Basis für alle MayMent Web-Apps und die Homepage.
 
+> **v2.0.0 (Formensprache „Typenschild Ozean“):** neue Farben, Schriften und Symbole, heller App-Rahmen, keine Schatten.
+> Alte Token-Namen bleiben als Alias. Umstellung: [`MIGRATION-v2.md`](MIGRATION-v2.md). Demo: `demo/index.html`.
+
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| `mayment-tokens.css` | Brand-Farben, Fonts, Spacing-Skala (hier anpassen) |
-| `mayment-base.css` | Reset, alle Utility-Klassen, Animationen, Print-Styles |
-| `mayment-fonts.css` | `@font-face`-Regeln für die selbst gehosteten Schriften (ab v1.4.0) |
+| `mayment-tokens.css` | Farben, Schriften, Größen, Abstände, Radien, Fase, Fokus (hier anpassen); alte v1-Namen als Alias |
+| `mayment-base.css` | Reset und Grundstile (in `@layer base`), Utility-Klassen, Animationen, Print-Styles |
+| `mayment-fonts.css` | `@font-face`-Regeln für die selbst gehosteten Schriften |
 | `fonts/` | Schriftdateien (woff2) und Lizenztexte, je Familie ein Unterordner |
-| `mayment-components.css` | Bausteine für App-Rahmen und Verwaltung, Präfix `mm-` (ab v1.6.0, optional) |
-| `mayment-components.js` | Kleine Helfer zu den Bausteinen als ES-Modul ohne Abhängigkeiten (ab v1.6.0, optional) |
-| `referenz/index.html` | Referenzseite aller Bausteine mit erfundenen Inhalten (dazu `referenz/anmeldung.html`) |
-| `vorlagen/anmeldung.html` | Eigenständige Anmeldeseite ohne JS und ohne externe Dateien, mit Platzhaltern (ab v1.6.0) |
-| `mayment-format.js`, `mayment-tabelle.js`, `mayment-symbole.js` | Formatierer, Tabellen-Logik und Linien-Symbole als ES-Module ohne Abhängigkeiten (ab v1.7.0) |
-| `vorlagen/fehler.html` | Eigenständige Fehlerseite mit Platzhaltern (ab v1.7.0) |
+| `mayment-components.css` | Bausteine mit Präfix `mm-`: App-Rahmen (Kopf, Fußzeile), Schaltflächen, Verwaltung, Tabelle, Meldungen |
+| `mayment-components.js` | Kleine Helfer zu den Bausteinen als ES-Modul ohne Abhängigkeiten (optional) |
+| `icons/mayment-icons.svg` | Sprite aller Symbole (`<symbol id="mm-<schluessel>">`), gebaut aus `icons/mayment-icons.json` und `icons/svg/` |
+| `mayment-icons.js` | Lädt den Sprite einmal über CORS in die Seite (`<use href="#mm-…">` funktioniert dann domainübergreifend) |
+| `mayment-symbole.js` | Dieselben Symbole als Text im ES-Modul (`symbol('bearbeiten')`), ohne Abruf |
+| `mayment-format.js`, `mayment-tabelle.js` | Formatierer und Tabellen-Logik als ES-Module ohne Abhängigkeiten |
+| `demo/index.html` | Demoseite: Farben, Schriften, Symbole, Schaltflächen, Meldungen |
+| `referenz/` | Referenzseiten der Bausteine mit erfundenen Inhalten (`rahmen.html`, `index.html`, `tabelle.html`, `anmeldung.html`) |
+| `vorlagen/` | Eigenständige Anmelde- und Fehlerseite ohne JS und ohne externe Dateien |
+| `werkzeug/symbole-bauen.mjs` | Baut Sprite, Modul und Katalog aus dem Symbolkatalog |
+| `pruefung/` | `module.test.mjs`, `symbole.test.mjs`, `kontrast.mjs` (mit `node` ausführen) |
+| `LIZENZ-Lucide.txt` | Lizenz der Symbole (ISC) |
 
 ## Einbindung
 
@@ -28,85 +37,81 @@ es werden keine Besucher-IPs an Dritte übertragen):
 |---|---|---|
 | `https://ds.mayment.de/<datei>` | aktueller Stand von `main` | 5 Minuten |
 | `https://ds.mayment.de/vX.Y.Z/<datei>` | fester Stand eines Release-Tags | 1 Jahr, unveränderlich |
-
-Verfügbar sind `mayment-tokens.css`, `mayment-base.css`, `mayment-fonts.css` und `fonts/`,
-ab v1.6.0 zusätzlich `mayment-components.css`, `mayment-components.js` und `referenz/`.
+| `https://ds.mayment.de/vX.Y.Z-rc.N/<datei>` | Vorab-Version zur Abnahme | kurz |
 
 ```html
 <head>
-  <!-- Schriften (optional, alternativ lokal per @fontsource) -->
-  <link rel="stylesheet" href="https://ds.mayment.de/mayment-fonts.css">
-
-  <!-- MayMent Design System -->
-  <link rel="stylesheet" href="https://ds.mayment.de/mayment-tokens.css">
-  <link rel="stylesheet" href="https://ds.mayment.de/mayment-base.css">
-
-  <!-- App-eigene Styles (immer zuletzt) -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-fonts.css">
+  <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-tokens.css">
+  <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-components.css">  <!-- optional, vor base -->
+  <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-base.css">
+  <script type="module" src="https://ds.mayment.de/v2.0.0/mayment-icons.js"></script>  <!-- optional: Symbole -->
+  <link rel="stylesheet" href="style.css">  <!-- App-eigene Styles immer zuletzt -->
 </head>
 ```
 
-Fest auf eine Version: `https://ds.mayment.de/v1.4.0/mayment-base.css` usw.
-Die frühere Einbindung über jsDelivr (`cdn.jsdelivr.net/gh/dietermayer-mayment/mayment-design-system@…`)
-funktioniert technisch weiter, wird aber nicht mehr empfohlen (Übertragung an Dritte).
+Immer eine feste Version einbinden. Nicht über jsDelivr oder ein anderes fremdes CDN einbinden (Übertragung an Dritte).
 
-### Option B — lokale Kopie
+### Option B — Submodul oder lokale Kopie
 
-Dateien herunterladen und direkt im Projekt einbinden:
-```html
-<link rel="stylesheet" href="mayment-fonts.css">
-<link rel="stylesheet" href="mayment-tokens.css">
-<link rel="stylesheet" href="mayment-base.css">
-```
+Tag auschecken (`git submodule add …` bzw. Dateien kopieren) und relativ einbinden. `fonts/` und, falls genutzt, `icons/`
+neben den CSS-Dateien mitnehmen; die Pfade in `mayment-fonts.css` und `mayment-icons.js` sind relativ.
 
 ## Schriften
 
-Die Schriften werden **selbst gehostet** und mit dem Design System mitgeliefert
-(`mayment-fonts.css` + Ordner `fonts/`). Enthalten sind nur die benötigten Schnitte,
-jeweils als woff2 in den Subsets latin und latin-ext (latin-ext lädt der Browser nur bei Bedarf):
+Die Schriften werden **selbst gehostet** und mitgeliefert (`mayment-fonts.css` + Ordner `fonts/`), woff2 in den Subsets
+latin und latin-ext (latin-ext lädt der Browser nur bei Bedarf):
 
 | Familie | Schnitte | Token |
 |---|---|---|
-| Poppins | 600, 700 | `--font-heading` |
-| Open Sans | 400, 600 | `--font-body` |
-| Lato | 400, 700 | `--font-data` |
-| Montserrat | 700 | `--font-brand` |
-
-**Einbindung:** `mayment-fonts.css` und den Ordner `fonts/` gemeinsam in die App kopieren
-(oder per Build/Submodul einbinden) und `mayment-fonts.css` vor `mayment-tokens.css` laden.
-Die Pfade in `mayment-fonts.css` sind relativ (`fonts/<familie>/…`), der Ordner `fonts/`
-muss also neben der CSS-Datei liegen.
+| Archivo | variabel: Gewicht 100–900, Breite 62–125 % | `--font-heading` (Display, H1, H2, Labels mit `font-stretch: var(--font-heading-stretch)` = 112 %) |
+| Libre Franklin | 400, 600, 400 kursiv | `--font-body` |
 
 > **DSGVO-Hinweis:** Schriften **nicht** von Google Fonts laden (`fonts.googleapis.com`,
 > `fonts.gstatic.com`). Dabei überträgt der Browser die IP-Adresse jedes Besuchers ohne
 > Einwilligung an Google; das LG München hat das 2022 als Datenschutzverstoß gewertet
-> (Az. 3 O 17493/20). Auch das Laden der Schriften über ein fremdes CDN ist eine Übertragung an
-> Dritte – deshalb lokal in der App oder über `https://ds.mayment.de/` einbinden.
+> (Az. 3 O 17493/20). Deshalb lokal in der App oder über `https://ds.mayment.de/` einbinden.
 
-**Lizenz:** Alle vier Familien stehen unter der SIL Open Font License 1.1; die Lizenztexte
-liegen in `fonts/<familie>/OFL.txt` und müssen beim Kopieren mitgenommen werden.
-Quelle der Dateien: [Fontsource](https://fontsource.org) (`@fontsource/<familie>`).
+**Lizenz:** SIL Open Font License 1.1; die Lizenztexte liegen in `fonts/<familie>/OFL.txt` und müssen beim Kopieren
+mitgenommen werden. Quelle: [Fontsource](https://fontsource.org) (`@fontsource-variable/archivo`, `@fontsource/libre-franklin`).
+Poppins, Open Sans, Lato und Montserrat entfallen ab v2.0.0 (in v1.4.0/v1.5.0 weiter enthalten).
 
 ## Farben
 
 | Token | Wert | Verwendung |
 |---|---|---|
-| `--color-primary` | `#1D3557` | Hauptfarbe, Überschriften, Hintergründe |
-| `--color-secondary` | `#457B9D` | Akzente, Labels, Sekundärtext |
-| `--color-accent` | `#E9C46A` | Buttons, Highlights, CTAs |
-| `--color-light` | `#F8FAFC` | Helle Hintergründe |
-| `--color-success` | `#10B981` | Erfolgsmeldungen |
-| `--color-danger` | `#EF4444` | Fehlermeldungen |
-| `--color-warning` | `#F59E0B` | Warnungen |
+| `--color-primary` | `#1D414B` | Ozeanblau: Überschriften, Primär-Buttons, aktive Zustände |
+| `--color-primary-deep` | `#16343C` | Hover Primär |
+| `--color-accent` | `#E9C46A` | Messing: Hauptbutton, Messinglinie, aktiver Menüpunkt |
+| `--color-surface` | `#E4E7E1` | Betongrau: Flächen, Fußzeile |
+| `--color-ink` | `#1F2A2E` | Tinte: Fließtext |
+| `--color-muted` | `#4F5D61` | Grau: Labels, Nebentexte |
+| `--color-line` / `--color-line-fine` | `#C9D1CF` / `#D5DBD7` | Rahmen, Trennlinien |
+| `--color-danger` / `-bg` | `#B91C1C` / `#FDECEC` | Fehler (Text/Symbol/Rand bzw. Hinterlegung) |
+| `--color-success` / `-bg` | `#046C4E` / `#E3F4EE` | Erfolg |
+| `--color-warning` / `-bg` | `#92400E` / `#FDF1DC` | Warnung |
+| `--color-brand-navy` / `--color-brand-cream` | `#1D3557` / `#FDF6EF` | nur Logo und App-Marken |
 
-## Typografie
+Alle Text-Paare erreichen mindestens 4,5:1 (`node pruefung/kontrast.mjs`). Keine Verläufe, keine Schatten.
 
-| Token | Font | Verwendung |
-|---|---|---|
-| `--font-heading` | Poppins | Alle Überschriften |
-| `--font-body` | Open Sans | Fließtext |
-| `--font-brand` | Montserrat | Logo, Branding |
-| `--font-data` | Lato | Zahlen, Tabellen |
+## Symbole
+
+90 Liniensymbole (Lucide, ISC) mit deutschen Schlüsseln aus dem MayMent-Symbolkatalog (`icons/mayment-icons.json`).
+
+```html
+<script type="module" src="https://ds.mayment.de/v2.0.0/mayment-icons.js"></script>
+<svg class="mm-icon mm-icon--20" aria-hidden="true"><use href="#mm-bearbeiten"/></svg>
+```
+
+```js
+import { symbol } from 'https://ds.mayment.de/v2.0.0/mayment-symbole.js';
+knopf.innerHTML = symbol('loeschen') + 'Löschen';
+```
+
+Größen: `mm-icon` (1em), `mm-icon--16/20/24/32`. Farbe aus dem Text (`currentColor`). Ohne JavaScript liefert die App
+`icons/mayment-icons.svg` aus ihrer festen Version selbst aus und verweist mit `<use href="/pfad/mayment-icons.svg#mm-…">`.
+Ein neues Symbol: Katalog ergänzen, `node werkzeug/symbole-bauen.mjs <katalogordner>`, `node pruefung/symbole.test.mjs`.
+Schlüssel werden nie umbenannt oder entfernt (nur in einer Hauptversion).
 
 ## Wichtige Klassen
 
@@ -120,27 +125,29 @@ Quelle der Dateien: [Fontsource](https://fontsource.org) (`@fontsource/<familie>
 ### Farben & Hintergrund
 ```html
 <div class="bg-primary text-white">
-<div class="bg-gradient-primary text-white">
-<span class="text-accent font-bold">
+<div class="bg-surface text-primary">
+<span class="text-muted">
 ```
 
 ### Typografie
 ```html
-<h1 class="text-4xl font-bold text-primary">
-<p class="text-slate-500 leading-relaxed">
-<span class="uppercase tracking-widest text-sm">
+<h1 class="font-heading font-extrabold text-4xl">
+<p class="text-ink leading-relaxed">
+<span class="font-heading uppercase tracking-wider text-muted">
 ```
 
 ### Karten
 ```html
-<div class="bg-white rounded-xl shadow-lg p-6">
-<div class="bg-white rounded-2xl shadow-xl p-8">
+<div class="bg-white rounded-lg border border-line p-6">
+<header class="border-b-2 border-accent">
 ```
 
 ### Buttons
 ```html
-<button class="bg-accent text-primary font-bold px-8 py-3 rounded-lg hover:scale-105 transition-all">
-<button class="bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-secondary transition-colors">
+<a class="mm-btn mm-btn--haupt" href="…">Termin buchen</a>   <!-- genau einer je Ansicht -->
+<button class="mm-btn mm-btn--primaer">Speichern</button>
+<button class="mm-btn mm-btn--sekundaer">Abbrechen</button>
+<button class="mm-btn mm-btn--gefahr">Löschen</button>     <!-- voll rot nur im Bestätigen-Dialog -->
 ```
 
 ### Print
@@ -157,15 +164,15 @@ Cascade-Layer (sonst hebeln Resets ohne Layer, etwa ein Tailwind-v3-Preflight, d
 geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die Bausteine.
 
 ```html
-<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-tokens.css">
-<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-components.css">   <!-- vor base -->
-<link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
-<script type="module" src="https://ds.mayment.de/v1.6.0/mayment-components.js"></script> <!-- optional -->
+<link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-tokens.css">
+<link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-components.css">   <!-- vor base -->
+<link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-base.css">
+<script type="module" src="https://ds.mayment.de/v2.0.0/mayment-components.js"></script> <!-- optional -->
 ```
 
 | Baustein | Klassen / Attribute | Helfer im Script |
 |---|---|---|
-| App-Leiste | `.mm-appbar` mit `__brand`, `__nav` (Fachmenü), `__aktionen`; `[data-mm-appbar-umschalter]` | Fachmenü auf dem Smartphone ein- und ausklappen |
+| App-Leiste (Kopf) | `.mm-appbar` hell mit Messinglinie: `__brand` (`__zeichen` 40px, `__markentext` mit `__name` und `__firma`), `__nav` (Symbol + Text, aktiv Messing), optional `.mm-search`, `__aktionen` (intern: Verwaltung, Benutzermenü); Kunden-Apps `.mm-appbar--kunde` mit `.mm-btn--haupt` statt Benutzermenü; `[data-mm-appbar-umschalter]`. Muster: `referenz/rahmen.html` | Fachmenü auf dem Smartphone ein- und ausklappen |
 | Klapp- und Benutzermenü | `.mm-menu`, `.mm-menu__liste`, `.mm-menu__eintrag`; Knopf mit `data-mm-menu aria-controls` | Öffnen, Pfeiltasten, Escape, Klick außerhalb |
 | Verwaltung | `.mm-admin` (Seitenleiste + Inhalt), `.mm-adminnav`, `.mm-navgruppe[data-gruppe]`, `.mm-uebersicht`, `.mm-gruppenkarte` | – |
 | Gruppen | `data-gruppe="fachlich"`, `"stammdaten"`, `"technik"` (Farbmarke) | – |
@@ -180,7 +187,8 @@ geladen: Bei gleicher Spezifität gewinnen so DS-Utilities und App-CSS gegen die
 | Fußzeile | `.mm-footer` mit `__copy` (© Jahr Firma), `a.__version` (Symbol ⓘ + Versionszeile als Link auf „Version & Lizenzen“), `__links` (Datenschutz · Impressum); helle Fassung `--hell`; Anmeldeseiten `--ohne-version` (nur © · Datenschutz · Impressum); öffentliche Kundenseiten `--kunde` (kompakt im Stil der Homepage: `__oben` mit `__marke` (weißes Logo, `__leitspruch`) und `__kontakt` (Termin, E-Mail, Webseite), darunter `__unten` „© Jahr Firma · Impressum · Datenschutz · Version & Lizenzen“, alle gleich gewichtet, ohne Versionszeile); Pflichthinweise als `.mm-hinweiszeile` davor | – |
 | Info-Symbol | `svg.mm-icon.mm-icon-info` (Linien-Symbol in `currentColor`, kein Emoji; Markup im Kommentar von `mayment-components.css`) | – |
 | Anmeldeseite (Regel 12) | `.mm-login` mit `__mitte`, `__karte`, `__logo`, `__app`, `__zweck`, `__zustand[data-mm-zustand=abgemeldet\|wartet\|kein-zugang\|abgelaufen]`, `__form`, `__hinweis`; Knopf `.mm-btn-microsoft` (nach Microsoft-Vorgaben); Fußzeile `--ohne-version`. Eigenständige Vorlage ohne JS: `vorlagen/anmeldung.html`; Referenz `referenz/anmeldung.html` | – |
-| Weiteres | `.mm-btn` (`--primaer`, `--link`), `.mm-hinweis`, `.mm-schritte` (Assistent) | – |
+| Schaltflächen | `.mm-btn` (neutral), `--haupt` (Messing mit Fase), `--primaer`, `--sekundaer`, `--gefahr`, `--link` | – |
+| Weiteres | `.mm-hinweis`, `.mm-schritte` (Assistent) | – |
 
 **Aufgabenteilung:** Das Design System liefert Aussehen und kleine Helfer. Speichern, Protokoll, Assistent und die
 Rechteprüfung bleiben Logik der App; `data-mm-berechtigt="nein"` blendet nur aus, entscheiden muss der Server.
@@ -188,7 +196,7 @@ Beim Speichern feuert das Formular `mm:speichern` mit `detail.aenderungen` (`sch
 `altAnzeige`, `neuAnzeige`); nach erfolgreichem Speichern ruft die App `formular(form).uebernehmen()` auf.
 
 ```js
-import { formular, fehler, suche } from 'https://ds.mayment.de/v1.6.0/mayment-components.js';
+import { formular, fehler, suche } from 'https://ds.mayment.de/v2.0.0/mayment-components.js';
 form.addEventListener('mm:speichern', async ev => { /* speichern, Protokoll */ formular(form).uebernehmen(); });
 ```
 
@@ -203,7 +211,7 @@ Mit `<html data-mm-manuell>` startet es nicht von selbst; dann `init()` aufrufen
 | `mayment-format.js` | Formatierer (ES-Modul, ohne DOM): `datum`, `zeitpunkt` („09.12.2026, 14:05 Uhr“, mit `{ zone: true }` „(MEZ)“), `uhrzeit`, `betrag` („1.234,50 €“), `zahl` (mit `einheit`), `prozent`, `csvZahl` („1234,50“). Immer Europe/Berlin und de-DE, unabhängig vom Browser. Zeitpunkte mit Zone liefern; Werte ohne Zone gelten als UTC, reine Daten („JJJJ-MM-TT“) bleiben Kalendertage. |
 | `mayment-tabelle.js` | Tabellen-Logik als reine Funktionen: `auswerten` (Suche + Filter + Sortierung), `sortierungUmschalten` (Umschalt-Klick für mehrere), `sortStatus` (aria-sort, Rang), `ansichtPruefen`/`vorgabeAnsicht` (gespeicherte Ansicht je Benutzer, Format `{ version: 1, spalten, filter, sortierung, suche }`), `aufklappenUmschalten`/`alleAufklappen`, `zaehler` („N von M“), `auswahlWerte`, `csv` (Semikolon, UTF-8 mit BOM, Zahlen mit Komma). Die Hülle (Vue, React, Blade) baut jede App selbst; Beispiel in Vanilla-JS: `referenz/tabelle-beispiel.js`. |
 | `mm-table` | Aussehen: Werkzeugleiste (`__werkzeuge`, `__zaehler`), Kopf mit `.mm-table__sort` und `aria-sort`, Filterzeile, Zahlenspalten `.mm-table__zahl` (rechtsbündig, gleich breite Ziffern), aufklappbare Zeilen (`.mm-table__aufknopf[aria-expanded]` + `tr.mm-table__details`), Detailbereich in Abschnitten (`__abschnitt`, `__abschnittkopf`, `__abschnittstitel`), Posten-Karten (`.mm-posten`, `__karte`, `__symbol`, `__titel`, `__betrag`, `__chip`, `__vorschau`), Aktionen (`__aktionen` rechts im Abschnitt, Spalte `__aktionsspalte` mit dem nächsten Schritt und Menü „⋯“ `__mehr`), Zustände (`__zustand[data-mm-zustand=laden\|leer\|keine-treffer]`). Handy: Zeilen werden Karten (erste Datenspalte `__titel`, Beschriftung aus `data-label`), Knopf „Einzelheiten“ unter der Karte. |
-| `mayment-symbole.js` | Linien-Symbole statt Emojis (`symbol('auge')`, gleiche Größe 1em und Strichstärke 2, `currentColor`): info, mehr, beleg, auge, qr, haken, schliessen, stift, papierkorb, pfeil-rechts, download, warnung, kalender, suche, zahnrad, person, menue, schloss. |
+| `mayment-symbole.js` | Symbole als Text (ab v2.0.0 aus dem Symbolkatalog gebaut, Schlüssel siehe „Symbole“). |
 | `meldung()` | in `mayment-components.js`: Hinweis unten statt `alert()`. Erfolg verschwindet von selbst („Gespeichert.“), Fehler bleiben stehen, bis man sie schließt (`role=alert`). Fehler zu einem Feld gehören an das Feld (`fehler()`). |
 | `bestaetigen()` | in `mayment-components.js`: `await bestaetigen({ titel, text, rueckgaengig, tat, gefahr })` → `true`/`false`. Titel als Frage, Klartext, Rückweg genannt, der Knopf nennt die Tat. Gefährliche Knöpfe sind sonst rot umrandet (`.mm-btn--gefahr`), voll rot nur im Dialog. |
 | `zeilenklickErlaubt(ev)` | in `mayment-components.js`: Klicks aus Knöpfen, Feldern, Detailbereich oder Aktionen lösen keinen Zeilenklick aus. |
@@ -218,12 +226,12 @@ Prüfung der Module: `node pruefung/module.test.mjs` (am besten zusätzlich mit 
 
 | App | Repo | Einbindung |
 |---|---|---|
-| Reifegrad-Check Instandhaltung | `mayment-reifegrad-check-instandhaltung` | `ds.mayment.de` (main) |
-| Feedback-Tool | `mayment-customer-feedback` | `ds.mayment.de` (main) |
+| Reifegrad-Check Instandhaltung | `mayment-reifegrad-check-instandhaltung` | `ds.mayment.de/v1.5.0/` |
+| Feedback-Tool | `mayment-customer-feedback` | `ds.mayment.de/v1.5.0/` |
 | ECM (EU) 2019/779 Experte | `MayMent-ECM-EU-2019-779-Experte` | `ds.mayment.de/v1.2.0/` |
 
 Dazu kommen interne Anwendungen (als Git-Submodul oder lokale Kopie eingebunden).
-Apps auf dem Stand `main` erhalten jede Änderung auf `main` nach wenigen Minuten, daher sind Änderungen dort nur additiv.
+Alle Apps binden eine feste Version ein; ein neuer Tag ändert keine App, bis sie umgestellt wird.
 
 ## Brand-Werte anpassen
 
@@ -231,6 +239,6 @@ Nur `mayment-tokens.css` bearbeiten — alle Apps übernehmen die Änderung auto
 
 ```css
 :root {
-    --color-primary: #1D3557;  /* ← hier anpassen */
+    --color-primary: #1D414B;  /* ← hier anpassen */
 }
 ```

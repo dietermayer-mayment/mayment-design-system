@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MayMent Design System v2.0.0 – Demo</title>
+<link rel="stylesheet" href="../mayment-fonts.css">
+<link rel="stylesheet" href="../mayment-tokens.css">
+<link rel="stylesheet" href="../mayment-components.css">
+<link rel="stylesheet" href="../mayment-base.css">
+<style>
+  /* nur für diese Demoseite */
+  .d-seite { max-width: 80rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .d-seite h2 { margin: 2.5rem 0 0.75rem; }
+  .d-seite > p, .d-hinweis { color: var(--color-muted); max-width: 48rem; }
+  .d-label { font: 700 var(--text-label)/1.3 var(--font-heading); font-stretch: var(--font-heading-stretch); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-muted); }
+  .d-raster { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  .d-farbe { background: var(--color-white); border: var(--line-fine); border-radius: var(--radius-lg); overflow: hidden; }
+  .d-farbe span { display: block; height: 4rem; border-bottom: var(--line-fine); }
+  .d-farbe div { padding: 0.5rem 0.75rem; font-size: var(--text-small); }
+  .d-farbe code { color: var(--color-muted); font-size: 0.75rem; }
+  .d-karte { background: var(--color-white); border: var(--line-fine); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .d-symbole { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+  .d-symbol { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.625rem; background: var(--color-white); border: var(--line-fine); border-radius: var(--radius-sm); font-size: 0.8125rem; color: var(--color-ink); overflow-wrap: anywhere; }
+  .d-symbol svg { color: var(--color-primary); }
+  .d-meldung { padding: 0.75rem 1rem; border-left: 3px solid; border-radius: var(--radius-sm); color: var(--color-ink); margin-bottom: 0.5rem; display: flex; gap: 0.5rem; align-items: center; }
+  .d-links a { font-weight: 600; color: var(--color-primary); }
+  .d-display { font: 800 var(--text-display)/1.05 var(--font-heading); font-stretch: var(--font-heading-stretch); color: var(--color-primary); }
+  @media (max-width: 640px) { .d-display { font-size: 2.25rem; } }
+</style>
+</head>
+<body>
+<header class="mm-appbar mm-appbar--kunde">
+  <a class="mm-appbar__brand" href="#">
+    <span class="mm-appbar__zeichen" aria-hidden="true" style="display:grid;place-items:center;border-radius:var(--radius-sm);background:var(--color-brand-cream);color:var(--color-brand-navy);font:800 1.25rem/1 var(--font-heading)">M</span>
+    <span class="mm-appbar__markentext"><span class="mm-appbar__name">Design System</span><span class="mm-appbar__firma">MayMent · v2.0.0</span></span>
+  </a>
+  <nav class="mm-appbar__nav" aria-label="Seiten"></nav>
+  <div class="mm-appbar__aktionen"><a class="mm-btn mm-btn--haupt" href="#knoepfe">Termin buchen</a></div>
+</header>
+
+<main class="d-seite">
+  <p class="d-label">Formensprache „Typenschild Ozean“</p>
+  <h1 class="d-display">Klar. Sicher. Zukunftsfähig.</h1>
+  <p>Demo aller Grundlagen von v2.0.0: Farben, Schriften, Symbole, Schaltflächen, Meldungen und Rahmen. Alle Inhalte sind erfunden.
+     Die Bausteine im Detail: <span class="d-links"><a href="../referenz/rahmen.html">Rahmen der Apps</a> ·
+     <a href="../referenz/index.html">Verwaltung</a> · <a href="../referenz/tabelle.html">Tabelle</a> ·
+     <a href="../referenz/anmeldung.html">Anmeldung</a></span>. Umstellung von v1: <a style="font-weight:600;color:var(--color-primary)" href="https://github.com/dietermayer-mayment/mayment-design-system/blob/main/MIGRATION-v2.md">MIGRATION-v2.md</a>.</p>
+
+  <h2>Farben</h2>
+  <div class="d-raster" id="farben"></div>
+  <p class="d-hinweis">Navy und Creme nur für Logo und App-Marken. Statusfarben nur mit Wort und Symbol, helle Töne nur als Hinterlegung.</p>
+
+  <h2>Schriften</h2>
+  <div class="d-karte">
+    <p class="d-label">Label · Archivo 700, Versalien</p>
+    <h1>H1 · Archivo 800, Breite 112 %</h1>
+    <h2 style="margin:0.5rem 0">H2 · Archivo 800, Breite 112 %</h2>
+    <h3>H3 · Archivo 700</h3>
+    <p style="font-size:var(--text-lead);margin-top:0.5rem">Body groß · Libre Franklin 19 px</p>
+    <p>Body · Libre Franklin 400, mit <strong>600 hervorgehoben</strong> und <em>kursiv</em>. Umlaute ÄÖÜ äöü ß, Sonderzeichen Ąćęł „Anführung“ – Strich € 1.234,56.</p>
+    <p style="font-size:var(--text-small);color:var(--color-muted)">Body klein · 14 px, Grau</p>
+  </div>
+
+  <h2 id="knoepfe">Schaltflächen</h2>
+  <div class="d-karte" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center">
+    <a class="mm-btn mm-btn--haupt" href="#knoepfe">Termin buchen</a>
+    <button class="mm-btn mm-btn--primaer" type="button">Speichern</button>
+    <button class="mm-btn mm-btn--sekundaer" type="button">Abbrechen</button>
+    <button class="mm-btn" type="button">Neutral</button>
+    <button class="mm-btn mm-btn--gefahr" type="button">Löschen</button>
+    <button class="mm-btn mm-btn--link" type="button">Link</button>
+  </div>
+
+  <h2>Meldungen</h2>
+  <div class="d-meldung" style="background:var(--color-success-bg);border-color:var(--color-success)"><strong style="color:var(--color-success)">Erfolg:</strong> Die Angaben wurden gespeichert.</div>
+  <div class="d-meldung" style="background:var(--color-warning-bg);border-color:var(--color-warning)"><strong style="color:var(--color-warning)">Warnung:</strong> Die Frist endet in drei Tagen.</div>
+  <div class="d-meldung" style="background:var(--color-danger-bg);border-color:var(--color-danger)"><strong style="color:var(--color-danger)">Fehler:</strong> Der Wert ist ungültig.</div>
+  <div class="d-meldung" style="background:var(--color-white);border-color:var(--color-primary)"><strong style="color:var(--color-primary)">Hinweis:</strong> Information nutzt Ozeanblau.</div>
+
+  <h2>Formular</h2>
+  <div class="d-karte" style="max-width:32rem">
+    <label class="d-label" for="d-name">Name</label>
+    <input id="d-name" style="display:block;width:100%;margin:0.25rem 0 1rem;padding:0.625rem 0.75rem" value="Musterfirma GmbH">
+    <label class="d-label" for="d-art">Art</label>
+    <select id="d-art" style="display:block;width:100%;margin-top:0.25rem;padding:0.625rem 0.75rem"><option>Instandhaltung</option><option>Beratung</option></select>
+  </div>
+
+  <h2>Symbole</h2>
+  <p class="d-hinweis">Schlüssel aus dem Symbolkatalog, Sprite <code>icons/mayment-icons.svg</code>. Einbinden mit
+     <code>&lt;svg class="mm-icon"&gt;&lt;use href="#mm-schluessel"/&gt;&lt;/svg&gt;</code> nach <code>mayment-icons.js</code>.</p>
+  <div class="d-symbole" id="symbole"></div>
+</main>
+
+<footer class="mm-footer"><div class="mm-footer__innen">
+  <span class="mm-footer__copy">© 2027 Musterfirma GmbH</span>
+  <span class="mm-footer__version">MayMent Design System 2.0.0</span>
+  <nav class="mm-footer__links" aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+</div></footer>
+
+<script type="module">
+  import { ladeSymbole, icon } from '../mayment-icons.js';
+  const farben = [
+    ['Ozeanblau', 'primary'], ['Ozeanblau dunkel', 'primary-deep'], ['Messing', 'accent'], ['Messing dunkel', 'accent-deep'],
+    ['Betongrau', 'surface'], ['Tinte', 'ink'], ['Grau', 'muted'], ['Linie', 'line'], ['Weiß', 'white'],
+    ['Gefahr', 'danger'], ['Gefahr hell', 'danger-bg'], ['Erfolg', 'success'], ['Erfolg hell', 'success-bg'],
+    ['Warnung', 'warning'], ['Warnung hell', 'warning-bg'], ['Navy (nur Marke)', 'brand-navy'], ['Creme (nur Marke)', 'brand-cream'],
+  ];
+  const css = getComputedStyle(document.documentElement);
+  document.getElementById('farben').innerHTML = farben.map(([n, t]) =>
+    `<div class="d-farbe"><span style="background:var(--color-${t})"></span><div><strong>${n}</strong><br><code>--color-${t} ${css.getPropertyValue('--color-' + t).trim()}</code></div></div>`).join('');
+  await ladeSymbole();
+  const kat = await (await fetch('../icons/mayment-icons.json')).json();
+  document.getElementById('symbole').innerHTML = kat.symbole.map(s =>
+    `<div class="d-symbol" title="${s.zweck}">${icon(s.schluessel, { groesse: 20 })}${s.schluessel}</div>`).join('');
+</script>
+</body>
+</html>

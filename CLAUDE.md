@@ -19,11 +19,19 @@ Folge: Jede Änderung auf `main` wirkt **sofort** in den `main`-Apps (nach ca. 5
 Plain CSS (Custom Properties) plus ab v1.6.0 ein optionales ES-Modul ohne Abhängigkeiten; kein package.json, kein Build, keine CI.
 Nur plain CSS (Custom Properties), kein package.json, kein Node, keine Tests, kein Linter, keine CI.
 ```
-mayment-tokens.css   :root-Variablen: Farben, Slate-Skala, Fonts, Spacing, Radius, Schatten, Transitions
+mayment-tokens.css   :root-Variablen (v2: Ozeanblau/Messing/Betongrau, Status mit -bg, Schriftgrößen, Radien, Fase, Fokus);
+                     alte v1-Namen als Alias bis v3.0.0 (Zuordnung in MIGRATION-v2.md)
 mayment-base.css     Reset/Base, Utility-Klassen, Animationen, Hover/Group-Hover,
                      @media print (no-print/print-only), danach Responsive-Blöcke sm/md/lg
 mayment-fonts.css    @font-face für die selbst gehosteten Schriften (relative Pfade auf fonts/)
-fonts/<familie>/     woff2-Dateien + OFL.txt je Schriftfamilie
+fonts/<familie>/     woff2-Dateien + OFL.txt je Schriftfamilie (v2: archivo variabel, libre-franklin 400/600/400i)
+icons/               Symbolkatalog mayment-icons.json, svg/ (Lucide, ISC), Sprite mayment-icons.svg – nur per
+                     werkzeug/symbole-bauen.mjs erzeugen, nie von Hand
+mayment-icons.js     Sprite-Lader (CORS, einmal einfügen), icon()
+demo/index.html      Demoseite (wird unter /vX.Y.Z/ ausgeliefert)
+referenz/rahmen.html Kopf/Fuß intern und Kunde, Schaltflächen
+pruefung/symbole.test.mjs, pruefung/kontrast.mjs  Symbol- und Kontrastprüfung
+MIGRATION-v2.md      Umstellung v1 → v2 (Token-Liste alt → neu)
 mayment-components.css  Bausteine mit Präfix mm-, ohne Layer, vor base laden (App-Leiste, Menü, Verwaltung, Reiter, Feldzeile,
                      Speicherleiste, Gegenüberstellung, Suche, Marken)
 mayment-components.js   optionale Helfer (ES-Modul, keine Abhängigkeiten, data-Attribute, Ereignis-Delegation)
@@ -32,7 +40,7 @@ referenz/anmeldung.html  Referenz der Anmeldeseite (mm-login)
 vorlagen/anmeldung.html  eigenständige Anmeldeseite ohne JS/externe Dateien mit Platzhaltern (für vorgeschaltete Anmelde-Dienste)
 mayment-format.js    Formatierer (ab v1.7.0): Datum, Zeitpunkt, Betrag, Zahl, CSV; immer Europe/Berlin, de-DE
 mayment-tabelle.js   Tabellen-Logik (ab v1.7.0): reine Funktionen ohne DOM (suchen, filtern, sortieren, aufklappen, Ansicht, CSV)
-mayment-symbole.js   Linien-Symbole (ab v1.7.0), SVG in currentColor, statt Emojis
+mayment-symbole.js   Symbole als Text-Modul (ab v2.0.0 aus icons/ gebaut), SVG in currentColor, statt Emojis
 referenz/tabelle.html + tabelle-beispiel.js  Referenz mm-table mit Beispiel-Hülle in Vanilla-JS
 vorlagen/fehler.html eigenständige Fehlerseite (ab v1.7.0)
 pruefung/module.test.mjs  Prüfung der reinen Module mit Node (ohne Abhängigkeiten)
@@ -61,7 +69,8 @@ oder in einer nutzenden App gegentesten (z. B. Submodul auf den neuen Commit set
 - Nur **additive** Änderungen in Minor/Patch; Umbenennen/Entfernen von Klassen oder Tokens bricht `@main`-Consumer.
 - README-Tabelle „Projekt-Apps“ nennt nur die öffentlich erreichbaren Apps; interne Projekte nicht namentlich ins öffentliche README.
 - **Module ab v1.7.0** (`mayment-format.js`, `mayment-tabelle.js`, `mayment-symbole.js`): ohne DOM, ohne Abhängigkeiten, nur relative Importe
-  untereinander. Vor jedem Push `node pruefung/module.test.mjs` grün, zusätzlich mit `TZ=America/New_York` und `TZ=Asia/Tokyo`.
+  untereinander. Vor jedem Push `node pruefung/module.test.mjs` grün, zusätzlich mit `TZ=America/New_York` und `TZ=Asia/Tokyo`;
+  ab v2.0.0 zusätzlich `node pruefung/symbole.test.mjs` und `node pruefung/kontrast.mjs`.
   Gefährliche Knöpfe außerhalb des Bestätigen-Dialogs nur rot umrandet; Symbole nur aus `mayment-symbole.js`, keine Emojis.
 - **Bausteine:** neue Klassen nur mit Präfix `mm-`, ohne Cascade-Layer (sonst gewinnen Resets ohne Layer), Einbindung vor `mayment-base.css`;
   Selektoren flach halten (eine Klasse), damit Utilities und App-CSS sie überschreiben können. Das Script bleibt ohne
