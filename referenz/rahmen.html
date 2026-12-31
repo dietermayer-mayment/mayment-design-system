@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahmen der Apps – MayMent Design System v2.0.0</title>
+<link rel="stylesheet" href="../mayment-fonts.css">
+<link rel="stylesheet" href="../mayment-tokens.css">
+<link rel="stylesheet" href="../mayment-components.css">
+<link rel="stylesheet" href="../mayment-base.css">
+<script type="module" src="../mayment-icons.js"></script>
+<script type="module" src="../mayment-components.js"></script>
+<style>
+  /* nur für diese Referenzseite */
+  .ref-abschnitt { max-width: 80rem; margin: 2.5rem auto 0.75rem; padding: 0 1.25rem; }
+  .ref-abschnitt p { color: var(--color-muted); max-width: 48rem; }
+  .ref-rahmen { display: flex; flex-direction: column; min-height: 22rem; margin: 0 1.25rem; border: var(--line-fine); background: var(--color-surface); }
+  .ref-rahmen .mm-appbar { position: static; }
+  .ref-inhalt { flex: 1; padding: 1.5rem 1.25rem; }
+  .ref-karte { background: var(--color-white); border: var(--line-fine); border-radius: var(--radius-lg); padding: 1.25rem; max-width: 40rem; }
+  .ref-knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0 1.25rem; padding: 1.5rem 1.25rem; background: var(--color-white); border: var(--line-fine); }
+  .ref-zeichen { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-sm); background: var(--color-brand-cream); color: var(--color-brand-navy); font: 800 1.25rem/1 var(--font-heading); }
+  .ref-logo { display: inline-block; padding: 0.5rem 0.75rem; border: 1px dashed var(--color-line); color: var(--color-muted); font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+
+<header class="ref-abschnitt">
+  <h1>Rahmen der Apps</h1>
+  <p>Kopf und Fußzeile für interne Apps (mit Anmeldung) und Kunden-Apps (ohne Anmeldung) nach Styleguide §10.
+     Alle Inhalte sind erfunden. Zeichen und Logos sind Platzhalter: Die Bildmarken kommen aus dem Styleguide, nicht aus dem Design System.</p>
+</header>
+
+<!-- ============================================================
+     1. Schaltflächen
+     ============================================================ -->
+<section class="ref-abschnitt"><h2>Schaltflächen</h2>
+  <p>Hauptbutton genau einmal je Ansicht („Termin buchen“). Primär für die Hauptaktion eines Formulars, Sekundär für Nebenaktionen,
+     Gefahr umrandet (voll rot nur im Bestätigen-Dialog).</p></section>
+<div class="ref-knoepfe">
+  <a class="mm-btn mm-btn--haupt" href="#termin">Termin buchen</a>
+  <button class="mm-btn mm-btn--primaer" type="button">Speichern</button>
+  <button class="mm-btn mm-btn--sekundaer" type="button">Abbrechen</button>
+  <button class="mm-btn" type="button"><svg class="mm-icon" aria-hidden="true"><use href="#mm-bearbeiten"/></svg>Bearbeiten</button>
+  <button class="mm-btn mm-btn--gefahr" type="button"><svg class="mm-icon" aria-hidden="true"><use href="#mm-loeschen"/></svg>Löschen</button>
+  <button class="mm-btn mm-btn--link" type="button">Mehr erfahren</button>
+  <button class="mm-btn mm-btn--primaer" type="button" disabled>Gesperrt</button>
+</div>
+
+<!-- ============================================================
+     2. Interne App
+     ============================================================ -->
+<section class="ref-abschnitt"><h2>Interne App</h2>
+  <p>Links die App-Marke, Navigation mit Symbol und Text (aktiver Punkt Messing), rechts Suche (optional), Verwaltung und Benutzermenü.
+     Fußzeile schmal: Firma · Version · Impressum · Datenschutz.</p></section>
+<div class="ref-rahmen">
+  <header class="mm-appbar">
+    <button class="mm-appbar__aktion mm-appbar__umschalter" type="button" aria-expanded="false" aria-controls="nav-intern" data-mm-appbar-umschalter>
+      <svg class="mm-icon" aria-hidden="true"><use href="#mm-menue"/></svg><span class="mm-sr-only">Menü</span></button>
+    <a class="mm-appbar__brand" href="#start">
+      <span class="ref-zeichen mm-appbar__zeichen" aria-hidden="true">M</span>
+      <span class="mm-appbar__markentext"><span class="mm-appbar__name">Musterapp</span><span class="mm-appbar__firma">MayMent</span></span>
+    </a>
+    <nav class="mm-appbar__nav" id="nav-intern" aria-label="Hauptmenü">
+      <a href="#uebersicht" aria-current="page"><svg class="mm-icon" aria-hidden="true"><use href="#mm-uebersicht"/></svg>Übersicht</a>
+      <a href="#belege"><svg class="mm-icon" aria-hidden="true"><use href="#mm-beleg"/></svg>Belege</a>
+      <a href="#reisen"><svg class="mm-icon" aria-hidden="true"><use href="#mm-reise"/></svg>Reisen</a>
+    </nav>
+    <!-- optional: Suche (am 06.01. in keiner App; Einstellungssuche kommt mit dem Verwaltungs-Umbau) -->
+    <div class="mm-search" role="search"><input type="search" placeholder="Suchen …" aria-label="Suchen"></div>
+    <div class="mm-appbar__aktionen">
+      <a class="mm-appbar__aktion" href="#verwaltung"><svg class="mm-icon" aria-hidden="true"><use href="#mm-einstellungen"/></svg><span class="mm-appbar__text">Verwaltung</span></a>
+      <div class="mm-menu">
+        <button class="mm-appbar__aktion" type="button" aria-expanded="false" aria-controls="menu-intern" data-mm-menu>
+          <svg class="mm-icon" aria-hidden="true"><use href="#mm-benutzer"/></svg><span class="mm-appbar__text">Erika Muster</span></button>
+        <div class="mm-menu__liste" id="menu-intern" hidden>
+          <div class="mm-menu__kopf"><strong>Erika Muster</strong><span>erika.muster@example.com</span></div>
+          <a class="mm-menu__eintrag" href="#version">Version &amp; Lizenzen</a>
+          <hr class="mm-menu__trenner">
+          <button class="mm-menu__eintrag" type="button">Abmelden</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="ref-inhalt"><div class="ref-karte"><h3>Inhalt</h3><p>Karten weiß auf Betongrau, feine Linie, Radius 12 px, ohne Schatten.</p></div></main>
+  <footer class="mm-footer"><div class="mm-footer__innen">
+    <span class="mm-footer__copy">© 2027 Musterfirma GmbH</span>
+    <a class="mm-footer__version" href="#version" title="Version &amp; Lizenzen"><svg class="mm-icon" aria-hidden="true"><use href="#mm-information"/></svg><span class="mm-sr-only">Version &amp; Lizenzen: </span>Version 1.2.3 · Stand 01.01.2027, 12:00 Uhr (MEZ) · abc1234</a>
+    <nav class="mm-footer__links" aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
+  </div></footer>
+</div>
+
+<!-- ============================================================
+     3. Kunden-App
+     ============================================================ -->
+<section class="ref-abschnitt"><h2>Kunden-App</h2>
+  <p>Links das allgemeine MayMent-Zeichen und der App-Name, rechts der Hauptbutton „Termin buchen“, kein Benutzermenü.
+     Fußzeile kompakt: Logo + Leitspruch · Kontakt · Impressum · Datenschutz.</p></section>
+<div class="ref-rahmen">
+  <header class="mm-appbar mm-appbar--kunde">
+    <button class="mm-appbar__aktion mm-appbar__umschalter" type="button" aria-expanded="false" aria-controls="nav-kunde" data-mm-appbar-umschalter>
+      <svg class="mm-icon" aria-hidden="true"><use href="#mm-menue"/></svg><span class="mm-sr-only">Menü</span></button>
+    <a class="mm-appbar__brand" href="#start">
+      <span class="ref-zeichen mm-appbar__zeichen" aria-hidden="true">M</span>
+      <span class="mm-appbar__markentext"><span class="mm-appbar__name">Muster-Check</span><span class="mm-appbar__firma">MayMent</span></span>
+    </a>
+    <nav class="mm-appbar__nav" id="nav-kunde" aria-label="Hauptmenü">
+      <a href="#start" aria-current="page"><svg class="mm-icon" aria-hidden="true"><use href="#mm-uebersicht"/></svg>Übersicht</a>
+      <a href="#fragen"><svg class="mm-icon" aria-hidden="true"><use href="#mm-assistent"/></svg>Assistent</a>
+      <a href="#glossar"><svg class="mm-icon" aria-hidden="true"><use href="#mm-glossar"/></svg>Glossar</a>
+    </nav>
+    <div class="mm-appbar__aktionen">
+      <a class="mm-btn mm-btn--haupt" href="#termin">Termin buchen</a>
+    </div>
+  </header>
+  <main class="ref-inhalt"><div class="ref-karte"><h3>Inhalt</h3><p>Kunden-Apps haben keine Anmeldung.</p></div></main>
+  <footer class="mm-footer mm-footer--kunde">
+    <div class="mm-footer__oben">
+      <div class="mm-footer__marke"><a href="#webseite"><span class="ref-logo">Volllogo (Styleguide)</span></a>
+        <span class="mm-footer__leitspruch">Klar. Sicher. Zukunftsfähig.</span></div>
+      <nav class="mm-footer__kontakt" aria-label="Kontakt"><a href="#termin">Termin buchen</a>
+        <a href="mailto:info@example.com">info@example.com</a><a href="#webseite">Zur Webseite →</a></nav>
+    </div>
+    <div class="mm-footer__unten"><span>© 2027 Musterfirma GmbH</span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a>
+      <a href="#version">Version &amp; Lizenzen</a></div>
+  </footer>
+</div>
+<p class="ref-abschnitt"></p>
+</body>
+</html>

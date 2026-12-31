@@ -14,10 +14,10 @@
  * gewinnen so die DS-Utilities und das App-CSS gegen die Bausteine.
  *
  * Einbindung:
- * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-tokens.css">
- * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-components.css">
- * <link rel="stylesheet" href="https://ds.mayment.de/v1.6.0/mayment-base.css">
- * <script type="module" src="https://ds.mayment.de/v1.6.0/mayment-components.js"></script>
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-tokens.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-components.css">
+ * <link rel="stylesheet" href="https://ds.mayment.de/v2.0.0/mayment-base.css">
+ * <script type="module" src="https://ds.mayment.de/v2.0.0/mayment-components.js"></script>
  * Das Script ist optional (Menüs, Reiter, Änderungsmarkierung, Suche).
  *
  * Das Design System liefert Aussehen und kleine Helfer. Speichern,
@@ -31,14 +31,14 @@
        VARIABLEN DER BAUSTEINE (Aliase auf die Tokens)
        ============================================================ */
     :root {
-        --mm-gruppe-fachlich:   var(--color-secondary, #457B9D);
-        --mm-gruppe-stammdaten: var(--color-accent, #E9C46A);
-        --mm-gruppe-technik:    var(--color-slate-500, #64748B);
-        --mm-appbar-hoehe: 3.5rem;
-        --mm-fokus: 0 0 0 3px rgba(69, 123, 157, 0.45);
-        --mm-geaendert: #B45309;            /* Bernstein, Kontrast ≥ 4.5:1 auf Weiß */
-        --mm-geaendert-hell: #FFFBEB;
-        --mm-fehler: #B91C1C;
+        --mm-gruppe-fachlich:   var(--color-primary);
+        --mm-gruppe-stammdaten: var(--color-accent);
+        --mm-gruppe-technik:    var(--color-muted);
+        --mm-appbar-hoehe: 4rem;
+        --mm-fokus: var(--focus-ring);
+        --mm-geaendert: var(--color-warning);       /* Kontrast ≥ 4.5:1 auf Weiß */
+        --mm-geaendert-hell: var(--color-warning-bg);
+        --mm-fehler: var(--color-danger);
     }
 
     /* Nicht berechtigt: nur ausblenden, die Prüfung macht der Server */
@@ -66,66 +66,99 @@
     /* ============================================================
        SCHALTFLÄCHEN
        ============================================================ */
+    /* Grundform (neutral, z. B. Tabellenaktionen). Varianten nach Styleguide §10:
+       --haupt (Messing, Fase, genau einer je Ansicht: „Termin buchen“) · --primaer (Ozeanblau) ·
+       --sekundaer (2px Ozean-Rand) · --gefahr (rot umrandet, voll rot nur im Dialog) · --link */
     .mm-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
         min-height: 2.25rem; padding: 0.375rem 0.875rem;
-        border: 1px solid var(--color-slate-300); border-radius: var(--radius-md);
+        border: 1px solid var(--color-line); border-radius: var(--radius-sm);
         background: var(--color-white); color: var(--color-primary);
-        font: 600 0.875rem/1.2 var(--font-body); cursor: pointer; text-decoration: none;
+        font: 700 0.875rem/1.2 var(--font-heading); cursor: pointer; text-decoration: none;
         transition: var(--transition-fast);
     }
-    .mm-btn:hover { background: var(--color-slate-50); border-color: var(--color-slate-400); }
+    .mm-btn:hover { background: var(--color-surface); border-color: var(--color-primary); }
     .mm-btn--primaer { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
-    .mm-btn--primaer:hover { background: #16294a; border-color: #16294a; }
-    .mm-btn--link { border-color: transparent; background: transparent; color: var(--color-secondary); padding-inline: 0.25rem; min-height: auto; }
-    .mm-btn--link:hover { background: transparent; text-decoration: underline; }
+    .mm-btn--primaer:hover { background: var(--color-primary-deep); border-color: var(--color-primary-deep); }
+    .mm-btn--sekundaer { background: transparent; border: 2px solid var(--color-primary); color: var(--color-primary); }
+    .mm-btn--sekundaer:hover { background: var(--color-surface); }
+    .mm-btn--link { border-color: transparent; background: transparent; color: var(--color-primary); padding-inline: 0.25rem; min-height: auto; text-decoration: underline; text-underline-offset: 0.15em; }
+    .mm-btn--link:hover { background: transparent; text-decoration-thickness: 2px; }
+
+    /* Hauptbutton mit Fase (oben links, unten rechts). Rand nach Styleguide §6: das Element selbst ist Ozeanblau
+       und per clip-path abgeschrägt, ::before liegt 2px innen in Messing mit 1px kleinerer Fase.
+       Ein Element, für <a> und <button>. clip-path schneidet Schatten ab, deshalb Fokus über breiteren Rand. */
+    .mm-btn--haupt {
+        position: relative; isolation: isolate;
+        min-height: 2.75rem; padding: 0.625rem 1.375rem;
+        border: 0; border-radius: 0;
+        background: var(--color-primary); color: var(--color-primary);
+        font: 700 0.9375rem/1.2 var(--font-heading);
+        clip-path: polygon(var(--fase-btn) 0, 100% 0, 100% calc(100% - var(--fase-btn)), calc(100% - var(--fase-btn)) 100%, 0 100%, 0 var(--fase-btn));
+    }
+    .mm-btn--haupt::before {
+        content: ""; position: absolute; inset: 2px; z-index: -1;
+        background: var(--color-accent); transition: var(--transition-fast);
+        clip-path: polygon(calc(var(--fase-btn) - 1px) 0, 100% 0, 100% calc(100% - var(--fase-btn) + 1px), calc(100% - var(--fase-btn) + 1px) 100%, 0 100%, 0 calc(var(--fase-btn) - 1px));
+    }
+    .mm-btn--haupt:hover { background: var(--color-primary); }
+    .mm-btn--haupt:hover::before { background: var(--color-accent-deep); }
+    .mm-btn.mm-btn--haupt:focus-visible { box-shadow: none; text-decoration: underline; text-underline-offset: 0.2em; }
+    .mm-btn--haupt:focus-visible::before { inset: 4px; }
+
     .mm-btn[disabled], .mm-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
     /* ============================================================
-       APP-LEISTE
-       Aufbau: Marke links · Fachmenü Mitte · rechts Suche, Verwaltung, Benutzermenü
+       APP-LEISTE (Kopf, Styleguide §10 „Rahmen der Apps“)
+       Hell: Weiß, darunter Messinglinie 2px. Links Zeichen (40px) + App-Name + „MayMent“ klein.
+       Navigation mit Symbol + Text, aktiver Punkt Messing-Fläche.
+       Intern  (.mm-appbar):          rechts Suche (optional) · Verwaltung · Benutzermenü
+       Kunde   (.mm-appbar--kunde):   rechts Hauptbutton „Termin buchen“, kein Benutzermenü
        ============================================================ */
     .mm-appbar {
         position: sticky; top: 0; z-index: 40;
         display: flex; align-items: center; gap: 1rem;
-        min-height: var(--mm-appbar-hoehe); padding: 0 1rem;
-        background: var(--color-primary); color: var(--color-white);
-        box-shadow: var(--shadow-md);
+        min-height: var(--mm-appbar-hoehe); padding: 0 1.25rem;
+        background: var(--color-white); color: var(--color-primary);
+        border-bottom: var(--line-brass);
         font-family: var(--font-body);
     }
     .mm-appbar__brand {
         display: flex; align-items: center; gap: 0.625rem; flex-shrink: 0;
         color: inherit; text-decoration: none;
     }
-    .mm-appbar__brand img { height: 1.75rem; width: auto; display: block; }
-    .mm-appbar__name { font: 700 1.0625rem/1 var(--font-brand); letter-spacing: 0.01em; }
-    .mm-appbar__trenner { opacity: 0.5; }
-    .mm-appbar__bereich { font-weight: 600; opacity: 0.85; }
+    .mm-appbar__brand img, .mm-appbar__zeichen { height: 2.5rem; width: 2.5rem; object-fit: contain; display: block; flex-shrink: 0; }
+    .mm-appbar__markentext { display: flex; flex-direction: column; line-height: 1.05; }
+    .mm-appbar__name { font: 800 1.125rem/1.05 var(--font-heading); font-stretch: var(--font-heading-stretch); color: var(--color-primary); }
+    .mm-appbar__firma { font: 600 0.6875rem/1.2 var(--font-heading); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-muted); }
+    .mm-appbar__trenner { color: var(--color-line); }
+    .mm-appbar__bereich { font-weight: 600; color: var(--color-muted); }
 
-    .mm-appbar__nav { flex: 1; display: flex; align-items: stretch; gap: 0.25rem; min-width: 0; }
+    .mm-appbar__nav { flex: 1; display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
     .mm-appbar__nav > a,
     .mm-appbar__nav > button,
     .mm-appbar__nav .mm-menu > button {
-        display: flex; align-items: center; gap: 0.25rem;
-        padding: 0 0.75rem; min-height: var(--mm-appbar-hoehe);
-        color: rgba(255, 255, 255, 0.88); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
-        background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer;
+        display: flex; align-items: center; gap: 0.375rem;
+        padding: 0.5rem 0.75rem; min-height: 2.5rem; border-radius: var(--radius-sm);
+        color: var(--color-primary); text-decoration: none; font: 600 0.9375rem/1.2 var(--font-heading);
+        background: none; border: 0; cursor: pointer;
     }
     .mm-appbar__nav > a:hover,
     .mm-appbar__nav > button:hover,
-    .mm-appbar__nav .mm-menu > button:hover { color: var(--color-white); background: rgba(255, 255, 255, 0.06); }
+    .mm-appbar__nav .mm-menu > button:hover { background: var(--color-surface); }
     .mm-appbar__nav [aria-current="page"],
-    .mm-appbar__nav .mm-menu > button.mm-aktiv { color: var(--color-white); border-bottom-color: var(--color-accent); }
+    .mm-appbar__nav .mm-menu > button.mm-aktiv { background: var(--color-accent); color: var(--color-primary); font-weight: 700; }
+    .mm-appbar__nav .mm-icon { width: 1.125rem; height: 1.125rem; }
 
     .mm-appbar__aktionen { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; flex-shrink: 0; }
     .mm-appbar__aktion {
         display: inline-flex; align-items: center; gap: 0.375rem;
-        min-height: 2.25rem; padding: 0 0.625rem; border-radius: var(--radius-md);
-        color: rgba(255, 255, 255, 0.9); background: none; border: 0; cursor: pointer;
-        font: 600 0.875rem/1 var(--font-body); text-decoration: none;
+        min-height: 2.5rem; padding: 0 0.625rem; border-radius: var(--radius-sm);
+        color: var(--color-primary); background: none; border: 0; cursor: pointer;
+        font: 600 0.875rem/1 var(--font-heading); text-decoration: none;
     }
-    .mm-appbar__aktion:hover { background: rgba(255, 255, 255, 0.1); color: var(--color-white); }
-    .mm-appbar__aktion[aria-current="page"] { background: rgba(255, 255, 255, 0.14); color: var(--color-white); }
+    .mm-appbar__aktion:hover { background: var(--color-surface); }
+    .mm-appbar__aktion[aria-current="page"] { background: var(--color-accent); }
     .mm-appbar__aktion svg { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
     .mm-appbar .mm-search { width: 14rem; }
 
@@ -149,6 +182,14 @@
         .mm-appbar__aktion .mm-appbar__text { display: none; }
         .mm-appbar__trenner, .mm-appbar__bereich { display: none; }
         .mm-appbar__aktionen { margin-left: auto; }
+        .mm-appbar__firma { display: none; }
+        .mm-appbar { flex-wrap: nowrap; }
+        .mm-appbar[data-mm-offen="ja"] { flex-wrap: wrap; }
+        .mm-appbar__brand { flex-shrink: 1; min-width: 0; }
+        .mm-appbar__brand img, .mm-appbar__zeichen { width: 2rem; height: 2rem; }
+        .mm-appbar__markentext { min-width: 0; }
+        .mm-appbar__name { font-size: 0.9375rem; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+        .mm-appbar--kunde .mm-btn--haupt { padding: 0.5rem 0.875rem; min-height: 2.5rem; font-size: 0.875rem; }
     }
 
     /* ============================================================
@@ -255,10 +296,10 @@
     .mm-hinweis {
         display: flex; align-items: flex-start; gap: 0.75rem;
         padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: var(--radius-md);
-        background: #EFF6FF; border: 1px solid #BFDBFE; color: var(--color-primary); font-size: 0.9375rem;
+        background: color-mix(in srgb, var(--color-primary) 8%, white); border: 1px solid color-mix(in srgb, var(--color-primary) 30%, white); color: var(--color-primary); font-size: 0.9375rem;
     }
-    .mm-hinweis--warnung { background: var(--mm-geaendert-hell); border-color: #FDE68A; }
-    .mm-hinweis--fehler { background: #FEF2F2; border-color: #FECACA; }
+    .mm-hinweis--warnung { background: var(--mm-geaendert-hell); border-color: color-mix(in srgb, var(--color-warning) 35%, white); }
+    .mm-hinweis--fehler { background: var(--color-danger-bg); border-color: color-mix(in srgb, var(--color-danger) 35%, white); }
     .mm-hinweis > :last-child { margin-left: auto; }
 
     /* ============================================================
@@ -353,7 +394,7 @@
 
     /* Zustände */
     .mm-field[data-mm-geaendert] { border-left-color: var(--mm-geaendert); background: var(--mm-geaendert-hell); }
-    .mm-field[data-mm-fehler] { border-left-color: var(--mm-fehler); background: #FEF2F2; }
+    .mm-field[data-mm-fehler] { border-left-color: var(--mm-fehler); background: var(--color-danger-bg); }
     .mm-field[data-mm-fehler] .mm-field__fehler { display: block; }
     .mm-field[data-mm-fehler] input, .mm-field[data-mm-fehler] select, .mm-field[data-mm-fehler] textarea { border-color: var(--mm-fehler); }
     .mm-field[data-mm-treffer] { animation: mm-treffer 1.6s ease-out; }
@@ -368,7 +409,7 @@
     }
     .mm-field__anzeige svg { width: 1rem; height: 1rem; color: var(--color-slate-500); flex-shrink: 0; }
     .mm-field__test { font-size: 0.8125rem; color: var(--color-slate-600); }
-    .mm-field__test[data-mm-status="ok"] { color: #047857; }
+    .mm-field__test[data-mm-status="ok"] { color: var(--color-success); }
     .mm-field__test[data-mm-status="fehler"] { color: var(--mm-fehler); }
 
     /* Zugang: nur der Name des Eintrags in der Schlüsselablage, nie der Wert.
@@ -390,7 +431,7 @@
     }
     .mm-zugang__eintrag .mm-btn { min-height: 1.875rem; padding: 0.25rem 0.625rem; font-size: 0.8125rem; }
     .mm-zugang__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-    .mm-btn[data-mm-kopiert] { border-color: #A7F3D0; background: #ECFDF5; color: #047857; }
+    .mm-btn[data-mm-kopiert] { border-color: color-mix(in srgb, var(--color-success) 35%, white); background: var(--color-success-bg); color: var(--color-success); }
 
     /* ============================================================
        MARKEN
@@ -401,11 +442,11 @@
         font: 600 0.6875rem/1.5 var(--font-body); letter-spacing: 0.02em; white-space: nowrap;
         background: var(--color-slate-100); color: var(--color-slate-700); border: 1px solid var(--color-slate-200);
     }
-    .mm-marke--geaendert   { background: var(--mm-geaendert-hell); color: var(--mm-geaendert); border-color: #FDE68A; }
-    .mm-marke--steuerlich  { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
-    .mm-marke--pflicht     { background: #FEF2F2; color: var(--mm-fehler); border-color: #FECACA; }
+    .mm-marke--geaendert   { background: var(--mm-geaendert-hell); color: var(--mm-geaendert); border-color: color-mix(in srgb, var(--color-warning) 35%, white); }
+    .mm-marke--steuerlich  { background: color-mix(in srgb, var(--color-primary) 8%, white); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, white); }
+    .mm-marke--pflicht     { background: var(--color-danger-bg); color: var(--mm-fehler); border-color: color-mix(in srgb, var(--color-danger) 35%, white); }
     .mm-marke--server      { background: var(--color-slate-100); color: var(--color-slate-600); }
-    .mm-marke--zugang      { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .mm-marke--zugang      { background: var(--color-success-bg); color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 35%, white); }
     .mm-marke[data-gruppe] { background: var(--color-white); border-color: var(--color-slate-200); color: var(--color-slate-700); }
     .mm-marke[data-gruppe]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--mm-gruppe); }
     .mm-field:not([data-mm-geaendert]) .mm-marke--geaendert { display: none; }
@@ -427,7 +468,7 @@
     .mm-savebar .mm-btn { border-color: rgba(255, 255, 255, 0.4); background: transparent; color: var(--color-white); }
     .mm-savebar .mm-btn:hover { background: rgba(255, 255, 255, 0.1); }
     .mm-savebar .mm-btn--primaer { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-primary); }
-    .mm-savebar .mm-btn--primaer:hover { background: #dfb54f; }
+    .mm-savebar .mm-btn--primaer:hover { background: var(--color-accent-deep); }
 
     /* ============================================================
        DIALOG UND GEGENÜBERSTELLUNG ALT → NEU
@@ -460,9 +501,9 @@
         border-radius: var(--radius-md); border: 1px solid var(--color-slate-300);
         background: var(--color-white); color: var(--color-primary); font: 400 0.9375rem/1.3 var(--font-body);
     }
-    .mm-appbar .mm-search input { border-color: transparent; background: rgba(255, 255, 255, 0.12); color: var(--color-white); }
-    .mm-appbar .mm-search input::placeholder { color: rgba(255, 255, 255, 0.7); }
-    .mm-appbar .mm-search input:focus { background: var(--color-white); color: var(--color-primary); }
+    .mm-appbar .mm-search input { border-color: var(--color-line); background: var(--color-white); color: var(--color-ink); }
+    .mm-appbar .mm-search input::placeholder { color: var(--color-muted); }
+    .mm-appbar .mm-search input:focus { border-color: var(--color-primary); }
     .mm-search__taste {
         position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
         padding: 0 0.3125rem; border: 1px solid currentColor; border-radius: 4px;
@@ -483,7 +524,7 @@
     .mm-search__treffer[aria-selected="true"], .mm-search__treffer:hover { background: var(--color-slate-100); }
     .mm-search__treffer strong { display: block; font-weight: 600; font-size: 0.9375rem; }
     .mm-search__treffer span { display: block; font-size: 0.75rem; color: var(--color-slate-500); }
-    .mm-search__treffer mark { background: #FEF3C7; color: inherit; border-radius: 2px; }
+    .mm-search__treffer mark { background: var(--color-warning-bg); color: inherit; border-radius: 2px; }
     .mm-search__leer { padding: 0.625rem; font-size: 0.875rem; color: var(--color-slate-500); }
 
     /* ============================================================
@@ -498,9 +539,7 @@
     .mm-icon--24 { width: 1.5rem; height: 1.5rem; }
     .mm-icon--32 { width: 2rem; height: 2rem; }
     .mm-icon-info { stroke-width: 2; }
-    /* Weitere Linien-Symbole (gleiche Größe und Strichstärke, viewBox 0 0 24 24, fill none, stroke currentColor, stroke-width 2,
-       stroke-linecap/-linejoin round); Pfade siehe README „Symbole“: mehr (⋯), beleg, auge (Vorschau), qr, haken, schliessen,
-       stift (bearbeiten), papierkorb (löschen), pfeil-rechts, download, warnung. Kein Emoji. */
+    /* Weitere Symbole: Sprite icons/mayment-icons.svg (mayment-icons.js) oder mayment-symbole.js, Schlüssel aus dem Symbolkatalog. Kein Emoji. */
 
     /* ============================================================
        FUSSZEILE
@@ -520,79 +559,71 @@
        ============================================================ */
     .mm-footer {
         margin-top: auto;
-        background: var(--color-primary); color: rgba(255, 255, 255, 0.78);
-        border-top: 3px solid var(--color-accent);
+        background: var(--color-surface); color: var(--color-muted);
+        border-top: var(--line-brass);
         font: 400 0.8125rem/1.5 var(--font-body);
     }
     .mm-footer__innen {
         display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem;
-        max-width: 80rem; margin: 0 auto; padding: 0.875rem 1rem;
+        max-width: 80rem; margin: 0 auto; padding: 0.75rem 1.25rem;
     }
-    /* App-Fußzeile: drei Spalten – links „© Jahr Firma“, mittig ⓘ + Versionszeile, rechts „Datenschutz · Impressum“ */
+    /* Interne App: schmal, drei Spalten – links „© Jahr Firma“, mittig ⓘ + Versionszeile, rechts „Impressum · Datenschutz“ */
     .mm-footer:not(.mm-footer--kunde) .mm-footer__innen { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     .mm-footer:not(.mm-footer--kunde) .mm-footer__copy { grid-column: 1; justify-self: start; }
     .mm-footer:not(.mm-footer--kunde) .mm-footer__version { grid-column: 2; justify-self: center; text-align: center; }
     .mm-footer:not(.mm-footer--kunde) .mm-footer__links { grid-column: 3; justify-self: end; margin-left: 0; }
-    .mm-footer__copy { white-space: nowrap; }
-    .mm-footer__version {
-        font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; overflow-wrap: anywhere;
-    }
+    .mm-footer__copy { white-space: nowrap; color: var(--color-ink); }
+    .mm-footer__version { font-size: 0.75rem; color: var(--color-muted); text-decoration: none; overflow-wrap: anywhere; }
     .mm-footer__version .mm-icon { width: 0.875rem; height: 0.875rem; margin-right: 0.375rem; vertical-align: -0.15em; }
-    a.mm-footer__version:hover { color: var(--color-white); text-decoration: underline; }
+    a.mm-footer__version:hover { color: var(--color-primary); text-decoration: underline; }
     .mm-footer__links { display: flex; flex-wrap: wrap; align-items: center; margin-left: auto; }
-    .mm-footer__links a { color: var(--color-white); text-decoration: none; font-weight: 600; white-space: nowrap; }
-    .mm-footer__links a:hover { color: var(--color-accent); text-decoration: underline; }
-    .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.5); font-weight: 400; }
-    .mm-footer a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+    .mm-footer__links a { color: var(--color-primary); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .mm-footer__links a:hover { text-decoration: underline; }
+    .mm-footer__links a + a::before { content: "·"; display: inline-block; padding: 0 0.5rem; color: var(--color-muted); font-weight: 400; }
+    .mm-footer a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
     .mm-footer--ohne-version .mm-footer__version { display: none; }
-    /* Helle Fassung, z. B. unter Verwaltungsseiten */
-    .mm-footer--hell { background: transparent; color: var(--color-slate-500); border-top: 1px solid var(--color-slate-200); }
-    .mm-footer--hell .mm-footer__version { color: var(--color-slate-500); }
-    .mm-footer--hell a.mm-footer__version:hover { color: var(--color-primary); }
-    .mm-footer--hell .mm-footer__links a { color: var(--color-secondary); }
-    .mm-footer--hell .mm-footer__links a:hover { color: var(--color-primary); }
-    .mm-footer--hell .mm-footer__links a + a::before { color: var(--color-slate-400); }
+    /* .mm-footer--hell bleibt als Alias (v1.x); die Fußzeile ist ab v2.0.0 immer hell */
     @media (max-width: 767px) {
         .mm-footer:not(.mm-footer--kunde) .mm-footer__innen { display: flex; }
         .mm-footer__innen { flex-direction: column; text-align: center; gap: 0.375rem; padding: 1rem; }
         .mm-footer__links { margin-left: 0; justify-content: center; }
     }
     /* ------------------------------------------------------------
-       Kunden-Fußzeile (mm-footer--kunde): kompakt im Stil der Homepage, Werte aus deren Fußzeile
-       (Goldlinie, max. 1200 px, weißes Logo 150 px breit, Leitspruch, Links, Unterzeile); Abstände kompakter.
-       Ohne Versionszeile und Hash; die stehen auf der Seite „Version & Lizenzen“.
+       Kunden-Fußzeile (mm-footer--kunde): kompakt – Logo + Leitspruch · Kontakt · Impressum · Datenschutz.
+       Betongrau, Logo in Originalfarben. Ohne Versionszeile (steht auf der Seite „Version & Lizenzen“).
        <footer class="mm-footer mm-footer--kunde">
          <div class="mm-footer__oben">
-           <div class="mm-footer__marke"><a href="https://…/"><img src="(weißes Logo aus dem Styleguide)" alt="…"></a>
+           <div class="mm-footer__marke"><a href="https://…/"><img src="(Volllogo farbig aus dem Styleguide)" alt="…"></a>
              <span class="mm-footer__leitspruch">Klar. Sicher. Zukunftsfähig.</span></div>
-           <nav class="mm-footer__kontakt" aria-label="Kontakt"><a href="…/kennenlernen/">Kennenlerngespräch buchen</a>
+           <nav class="mm-footer__kontakt" aria-label="Kontakt"><a href="…">Termin buchen</a>
              <a href="mailto:…">…</a><a href="https://…/">Zur Webseite →</a></nav>
          </div>
-         <div class="mm-footer__unten"><span>© 2026 Musterfirma GmbH</span><a href="…">Impressum</a><a href="…">Datenschutz</a>
+         <div class="mm-footer__unten"><span>© 2027 Musterfirma GmbH</span><a href="…">Impressum</a><a href="…">Datenschutz</a>
            <a href="…">Version &amp; Lizenzen</a></div>
        </footer>
        ------------------------------------------------------------ */
-    .mm-footer--kunde { padding: 2rem 1.5rem 0; font-family: 'Open Sans', var(--font-body); }
+    .mm-footer--kunde { padding: 1.5rem 1.25rem 0; }
     .mm-footer__oben, .mm-footer__unten { max-width: 1200px; margin-inline: auto; }
     .mm-footer__oben { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
     .mm-footer__marke { display: flex; align-items: center; gap: 1rem; }
     .mm-footer__marke a { display: block; }
     .mm-footer__marke img { display: block; width: 150px; height: auto; }
     .mm-footer__leitspruch {
-        font: italic 700 0.6875rem/1.3 var(--font-brand); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent);
+        font: 700 var(--text-label)/1.3 var(--font-heading); font-stretch: var(--font-heading-stretch);
+        letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-primary);
     }
     .mm-footer__kontakt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
-    .mm-footer__kontakt a { font-size: 0.875rem; color: rgba(255, 255, 255, 0.68); text-decoration: none; transition: color 0.2s ease; }
-    .mm-footer__kontakt a:hover { color: var(--color-accent); }
+    .mm-footer__kontakt a { font-size: 0.875rem; font-weight: 600; color: var(--color-primary); text-decoration: none; }
+    .mm-footer__kontakt a:hover { text-decoration: underline; }
     .mm-footer__unten {
         display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0;
-        margin-top: 1.5rem; padding: 1.25rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12);
-        font: 400 0.8125rem/1.5 var(--font-data); color: rgba(255, 255, 255, 0.42); text-align: center;
+        margin-top: 1.25rem; padding: 1rem 0; border-top: var(--line-fine);
+        font: 400 0.8125rem/1.5 var(--font-body); color: var(--color-muted); text-align: center;
     }
-    .mm-footer__unten a { color: rgba(255, 255, 255, 0.42); text-decoration: none; transition: color 0.2s; }
-    .mm-footer__unten a:hover { color: var(--color-accent); }
+    .mm-footer__unten a { color: var(--color-primary); text-decoration: none; }
+    .mm-footer__unten a:hover { text-decoration: underline; }
     /* Trenner hinter jedem Eintrag außer dem letzten: bricht die Zeile um, beginnt die neue Zeile nicht mit einem Punkt */
-    .mm-footer__unten > *:not(:last-child)::after { content: "·"; display: inline-block; padding: 0 0.5rem; color: rgba(255, 255, 255, 0.42); }
+    .mm-footer__unten > *:not(:last-child)::after { content: "·"; display: inline-block; padding: 0 0.5rem; color: var(--color-muted); }
     @media (max-width: 767px) {
         .mm-footer__oben { flex-direction: column; text-align: center; }
         .mm-footer__marke { flex-direction: column; gap: 0.5rem; }
@@ -627,12 +658,12 @@
     .mm-login__zweck { margin: 0.5rem 0 0; color: var(--color-slate-600); font-size: 0.9375rem; line-height: 1.5; }
     .mm-login__zustand {
         margin: 1.25rem 0 0; padding: 0.75rem 0.875rem; border-radius: var(--radius-md); text-align: left;
-        font-size: 0.875rem; line-height: 1.45; border: 1px solid #BFDBFE; background: #EFF6FF;
+        font-size: 0.875rem; line-height: 1.45; border: 1px solid color-mix(in srgb, var(--color-primary) 30%, white); background: color-mix(in srgb, var(--color-primary) 8%, white);
     }
     .mm-login__zustand strong { display: block; font-weight: 600; }
-    .mm-login__zustand[data-mm-zustand="abgemeldet"]  { border-color: #A7F3D0; background: #ECFDF5; }
-    .mm-login__zustand[data-mm-zustand="wartet"]      { border-color: #FDE68A; background: #FFFBEB; }
-    .mm-login__zustand[data-mm-zustand="kein-zugang"] { border-color: #FECACA; background: #FEF2F2; }
+    .mm-login__zustand[data-mm-zustand="abgemeldet"]  { border-color: color-mix(in srgb, var(--color-success) 35%, white); background: var(--color-success-bg); }
+    .mm-login__zustand[data-mm-zustand="wartet"]      { border-color: color-mix(in srgb, var(--color-warning) 35%, white); background: var(--color-warning-bg); }
+    .mm-login__zustand[data-mm-zustand="kein-zugang"] { border-color: color-mix(in srgb, var(--color-danger) 35%, white); background: var(--color-danger-bg); }
     .mm-login__zustand[data-mm-zustand="abgelaufen"]  { border-color: var(--color-slate-200); background: var(--color-slate-50); }
     .mm-login__form { margin: 1.5rem 0 0; }
     .mm-login__hinweis { margin: 1rem 0 0; font-size: 0.8125rem; color: var(--color-slate-500); }
@@ -839,7 +870,7 @@
     .mm-toast__zu:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
     .mm-toast--erfolg { border-left: 4px solid var(--color-success); }
     .mm-toast--hinweis { border-left: 4px solid var(--color-accent); }
-    .mm-toast--fehler { background: #FEF2F2; color: var(--mm-fehler); border: 1px solid #FECACA; border-left: 4px solid var(--mm-fehler); }
+    .mm-toast--fehler { background: var(--color-danger-bg); color: var(--mm-fehler); border: 1px solid color-mix(in srgb, var(--color-danger) 35%, white); border-left: 4px solid var(--mm-fehler); }
     .mm-toast--fehler .mm-toast__zu:hover { background: rgba(185, 28, 28, 0.08); }
     @keyframes mm-toast-ein { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
 
@@ -853,9 +884,9 @@
     .mm-dialog__rueckweg { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-slate-600); }
     /* Gefährliche Knöpfe: sonst rot umrandet, voll rot nur im Bestätigen-Dialog */
     .mm-btn--gefahr { background: var(--color-white); border-color: var(--mm-fehler); color: var(--mm-fehler); }
-    .mm-btn--gefahr:hover { background: #FEF2F2; border-color: #991B1B; color: #991B1B; }
+    .mm-btn--gefahr:hover { background: var(--color-danger-bg); border-color: color-mix(in srgb, var(--color-danger) 80%, black); color: color-mix(in srgb, var(--color-danger) 80%, black); }
     .mm-dialog .mm-btn--gefahr { background: var(--mm-fehler); border-color: var(--mm-fehler); color: var(--color-white); }
-    .mm-dialog .mm-btn--gefahr:hover { background: #991B1B; border-color: #991B1B; color: var(--color-white); }
+    .mm-dialog .mm-btn--gefahr:hover { background: color-mix(in srgb, var(--color-danger) 80%, black); border-color: color-mix(in srgb, var(--color-danger) 80%, black); color: var(--color-white); }
 
     /* ============================================================
        PROBELAUF-BAND (ab v1.7.0)
@@ -865,13 +896,13 @@
     .mm-probelauf {
         position: sticky; top: 0; z-index: 45;
         padding: 0.5rem 1rem; text-align: center;
-        background: repeating-linear-gradient(-45deg, #FDE68A 0 12px, #FCD34D 12px 24px); color: #78350F;
-        font: 700 0.875rem/1.3 var(--font-body); border-bottom: 1px solid #F59E0B;
+        background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-warning) 35%, white) 0 12px, color-mix(in srgb, var(--color-warning) 35%, white) 12px 24px); color: var(--color-warning);
+        font: 700 0.875rem/1.3 var(--font-body); border-bottom: 1px solid var(--color-warning);
     }
     .mm-appbar + .mm-probelauf, .mm-probelauf + .mm-appbar { top: 0; }
     .mm-probelauf-marke {
         display: inline-block; margin-left: 0.375rem; padding: 0 0.375rem; border-radius: 999px;
-        background: #FDE68A; color: #78350F; font-size: 0.6875rem; font-weight: 700; line-height: 1.5; vertical-align: 0.1em;
+        background: color-mix(in srgb, var(--color-warning) 35%, white); color: var(--color-warning); font-size: 0.6875rem; font-weight: 700; line-height: 1.5; vertical-align: 0.1em;
     }
 
     @media (prefers-reduced-motion: reduce) {
