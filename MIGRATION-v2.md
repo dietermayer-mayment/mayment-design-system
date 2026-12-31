@@ -83,6 +83,9 @@ Als Submodul oder lokale Kopie: Tag `v2.0.0` (bzw. für die Abnahme `v2.0.0-rc.N
 ## 3 Was in Apps zu prüfen ist
 
 - Feste Farbwerte im App-CSS (`#1D3557`, `#457B9D`, Slate-Töne, alte Statustöne) durch Tokens ersetzen.
+- **Hilfsklassen `slate-*`:** Wer die Klassen aus `mayment-base.css` nutzt (z. B. `text-slate-500`, `bg-slate-50`), muss nichts tun;
+  sie zeigen über die Aliase oben auf die v2-Töne. Nur Apps, die Tailwind selbst bauen, haben eigene Slate-Farben und ordnen
+  sie im `@theme`-Block den v2-Tokens zu (z. B. `--color-slate-500: var(--color-muted);`).
 - `box-shadow` entfernen, außer am Fokus (`--focus-ring`).
 - Pillen (`border-radius: 9999px`) auf `--radius-sm` umstellen.
 - Verläufe durch einfarbige Flächen ersetzen.
